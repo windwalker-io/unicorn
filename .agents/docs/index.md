@@ -19,7 +19,7 @@ Load only the topic needed for the current task.
 
 ## Templates
 
-- [`templates/`](templates/): documentation templates and conventions.
+- [`templates`](templates): documentation templates and conventions.
 
 ## Maintenance
 

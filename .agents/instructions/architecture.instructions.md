@@ -6,14 +6,14 @@ background and the package map.
 
 ## Placement and boundaries
 
-- Put reusable package code under `src/` in the matching `Unicorn\` namespace
+- Put reusable package code under `../../../../../src` in the matching `Unicorn\` namespace
   and capability directory. Follow the existing grouping rather than creating
   a new top-level area without a clear need.
 - Keep package integration and registration in `UnicornPackage`,
   `StorageProvider`, and the established service/configuration mechanisms.
 - Keep host-specific bootstrap, routes, modules, credentials, and deployment
   configuration in the consuming app. Host apps can have any name and location.
-- Treat `etc/` as package-provided host configuration: keep its established
+- Treat `../../../../../etc` as package-provided host configuration: keep its established
   host-facing namespace and avoid embedding machine-specific values.
 - Reuse Windwalker Core contracts and services instead of reimplementing
   framework capabilities.
@@ -37,12 +37,12 @@ background and the package map.
   `WINDWALKER_TEMP`, `WINDWALKER_RESOURCES`, `WINDWALKER_DEBUG`, ...) are
   defined by and scoped to the host app's bootstrap; they are not part of
   Core's internal API.
-- Inside `src/`, resolve filesystem paths through `PathResolver`
+- Inside `../../../../../src`, resolve filesystem paths through `PathResolver`
   (`$app->path('@root/...')` or inject `PathResolver`) instead of referencing
   `WINDWALKER_*` path constants directly.
-- Inside `src/`, read debug mode via `ApplicationInterface::isDebug()`
+- Inside `../../../../../src`, read debug mode via `ApplicationInterface::isDebug()`
   (`$app->isDebug()`) instead of reading `WINDWALKER_DEBUG` directly.
-- Existing `WINDWALKER_*` usages in `src/` predate this rule; do not copy them
+- Existing `WINDWALKER_*` usages in `../../../../../src` predate this rule; do not copy them
   as a pattern for new code, and prefer `PathResolver`/`isDebug()` when
   touching that code.
 - When fixing an existing `WINDWALKER_*` usage: if `PathResolver` /
@@ -65,7 +65,7 @@ background and the package map.
 
 ## Tests
 
-- Add focused package tests under `tests/`; prefer isolated behavior tests over
+- Add focused package tests under `../../../../../tests`; prefer isolated behavior tests over
   booting a full host app.
 - State the host-app, database, or external-service setup required by
   integration tests. Never run destructive database setup or reset commands

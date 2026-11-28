@@ -3,7 +3,7 @@ import { trans } from '../../service/lang';
 import { fileNameFromUrl } from './upload';
 
 // Build the default toolbar / menu items (same layout as the Nuxt UI editor example).
-export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage) {
+export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage, aiLoading: { value: boolean } = { value: false }) {
   const headingLevels = [1, 2, 3, 4];
   // Literal icon names (not built from the level) so the icon scanner can find them.
   const headingIcons: Record<number, string> = {
@@ -65,6 +65,7 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
         { kind: 'codeBlock', icon: 'i-lucide-square-code', tooltip: { text: trans('unicorn.nuxt.editor.action.code.block') } },
         { kind: 'horizontalRule', icon: 'i-lucide-separator-horizontal', tooltip: { text: trans('unicorn.nuxt.editor.action.horizontal.rule') } },
       ],
+      ...aiImproveGroup(),
       [...marksGroup, ...colorsButton()],
       [{ slot: 'link', icon: 'i-lucide-link' }, ...imageButton(), { slot: 'video', icon: 'i-lucide-video' }],
       alignButtons,
@@ -94,6 +95,7 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
           { kind: 'codeBlock', icon: 'i-lucide-square-code', label: trans('unicorn.nuxt.editor.action.code.block') },
         ],
       }],
+      ...aiImproveGroup(),
       [...marksGroup, ...colorsButton()],
       [{ slot: 'link', icon: 'i-lucide-link' }, ...imageButton()],
       alignButtons,
@@ -176,6 +178,12 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
     { kind: 'insertTable', label: trans('unicorn.nuxt.editor.action.table'), icon: 'i-lucide-table' },
 
     { kind: 'horizontalRule', label: trans('unicorn.nuxt.editor.action.horizontal.rule'), icon: 'i-lucide-separator-horizontal' },
+    ...(opts.aiCompleteUrl
+      ? [
+        { type: 'label', label: trans('unicorn.nuxt.editor.action.ai') },
+        { kind: 'aiContinue', label: trans('unicorn.nuxt.editor.action.ai.continue'), icon: 'i-lucide-sparkles' },
+      ]
+      : []),
   ].reduce<any[][]>((groups, item: any) => {
     if (item.type === 'label') {
       groups.push([item]);
@@ -225,7 +233,36 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
     ]];
   }
 
-  return { toolbarItems, textBubbleItems, videoBubbleItems, imageBubbleItems, suggestionItems, blockMenuItems };
+  // "Improve" dropdown of the text bubble toolbar.
+  const aiImproveGroup = () => {
+    if (!opts.aiCompleteUrl) {
+      return [];
+    }
+
+    const languages = opts.aiLanguages ?? ['English', '繁體中文', '日本語'];
+
+    return [[{
+      label: trans('unicorn.nuxt.editor.action.ai.improve'),
+      icon: 'i-lucide-sparkles',
+      loading: aiLoading.value,
+      content: { align: 'start' },
+      items: [
+        { kind: 'aiFix', icon: 'i-lucide-spell-check-2', label: trans('unicorn.nuxt.editor.action.ai.fix') },
+        { kind: 'aiExtend', icon: 'i-lucide-unfold-vertical', label: trans('unicorn.nuxt.editor.action.ai.extend') },
+        { kind: 'aiReduce', icon: 'i-lucide-fold-vertical', label: trans('unicorn.nuxt.editor.action.ai.reduce') },
+        { kind: 'aiSimplify', icon: 'i-lucide-lightbulb', label: trans('unicorn.nuxt.editor.action.ai.simplify') },
+        { kind: 'aiContinue', icon: 'i-lucide-text', label: trans('unicorn.nuxt.editor.action.ai.continue') },
+        { kind: 'aiSummarize', icon: 'i-lucide-list', label: trans('unicorn.nuxt.editor.action.ai.summarize') },
+        {
+          icon: 'i-lucide-languages',
+          label: trans('unicorn.nuxt.editor.action.ai.translate'),
+          children: languages.map((language) => ({ kind: 'aiTranslate', language, label: language })),
+        },
+      ],
+    }]];
+  };
+
+  return { toolbarItems, aiImproveGroup, textBubbleItems, videoBubbleItems, imageBubbleItems, suggestionItems, blockMenuItems };
 }
 
 // Apply the user's toolbar override (hide / replace / transform) to the default items of `key`.

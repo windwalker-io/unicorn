@@ -15,6 +15,7 @@ use Windwalker\DOM\HTMLElement;
  * @method  $this  enableImageUpload(bool|string $value = null)
  * @method  mixed  getEnableImageUpload()
  * @method  $this  imageUploadUrl(string $value = null)
+ * @method  $this  enableAi(bool $value = null)
  * @method  $this  stackName(string $value)
  * @method  mixed  getStackName()
  * @method  $this  format(string $value)
@@ -66,6 +67,10 @@ class NuxtEditorField extends AbstractEditorField
             $options->imageUploadUrl = $this->getImageUploadUrl($profile);
         }
 
+        if ($this->get('enableAi')) {
+            $options->aiCompleteUrl = (string) $this->nav->to('ai_complete');
+        }
+
         // Priority: field state < static defaults < editorOptions.
         if ($this->getToolbar() !== null) {
             $options->toolbars = $this->getToolbar();
@@ -107,6 +112,7 @@ class NuxtEditorField extends AbstractEditorField
             [
                 'enableImageUpload',
                 'imageUploadUrl',
+                'enableAi',
                 'stackName',
                 'format',
             ]

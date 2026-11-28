@@ -117,6 +117,10 @@ class NuxtFieldOptions implements \JsonSerializable
          */
         public ?string $imageFetchUrl = null,
         /**
+         * AI completion endpoint. Enables ghost text, "Improve" menu and "Continue writing".
+         */
+        public ?string $aiCompleteUrl = null,
+        /**
          * Hosts treated as "own" (not fetched). Empty: only the current page host. A list: it is replaced, not merged.
          *
          * @var  string[]|null
@@ -184,6 +188,7 @@ class NuxtFieldOptions implements \JsonSerializable
      *           captionSyncAttrs?: string[],
      *           captionFigure?: bool,
      *           imageFetchUrl?: string,
+     *           aiCompleteUrl?: string,
      *           imageOwnHosts?: string[],
      *           codeBlockLanguages?: array<string, string>,
      *           codeBlockAliases?: array<string, string>,

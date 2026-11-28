@@ -6,22 +6,22 @@ applyTo: "**/*.php"
 
 This project follows the [PER-3.1](https://www.php-fig.org/per/coding-style/) PHP coding standard.
 
-These rules are enforced by `.php-cs-fixer.dist.php` (`@PER-CS` ruleset plus project overrides). Run
+These rules are enforced by `../../../../../.php-cs-fixer.dist.php` (`@PER-CS` ruleset plus project overrides). Run
 `composer cs-check` to verify and `composer cs-fix` to auto-fix. For the full rule set and rationale, see
-`/.github/docs/code-style.md`.
+the [PHP-CS-Fixer workflow](../../docs/php-cs-fixer-workflow.instructions.md).
 
 ## Running PHP-CS-Fixer
 
 Run from the repository root. Prefer limiting checks/fixes to the changed PHP files so unrelated work is untouched:
 
 ```bash
-composer cs-check -- --path-mode=intersection packages/cache/src/CachePool.php
-composer cs-fix -- --path-mode=intersection packages/cache/src/CachePool.php
+composer cs-check -- --path-mode=intersection src/UnicornPackage.php
+composer cs-fix -- --path-mode=intersection src/UnicornPackage.php
 ```
 
 Pass multiple file paths when needed. `--path-mode=intersection` preserves the configured Finder exclusions.
 Run the check again after fixing and review the diff. Bare `composer cs-check` / `composer cs-fix` scan the whole
-configured tree; use them only when that scope is intended. See the [fixer guide](../docs/code-style.md#running-the-fixer)
+configured tree; use them only when that scope is intended. See the [fixer workflow](../../docs/php-cs-fixer-workflow.instructions.md)
 for prerequisites and direct CLI equivalents.
 
 ## Clean up phpdoc

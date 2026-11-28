@@ -13,6 +13,8 @@ import { createCodeBlock } from './nuxt-editor-lib/code-block';
 import { createTable } from './nuxt-editor-lib/table';
 import { createVideoEmbed } from './nuxt-editor-lib/video-embed';
 import { createFetchImage, createImagePasteDrop, createUploadImage } from './nuxt-editor-lib/upload';
+import { createEditorCompletion } from './nuxt-editor-lib/completion';
+import { useHttpClient } from '../composable';
 // Resolved by the host Vite (@nuxt/ui/vite + Tailwind). Do not bundle here.
 // @ts-ignore
 import css from '../css/nuxt-editor.css?inline';
@@ -175,7 +177,8 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   const resolveItems = createItemsResolver({ ...globalToolbars, ...options.toolbars }, opts);
 
   const uploadImage = createUploadImage(element, opts);
-  const { toolbarItems, textBubbleItems, videoBubbleItems, imageBubbleItems, suggestionItems, blockMenuItems: defaultBlockMenu } = createToolbars(opts, uploadImage);
+  const aiLoading = ref(false);
+  const { toolbarItems, textBubbleItems, videoBubbleItems, imageBubbleItems, suggestionItems, blockMenuItems: defaultBlockMenu } = createToolbars(opts, uploadImage, aiLoading);
   const CaptionImage = createCaptionImage(TiptapImage, mergeAttributes, opts);
   const CodeBlock = createCodeBlock(TiptapCodeBlock, opts);
   const { ImageUpload, customHandlers } = createImageUpload({
@@ -183,7 +186,19 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   });
 
   const table = createTable(tableExt, pmTables, pmModel, { colors: opts.tableColors });
-  const handlers = { ...customHandlers, ...table.handlers };
+  const ai = opts.aiCompleteUrl
+    ? createEditorCompletion(
+      { Extension, Plugin, PluginKey, Decoration, DecorationSet },
+      async (data: any) => {
+        const { post } = await useHttpClient();
+        const res = await post(opts.aiCompleteUrl!, data, { withCredentials: false });
+
+        return res.data.data.text;
+      },
+      aiLoading,
+    )
+    : undefined;
+  const handlers = { ...customHandlers, ...table.handlers, ...ai?.handlers };
 
   const { selectedNode, items: blockMenuItems } = useBlockMenu(resolveItems, defaultBlockMenu, mapEditorItems);
 
@@ -201,6 +216,7 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
     BackgroundColor,
     createVideoEmbed({ Node, mergeAttributes, Plugin, PluginKey }),
     ...table.extensions,
+    ...(ai ? [ai.extension] : []),
     ...(opts.imageUploadUrl ? [ImageUpload, createImagePasteDrop(
       { Extension, Plugin, PluginKey, Decoration, DecorationSet },
       uploadImage,

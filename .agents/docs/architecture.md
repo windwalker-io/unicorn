@@ -9,34 +9,34 @@ Mandatory structural rules are in
 
 ## Package layout
 
-Composer maps `Unicorn\` to [`src/`](../../src/) and loads
-[`src/bootstrap.php`](../../src/bootstrap.php). The package's main areas are:
+Composer maps `Unicorn\` to [`../../../../../src`](../../src) and loads
+[`../../../../../src/bootstrap.php`](../../src/bootstrap.php). The package's main areas are:
 
 - [`src/UnicornPackage.php`](../../src/UnicornPackage.php): package installer
   and service provider; registers services, renderer components, asset import
   maps, the `StateMachine` attribute, and console-only commands.
-- `src/Attributes/`, `src/Enum/`, and `src/Workflow/`: state-machine
+- `../../../../../src/Attributes`, `src/Enum/`, and `src/Workflow/`: state-machine
   attributes, state types, and workflow transitions.
 - `src/Controller/`, `src/Repository/`, `src/Selector/`, and `src/Model/`:
   reusable CRUD, grid, repository-action, query-selection, and entity helpers.
-- `src/Field/`, `src/Form/`, `src/Component/`, `src/Html/`, and `src/View/`:
+- `../../../../../src/Field`, `src/Form/`, `src/Component/`, `src/Html/`, and `src/View/`:
   form fields/rendering, Edge components, HTML helpers, and view-model traits.
 - `src/Storage/`, `src/Upload/`, `src/Aws/`, and `src/Flysystem/`: storage
   adapters and factories, file-upload services, and optional integrations.
 - `src/Migration/`: migration source contracts, analysis results, and source
   adapters such as Excel.
-- `src/Generator/`, `src/Command/`, and `src/Script/`: code generators,
+- `src/Generator/`, `../../../../../src/Command`, and `src/Script/`: code generators,
   console commands, and frontend asset registration helpers.
-- `src/Image/`, `src/Excel/`, `src/Listener/`, `src/Middleware/`, and
+- `src/Image/`, `src/Excel/`, `src/Listener/`, `../../../../../src/Middleware`, and
   `src/Utilities/`: image handling, importing, event listeners, middleware,
   and shared utilities.
-- [`etc/`](../../etc/): package-provided host configuration modules, including
+- [`../../../../../etc`](../../etc): package-provided host configuration modules, including
   Unicorn and storage defaults. These files are installed into a host app, so
   their host-facing configuration namespace is intentional.
-- [`routes/`](../../routes/), [`views/`](../../views/),
-  [`resources/`](../../resources/), and [`assets/`](../../assets/): shipped
+- [`../../../../../routes`](../../routes), [`../../../../../views`](../../views),
+  [`../../../../../resources`](../../resources), and [`assets/`](../../assets): shipped
   route definitions, templates, language/migration resources, and assets.
-- [`tests/`](../../tests/): PHPUnit test support and host-app bootstrap
+- [`../../../../../tests`](../../tests): PHPUnit test support and host-app bootstrap
   examples. Add package behavior tests here; do not create them in a consuming
   app's test directory.
 
@@ -69,7 +69,7 @@ settings to package defaults.
 
 Package fields, renderers, and Edge components are registered through the
 package provider and exposed to host templates through the renderer
-configuration. Bootstrap-oriented templates are under `views/`; shared
+configuration. Bootstrap-oriented templates are under `../../../../../views`; shared
 rendering and form behavior should reuse Windwalker Core and Form APIs.
 
 ### Storage and uploads
@@ -84,7 +84,7 @@ filesystem paths or a specific cloud provider.
 
 The generator subcommands create host-app code and are registered for console
 applications. Generated output belongs to the consuming app, not Unicorn's
-`src/`. Update templates and generation behavior in the package when changing
+`../../../../../src`. Update templates and generation behavior in the package when changing
 what generators produce.
 
 ## Testing and validation

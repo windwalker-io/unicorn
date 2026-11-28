@@ -33,6 +33,10 @@ export interface NuxtEditorOptions {
   locale?: string;
   readonly?: boolean;
   imageUploadUrl?: string;
+  /** Endpoint of the AI completion API. Enables ghost text, "Improve" bubble menu and "Continue writing" slash item. */
+  aiCompleteUrl?: string;
+  /** Target languages of the AI "Translate" action. */
+  aiLanguages?: string[];
   captionSyncAttrs?: string[];
   captionFigure?: boolean;
   imageFetchUrl?: string;
