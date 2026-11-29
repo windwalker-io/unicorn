@@ -555,25 +555,25 @@ export class UnicornFieldValidation {
       }
 
       for (const validatorName of validates) {
-        const [validator, options] = this.getValidator(validatorName) || [null, {}];
+        const [validator, params] = this.getValidator(validatorName) || [null, {}];
 
         if (!validator) {
           continue;
         }
 
-        Object.assign(options, validator.options);
+        const options = Object.assign({}, params, validator.options);
 
         let r = validator.handler(this.$input.value, this.$input, options, this);
 
         // If return is a promise, push to stack and resolve later
         if (r instanceof Promise || (typeof r === 'object' && r.then)) {
           r.then((result: boolean) => {
-            this.handleAsyncCustomResult(result, validator);
+            this.handleAsyncCustomResult(result, validator, params);
           });
           continue;
         }
 
-        if (!this.handleCustomResult(r, validator)) {
+        if (!this.handleCustomResult(r, validator, params)) {
           result = false;
 
           break;
@@ -634,18 +634,18 @@ export class UnicornFieldValidation {
       }
 
       for (const validatorName of validates) {
-        let [validator, options] = this.getValidator(validatorName) || [null, {}];
+        const [validator, params] = this.getValidator(validatorName) || [null, {}];
 
         if (!validator) {
           continue;
         }
 
-        options = Object.assign({}, options, validator.options || {});
+        const options = Object.assign({}, params, validator.options || {});
 
         promises.push(
           Promise.resolve(validator.handler(this.$input.value, this.$input, options, this))
             .then((r) => {
-              results.push(this.handleAsyncCustomResult(r, validator));
+              results.push(this.handleAsyncCustomResult(r, validator, params));
 
               return r;
             })
@@ -798,7 +798,11 @@ export class UnicornFieldValidation {
     return [validator, options];
   }
 
-  handleCustomResult(result: boolean | string | undefined, validator?: Nullable<Validator>): boolean {
+  handleCustomResult(
+    result: boolean | string | undefined,
+    validator?: Nullable<Validator>,
+    params?: Record<string, any>
+  ): boolean {
     if (typeof result === 'string') {
       this.setCustomValidity(result);
       result = result === '';
@@ -809,14 +813,18 @@ export class UnicornFieldValidation {
     if (result) {
       this.setCustomValidity('');
     } else if (validator) {
-      this.raiseCustomErrorState(validator);
+      this.raiseCustomErrorState(validator, params);
     }
 
     return result;
   }
 
-  handleAsyncCustomResult(result: boolean, validator?: Nullable<Validator>): boolean {
-    result = this.handleCustomResult(result, validator);
+  handleAsyncCustomResult(
+    result: boolean,
+    validator?: Nullable<Validator>,
+    params?: Record<string, any>
+  ): boolean {
+    result = this.handleCustomResult(result, validator, params);
 
     // Fire invalid events
     this.$input?.checkValidity();
@@ -826,11 +834,12 @@ export class UnicornFieldValidation {
     return result;
   }
 
-  raiseCustomErrorState(validator: Validator): void {
+  raiseCustomErrorState(validator: Validator, params: Record<string, any> = {}): void {
     let help;
 
     if (this.$input?.validationMessage === '') {
-      help = validator.options?.notice;
+      // Field-level notice (from data-validate params) takes precedence over the validator default.
+      help = params.notice ?? validator.options?.notice;
 
       if (typeof help === 'function') {
         help = help(this.$input, this);
