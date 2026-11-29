@@ -113,6 +113,7 @@ class MigFromCommand implements CommandInterface
 
         foreach ($migGroups as $groupName => $tables) {
             $groupName = StrNormalize::toPascalCase($groupName);
+            $isNew = false;
 
             try {
                 $files = $this->migrationService->copyMigrationFile(
@@ -122,6 +123,7 @@ class MigFromCommand implements CommandInterface
                 );
 
                 $dest = $files->getResults()[0];
+                $isNew = true;
             } catch (MigrationExistsException $e) {
                 $io->writeln($e->getMessage());
 
@@ -145,7 +147,8 @@ class MigFromCommand implements CommandInterface
                 $factory,
                 &$entities,
                 &$usesList,
-                &$existsTables
+                &$existsTables,
+                $isNew
             ) {
                 if ($node instanceof Node\Stmt\Use_) {
                     $use = (string) $node->uses[0]->name;
@@ -206,6 +209,14 @@ class MigFromCommand implements CommandInterface
                 }
 
                 if ($node instanceof Node\Stmt\ClassMethod) {
+                    if ($isNew) {
+                        $node->setAttribute('comments', []);
+
+                        foreach ($node->stmts ?? [] as $stmt) {
+                            $stmt->setAttribute('comments', []);
+                        }
+                    }
+
                     if ($this->hasAttribute($node, 'MigrateUp')) {
                         foreach ($tables as $tableName => $table) {
                             if (!in_array($tableName, $existsTables, true)) {
