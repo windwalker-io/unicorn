@@ -1,3 +1,6 @@
+import { MarkdownManager } from '@tiptap/markdown';
+import { Fragment, Slice } from '@tiptap/pm/model';
+import { TextSelection } from '@tiptap/pm/state';
 import type { Editor } from '../../vue/components/NuxtEditor/types';
 
 export type AiMode = 'continue' | 'fix' | 'extend' | 'reduce' | 'simplify' | 'summarize' | 'translate';
@@ -131,19 +134,33 @@ export interface CompletionController {
 // Calls the backend completion endpoint and wires results to the editor (ghost text or in-place replacement).
 export function createEditorCompletion(
   deps: Deps,
-  request: (data: { prompt: string, mode: AiMode, language?: string }) => Promise<string>,
+  request: (data: { prompt: string, mode: AiMode, language?: string }, onDelta: (delta: string) => void) => Promise<void>,
   isLoading: { value: boolean },
 ): CompletionController {
   let seq = 0;
   let current: { mode: AiMode, language?: string } | null = null;
 
-  const run = async (ed: Editor, prompt: string, mode: AiMode, language?: string) => {
+  // Streams the reply; `onUpdate` receives the whole text received so far.
+  const run = async (
+    ed: Editor,
+    prompt: string,
+    mode: AiMode,
+    language?: string,
+    onUpdate?: (text: string, id: number) => void,
+  ) => {
     const id = ++seq;
     current = { mode, language };
     isLoading.value = true;
 
     try {
-      return { id, text: (await request({ prompt, mode, language })).trim() };
+      let acc = '';
+
+      await request({ prompt, mode, language }, (delta) => {
+        acc += delta;
+        onUpdate?.(acc, id);
+      });
+
+      return { id, text: acc.trim() };
     } finally {
       if (id === seq) {
         isLoading.value = false;
@@ -171,16 +188,22 @@ export function createEditorCompletion(
       }
 
       try {
-        const { text } = await run(ed, prompt, 'continue');
-
-        if (!text || ed.state.selection.from !== pos) {
-          return;
-        }
-
         const storage = (ed.storage as any).completion;
-        storage.suggestion = /^[\s,.;:!?)]/.test(text) ? text : ' ' + text;
-        storage.position = pos;
-        ed.view.dispatch(ed.state.tr);
+        const show = (text: string) => {
+          text = text.trimEnd();
+
+          if (!text || ed.state.selection.from !== pos) {
+            return;
+          }
+
+          storage.suggestion = /^[\s,.;:!?)]/.test(text) ? text : ' ' + text;
+          storage.position = pos;
+          ed.view.dispatch(ed.state.tr);
+        };
+
+        const { text } = await run(ed, prompt, 'continue', undefined, (acc) => show(acc));
+
+        show(text);
       } catch (e) {
         console.error(e);
       }
@@ -202,12 +225,24 @@ export function createEditorCompletion(
       };
       ed.on('transaction', track);
 
-      run(ed, ed.state.doc.textBetween(from, to, '\n'), mode, cmd?.language)
-        .then(({ text }) => {
-          if (text) {
-            ed.chain().focus().insertContentAt(range, text).run();
-          }
-        })
+      let last = 0;
+
+      // Replace the original selection, then keep replacing our own inserted content as more text arrives.
+      const apply = (text: string) => {
+        if (!text) {
+          return;
+        }
+
+        range = insertMarkdown(ed, range, text);
+      };
+
+      run(ed, ed.state.doc.textBetween(from, to, '\n'), mode, cmd?.language, (acc) => {
+        if (Date.now() - last > 100) {
+          last = Date.now();
+          apply(acc.trim());
+        }
+      })
+        .then(({ text }) => apply(text))
         .catch(console.error)
         .finally(() => ed.off('transaction', track));
 
@@ -228,13 +263,31 @@ export function createEditorCompletion(
           return ed.chain();
         }
 
-        run(ed, prompt, 'continue')
-          .then(({ text }) => {
-            if (text) {
-              ed.chain().focus().insertContent(/^[\s,.;:!?)]/.test(text) ? text : ' ' + text).run();
-            }
-          })
-          .catch(console.error);
+        let range = { from: selection.from, to: selection.from };
+        let last = 0;
+
+        const track = ({ transaction }: any) => {
+          range = { from: transaction.mapping.map(range.from), to: transaction.mapping.map(range.to, -1) };
+        };
+        ed.on('transaction', track);
+
+        const apply = (text: string) => {
+          if (!text) {
+            return;
+          }
+
+          range = insertMarkdown(ed, range, /^[\s,.;:!?)]/.test(text) ? text : ' ' + text);
+        };
+
+        run(ed, prompt, 'continue', undefined, (acc) => {
+          if (Date.now() - last > 100) {
+            last = Date.now();
+            apply(acc.trim());
+          }
+        })
+          .then(({ text }) => apply(text))
+          .catch(console.error)
+          .finally(() => ed.off('transaction', track));
 
         return ed.chain();
       },
@@ -246,4 +299,45 @@ export function createEditorCompletion(
   }
 
   return { extension, handlers, isLoading };
+}
+
+// AI replies are markdown; parse them with the editor's own extensions so blocks and marks are kept.
+// The first block is joined into the paragraph at `range.from` instead of starting a new one.
+function insertMarkdown(ed: Editor, range: { from: number, to: number }, text: string): { from: number, to: number } {
+  let blocks: any[] = [];
+
+  try {
+    const manager = new MarkdownManager({ extensions: (ed as any).extensionManager.extensions });
+    blocks = manager.parse(text).content ?? [];
+  } catch (e) {
+    console.error(e);
+  }
+
+  const view = (ed as any).view;
+  const schema = (ed as any).schema;
+
+  if (!blocks.length) {
+    ed.chain().focus().insertContentAt(range, text).run();
+
+    return { from: range.from, to: ed.state.selection.to };
+  }
+
+  try {
+    const nodes = blocks.map((b) => schema.nodeFromJSON(b));
+    // Open both ends so the first/last textblocks merge with the surrounding paragraphs.
+    const textblocks = nodes[0].isTextblock && nodes[nodes.length - 1].isTextblock;
+    const slice = new Slice(Fragment.fromArray(nodes), textblocks ? 1 : 0, textblocks ? 1 : 0);
+    const tr = view.state.tr.replace(range.from, range.to, slice);
+    const end = range.from + slice.size;
+
+    tr.setSelection(TextSelection.near(tr.doc.resolve(Math.min(end, tr.doc.content.size))));
+    view.dispatch(tr.scrollIntoView());
+
+    return { from: range.from, to: end };
+  } catch (e) {
+    console.error(e);
+    ed.chain().focus().insertContentAt(range, text).run();
+
+    return { from: range.from, to: ed.state.selection.to };
+  }
 }

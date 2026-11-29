@@ -13,13 +13,13 @@ import { t as _plugin_vue_export_helper_default } from "./_plugin-vue_export-hel
 import { a as resolveColors, i as createColorMenu, o as toBackground, r as parseEmbedInput, t as attrsOf } from "./video-embed.js";
 import * as vue from "vue";
 import { Fragment, Teleport, camelize, computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createSlots, createTextVNode, createVNode, defineAsyncComponent, defineComponent, getCurrentInstance, getCurrentScope, guardReactiveProps, h, inject, isRef, markRaw, mergeDefaults, mergeModels, mergeProps, nextTick, normalizeClass, normalizeProps, normalizeStyle, onBeforeMount, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, openBlock, provide, reactive, ref, renderList, renderSlot, resolveDynamicComponent, shallowReactive, shallowReadonly, shallowRef, toDisplayString, toHandlers, toRef, toRefs, toValue, unref, useAttrs, useId, useModel, useSlots, useTemplateRef, watch, watchEffect, watchPostEffect, watchSyncEffect, withCtx, withKeys, withMemo, withModifiers } from "vue";
+import { Markdown } from "@tiptap/markdown";
 import { mergeAttributes } from "@tiptap/core";
 import Code from "@tiptap/extension-code";
 import HorizontalRule from "@tiptap/extension-horizontal-rule";
 import Image from "@tiptap/extension-image";
 import Mention from "@tiptap/extension-mention";
 import Placeholder from "@tiptap/extension-placeholder";
-import { Markdown } from "@tiptap/markdown";
 import StarterKit from "@tiptap/starter-kit";
 import { EditorContent, VueRenderer, useEditor } from "@tiptap/vue-3";
 import DragHandle from "@tiptap/extension-drag-handle-vue-3";

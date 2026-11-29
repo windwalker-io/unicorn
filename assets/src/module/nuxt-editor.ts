@@ -14,7 +14,7 @@ import { createTable } from './nuxt-editor-lib/table';
 import { createVideoEmbed } from './nuxt-editor-lib/video-embed';
 import { createFetchImage, createImagePasteDrop, createUploadImage } from './nuxt-editor-lib/upload';
 import { createEditorCompletion } from './nuxt-editor-lib/completion';
-import { useHttpClient } from '../composable';
+import { data as uniData } from '../data';
 // Resolved by the host Vite (@nuxt/ui/vite + Tailwind). Do not bundle here.
 // @ts-ignore
 import css from '../css/nuxt-editor.css?inline';
@@ -189,11 +189,61 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   const ai = opts.aiCompleteUrl
     ? createEditorCompletion(
       { Extension, Plugin, PluginKey, Decoration, DecorationSet },
-      async (data: any) => {
-        const { post } = await useHttpClient();
-        const res = await post(opts.aiCompleteUrl!, data, { withCredentials: false });
+      async (data: any, onDelta: (delta: string) => void) => {
+        const res = await fetch(opts.aiCompleteUrl!, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/x-ndjson',
+            'X-CSRF-Token': uniData('csrf-token') ?? '',
+          },
+          body: JSON.stringify(data),
+        });
 
-        return res.data.data.text;
+        if (!res.ok || !res.body) {
+          let message = res.statusText;
+
+          try {
+            message = (await res.json()).message || message;
+          } catch {
+            // Not JSON
+          }
+
+          throw new Error(message);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        const handle = (line: string) => {
+          if (!line.trim()) {
+            return;
+          }
+
+          const item = JSON.parse(line);
+
+          if (item.error) {
+            throw new Error(item.error);
+          }
+
+          onDelta(item.text ?? '');
+        };
+
+        for (;;) {
+          const { done, value } = await reader.read();
+
+          buffer += decoder.decode(value, { stream: !done });
+
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+          lines.forEach(handle);
+
+          if (done) {
+            handle(buffer);
+            break;
+          }
+        }
       },
       aiLoading,
     )

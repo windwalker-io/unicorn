@@ -1697,6 +1697,13 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
+declare global {
+    interface Node {
+        __unicorn?: any;
+    }
+}
+
+
 declare module '@windwalker-io/unicorn-next' {
     interface UnicornApp {
         /** @deprecated Only for code generator use. */
@@ -1706,17 +1713,14 @@ declare module '@windwalker-io/unicorn-next' {
 
 
 declare global {
-    interface Node {
-        __unicorn?: any;
-    }
-}
-
-
-declare global {
     var Alpine: AlpineGlobal;
     var TomSelect: typeof TomSelectGlobal;
     var Spectrum: typeof SpectrumGlobal;
     var Mark: any;
+}
+
+declare global {
+    var S: any;
 }
 
 
@@ -1740,8 +1744,4 @@ declare global {
 
 declare global {
     var tinymce: TinyMCE;
-}
-
-declare global {
-    var S: any;
 }

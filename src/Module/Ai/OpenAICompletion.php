@@ -6,6 +6,7 @@ namespace Unicorn\Module\Ai;
 
 use Windwalker\Core\Manager\Logger;
 use Windwalker\Http\HttpClient;
+use Windwalker\Http\HttpClientOptions;
 
 /**
  * Driver of any OpenAI compatible `chat/completions` API.
@@ -117,6 +118,105 @@ class OpenAICompletion implements AiCompletionDriverInterface
         }
 
         return $content;
+    }
+
+    public function validateMode(string $mode): void
+    {
+        $this->getInstructions($mode, '');
+    }
+
+    public function stream(string $prompt, callable $onChunk, string $mode = 'continue', string $language = ''): void
+    {
+        if (!$this->apiKey) {
+            throw new \RuntimeException('UNICORN_AI_COMPLETE_API_KEY is not configured', 500);
+        }
+
+        [$instructions, $maxTokens] = $this->getInstructions($mode, $language);
+
+        $buffer = '';
+        $errorBody = '';
+        $total = 0;
+        $finishReason = null;
+
+        $handleLine = static function (string $line) use (&$errorBody, &$total, &$finishReason, $onChunk): void {
+            $line = trim($line);
+
+            if ($line === '') {
+                return;
+            }
+
+            if (!str_starts_with($line, 'data:')) {
+                // Not an SSE event, probably an error body from the service.
+                $errorBody .= $line;
+
+                return;
+            }
+
+            $payload = trim(substr($line, 5));
+
+            if ($payload === '' || $payload === '[DONE]') {
+                return;
+            }
+
+            $json = json_decode($payload, true);
+            $delta = (string) ($json['choices'][0]['delta']['content'] ?? '');
+            $finishReason = $json['choices'][0]['finish_reason'] ?? $finishReason;
+
+            if ($delta !== '') {
+                $total += strlen($delta);
+                $onChunk($delta);
+            }
+        };
+
+        $response = new HttpClient()->post(
+            rtrim($this->apiBase, '/') . '/chat/completions',
+            json_encode(
+                [
+                    'model' => $this->model,
+                    'max_completion_tokens' => $maxTokens,
+                    'reasoning_effort' => $this->reasoningEffort,
+                    'stream' => true,
+                    'messages' => [
+                        ['role' => 'system', 'content' => $instructions],
+                        ['role' => 'user', 'content' => $prompt],
+                    ],
+                ],
+                JSON_THROW_ON_ERROR
+            ),
+            new HttpClientOptions(
+                headers: [
+                    'Content-Type' => 'application/json',
+                    'Accept' => 'text/event-stream',
+                    'Authorization' => 'Bearer ' . $this->apiKey,
+                ],
+                timeout: 120,
+                writeHandler: static function (string $chunk) use (&$buffer, $handleLine): void {
+                    $buffer .= $chunk;
+
+                    while (($pos = strpos($buffer, "\n")) !== false) {
+                        $handleLine(substr($buffer, 0, $pos));
+                        $buffer = substr($buffer, $pos + 1);
+                    }
+                },
+            )
+        );
+
+        $handleLine($buffer);
+
+        if ($response->getStatusCode() >= 400) {
+            throw new \RuntimeException(
+                'AI service error: ' . $response->getStatusCode() . ' ' . substr($errorBody, 0, 500),
+                502
+            );
+        }
+
+        if ($total === 0) {
+            Logger::warning(
+                'unicorn/ai-complete',
+                'AI returned empty content',
+                ['mode' => $mode, 'finish_reason' => $finishReason]
+            );
+        }
     }
 
     /**

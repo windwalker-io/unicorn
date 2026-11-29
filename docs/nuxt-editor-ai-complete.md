@@ -95,3 +95,17 @@ Custom modes are not affected. Requesting a disabled mode returns a 400 error.
 
 - The prompt must not be empty and is limited to 10000 characters (413 when exceeded).
 - `continue` returns at most 40 tokens, plain text only; other built-in modes preserve markdown.
+
+## 串流回應
+
+`POST /ai/complete` 回傳 `CallbackResponse`，Content-Type 為 `application/x-ndjson`，每行一個 JSON：
+
+```
+{"text":"片段"}
+{"error":"錯誤訊息"}   // 串流開始後才發生的錯誤
+```
+
+- 驗證失敗（未登入、空 prompt、過長、未知/停用模式）仍在串流前以一般 JSON 錯誤回應（4xx）。
+- 前端使用 `fetch` + `ReadableStream` 讀取，編輯器會隨串流逐步更新內容。
+- 自訂 `AiCompletionDriverInterface` 需實作 `stream(prompt, onChunk, mode, language)` 與 `validateMode(mode)`。
+- 若使用 Nginx，需關閉 buffering（控制器已送出 `X-Accel-Buffering: no`）。

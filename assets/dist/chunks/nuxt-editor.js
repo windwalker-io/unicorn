@@ -1,10 +1,12 @@
 import { t as mergeDeep } from "./arr.js";
+import { t as data } from "./data.js";
 import { d as selectOne } from "./dom.js";
 import { n as trans } from "./lang.js";
 import { n as useStack } from "./useStack.js";
 import { useHttpClient } from "../unicorn.js";
 import { a as resolveColors, i as createColorMenu, n as createVideoEmbed, o as toBackground } from "./video-embed.js";
 import { createApp, defineComponent, h, ref, shallowRef, watch } from "vue";
+import { MarkdownManager } from "@tiptap/markdown";
 //#region src/module/nuxt-editor-lib/caption-image.ts
 var imageOptions = {
 	resize: {
@@ -1576,7 +1578,7 @@ function createCompletion(deps, options) {
 function createEditorCompletion(deps, request, isLoading) {
 	let seq = 0;
 	let current = null;
-	const run = async (ed, prompt, mode, language) => {
+	const run = async (ed, prompt, mode, language, onUpdate) => {
 		const id = ++seq;
 		current = {
 			mode,
@@ -1584,13 +1586,18 @@ function createEditorCompletion(deps, request, isLoading) {
 		};
 		isLoading.value = true;
 		try {
+			let acc = "";
+			await request({
+				prompt,
+				mode,
+				language
+			}, (delta) => {
+				acc += delta;
+				onUpdate?.(acc, id);
+			});
 			return {
 				id,
-				text: (await request({
-					prompt,
-					mode,
-					language
-				})).trim()
+				text: acc.trim()
 			};
 		} finally {
 			if (id === seq) {
@@ -1607,12 +1614,16 @@ function createEditorCompletion(deps, request, isLoading) {
 		if (!selection.empty || !prompt.trim()) return;
 		if (!prompt.trim()) return;
 		try {
-			const { text } = await run(ed, prompt, "continue");
-			if (!text || ed.state.selection.from !== pos) return;
 			const storage = ed.storage.completion;
-			storage.suggestion = /^[\s,.;:!?)]/.test(text) ? text : " " + text;
-			storage.position = pos;
-			ed.view.dispatch(ed.state.tr);
+			const show = (text) => {
+				text = text.trimEnd();
+				if (!text || ed.state.selection.from !== pos) return;
+				storage.suggestion = /^[\s,.;:!?)]/.test(text) ? text : " " + text;
+				storage.position = pos;
+				ed.view.dispatch(ed.state.tr);
+			};
+			const { text } = await run(ed, prompt, "continue", void 0, (acc) => show(acc));
+			show(text);
 		} catch (e) {
 			console.error(e);
 		}
@@ -1634,9 +1645,21 @@ function createEditorCompletion(deps, request, isLoading) {
 				};
 			};
 			ed.on("transaction", track);
-			run(ed, ed.state.doc.textBetween(from, to, "\n"), mode, cmd?.language).then(({ text }) => {
-				if (text) ed.chain().focus().insertContentAt(range, text).run();
-			}).catch(console.error).finally(() => ed.off("transaction", track));
+			let last = 0;
+			const apply = (text) => {
+				if (!text) return;
+				ed.chain().focus().insertContentAt(range, toContent(ed, text)).run();
+				range = {
+					from: range.from,
+					to: ed.state.selection.to
+				};
+			};
+			run(ed, ed.state.doc.textBetween(from, to, "\n"), mode, cmd?.language, (acc) => {
+				if (Date.now() - last > 100) {
+					last = Date.now();
+					apply(acc.trim());
+				}
+			}).then(({ text }) => apply(text)).catch(console.error).finally(() => ed.off("transaction", track));
 			return ed.chain();
 		}
 	});
@@ -1648,9 +1671,32 @@ function createEditorCompletion(deps, request, isLoading) {
 			const { selection, doc } = ed.state;
 			const prompt = doc.textBetween(Math.max(0, selection.from - MAX_CONTEXT), selection.from, "\n");
 			if (!prompt.trim()) return ed.chain();
-			run(ed, prompt, "continue").then(({ text }) => {
-				if (text) ed.chain().focus().insertContent(/^[\s,.;:!?)]/.test(text) ? text : " " + text).run();
-			}).catch(console.error);
+			let range = {
+				from: selection.from,
+				to: selection.from
+			};
+			let last = 0;
+			const track = ({ transaction }) => {
+				range = {
+					from: transaction.mapping.map(range.from),
+					to: transaction.mapping.map(range.to, -1)
+				};
+			};
+			ed.on("transaction", track);
+			const apply = (text) => {
+				if (!text) return;
+				ed.chain().focus().insertContentAt(range, toContent(ed, /^[\s,.;:!?)]/.test(text) ? text : " " + text)).run();
+				range = {
+					from: range.from,
+					to: ed.state.selection.to
+				};
+			};
+			run(ed, prompt, "continue", void 0, (acc) => {
+				if (Date.now() - last > 100) {
+					last = Date.now();
+					apply(acc.trim());
+				}
+			}).then(({ text }) => apply(text)).catch(console.error).finally(() => ed.off("transaction", track));
 			return ed.chain();
 		}
 	} };
@@ -1660,6 +1706,16 @@ function createEditorCompletion(deps, request, isLoading) {
 		handlers,
 		isLoading
 	};
+}
+function toContent(ed, text) {
+	try {
+		const blocks = new MarkdownManager({ extensions: ed.extensionManager.extensions }).parse(text).content ?? [];
+		if (blocks.length === 1 && blocks[0].type === "paragraph") return blocks[0].content ?? text;
+		return blocks.length ? blocks : text;
+	} catch (e) {
+		console.error(e);
+		return text;
+	}
 }
 //#endregion
 //#region src/css/nuxt-editor.css?inline
@@ -1760,9 +1816,43 @@ async function mount(element, options) {
 		PluginKey,
 		Decoration,
 		DecorationSet
-	}, async (data) => {
-		const { post } = await useHttpClient();
-		return (await post(opts.aiCompleteUrl, data, { withCredentials: false })).data.data.text;
+	}, async (data$1, onDelta) => {
+		const res = await fetch(opts.aiCompleteUrl, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				"Accept": "application/x-ndjson",
+				"X-CSRF-Token": data("csrf-token") ?? ""
+			},
+			body: JSON.stringify(data$1)
+		});
+		if (!res.ok || !res.body) {
+			let message = res.statusText;
+			try {
+				message = (await res.json()).message || message;
+			} catch {}
+			throw new Error(message);
+		}
+		const reader = res.body.getReader();
+		const decoder = new TextDecoder();
+		let buffer = "";
+		const handle = (line) => {
+			if (!line.trim()) return;
+			const item = JSON.parse(line);
+			if (item.error) throw new Error(item.error);
+			onDelta(item.text ?? "");
+		};
+		for (;;) {
+			const { done, value } = await reader.read();
+			buffer += decoder.decode(value, { stream: !done });
+			const lines = buffer.split("\n");
+			buffer = lines.pop() ?? "";
+			lines.forEach(handle);
+			if (done) {
+				handle(buffer);
+				break;
+			}
+		}
 	}, aiLoading) : void 0;
 	const handlers = {
 		...customHandlers,
