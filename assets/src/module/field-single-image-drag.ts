@@ -182,6 +182,18 @@ export class SingleImageDragElement extends HTMLElement {
     });
   }
 
+  /**
+   * Merge new options at runtime. Size, accept, crop and ajax options take effect on the next action.
+   * Changing modalTarget is not supported after connection.
+   */
+  setOptions(options: Partial<SingleImageDragOptions>) {
+    this.options = mergeDeep({}, this.options, options);
+
+    if (this.cropper && options.width && options.height) {
+      this.cropper.setAspectRatio(this.options.width / this.options.height);
+    }
+  }
+
   getInputAccept() {
     let accept = this.options.accept;
 

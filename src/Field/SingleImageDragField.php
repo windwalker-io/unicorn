@@ -71,6 +71,19 @@ class SingleImageDragField extends TextField
             $options['max_size'] = (int) $maxSize;
         }
 
+        $sizeOptions = [
+            'max_width' => $this->getMaxWidth(),
+            'min_width' => $this->getMinWidth(),
+            'max_height' => $this->getMaxHeight(),
+            'min_height' => $this->getMinHeight(),
+        ];
+
+        foreach ($sizeOptions as $key => $value) {
+            if ($value !== null && $value !== '') {
+                $options[$key] = (int) $value;
+            }
+        }
+
         if ($ajax = $this->getAjax()) {
             if (is_bool($ajax)) {
                 $options['ajax_url'] = (string) $this->getBuiltInUploadUrl($this->getUploadProfile() ?? 'image')->var('resize', 0);
