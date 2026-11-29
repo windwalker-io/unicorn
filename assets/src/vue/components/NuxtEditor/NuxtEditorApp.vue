@@ -6,6 +6,7 @@ import UEditor from '@nuxt/ui/components/Editor.vue';
 import { trans } from '../../../service/lang';
 import { useLinkAutoSelect } from '../../../composable/nuxt-editor/useLinkAutoSelect';
 import EditorDragHandle from './EditorDragHandle.vue';
+import EditorReady from './EditorReady.vue';
 import EditorToolbars from './EditorToolbars.vue';
 import TableHandle from './TableHandle.vue';
 import type { AnyExtension, Content } from '@tiptap/core';
@@ -34,7 +35,7 @@ const emit = defineEmits<{
 
 const linkAutoSelect = useLinkAutoSelect();
 
-function onCreate({ editor }: { editor: Editor }) {
+function onCreate(editor: Editor) {
   linkAutoSelect.bind(editor);
   emit('create', editor);
 }
@@ -56,8 +57,8 @@ function onCreate({ editor }: { editor: Editor }) {
       :ui="{ base: 'p-4 pl-16 sm:p-4 sm:pl-16 min-h-48 border border-default rounded-md' }"
       v-bind="editorProps"
       @update:model-value="emit('update:modelValue', $event)"
-      @create="onCreate"
     >
+      <EditorReady :editor="editor" @ready="onCreate" />
       <template v-if="editable">
         <EditorToolbars
           :editor="editor"

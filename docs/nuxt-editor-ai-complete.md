@@ -96,16 +96,31 @@ Custom modes are not affected. Requesting a disabled mode returns a 400 error.
 - The prompt must not be empty and is limited to 10000 characters (413 when exceeded).
 - `continue` returns at most 40 tokens, plain text only; other built-in modes preserve markdown.
 
-## 串流回應
+### Streaming response
 
-`POST /ai/complete` 回傳 `CallbackResponse`，Content-Type 為 `application/x-ndjson`，每行一個 JSON：
+`POST /ai/complete` returns a `CallbackResponse` with `Content-Type: application/x-ndjson`, one JSON object per line:
 
 ```
-{"text":"片段"}
-{"error":"錯誤訊息"}   // 串流開始後才發生的錯誤
+{"text":"chunk"}
+{"error":"message"}   // an error that happens after streaming has started
 ```
 
-- 驗證失敗（未登入、空 prompt、過長、未知/停用模式）仍在串流前以一般 JSON 錯誤回應（4xx）。
-- 前端使用 `fetch` + `ReadableStream` 讀取，編輯器會隨串流逐步更新內容。
-- 自訂 `AiCompletionDriverInterface` 需實作 `stream(prompt, onChunk, mode, language)` 與 `validateMode(mode)`。
-- 若使用 Nginx，需關閉 buffering（控制器已送出 `X-Accel-Buffering: no`）。
+- Validation failures (not logged in, empty or oversized prompt, unknown or disabled mode) are still returned as a normal JSON error (4xx) before streaming starts.
+- The client reads the body with `fetch` + `ReadableStream`, and the editor updates progressively.
+- A custom `AiCompletionDriverInterface` must implement `stream(prompt, onChunk, mode, language)` and `validateMode(mode)`.
+- With Nginx, disable buffering (the controller already sends `X-Accel-Buffering: no`).
+
+### External insert API
+
+The controller returned by `u.$ui.nuxtEditor.init(selector)` lets outside code write into the editor:
+
+```js
+const editor = await u.$ui.nuxtEditor.init('#input-item-fulltext');
+
+editor.insert('# Title\n\nParagraph **bold**', { format: 'markdown', position: 'replace-all' });
+editor.getSelection(); // selected plain text
+editor.focus();
+```
+
+- `format`: `markdown` (default), `html`, `text`.
+- `position`: `cursor`, `start`, `end`, `replace-selection` (default), `replace-all`.

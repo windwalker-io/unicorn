@@ -13,12 +13,13 @@ import { createCodeBlock } from './nuxt-editor-lib/code-block';
 import { createTable } from './nuxt-editor-lib/table';
 import { createVideoEmbed } from './nuxt-editor-lib/video-embed';
 import { createFetchImage, createImagePasteDrop, createUploadImage } from './nuxt-editor-lib/upload';
-import { createEditorCompletion } from './nuxt-editor-lib/completion';
+import { createEditorCompletion, insertContent, type InsertOptions } from './nuxt-editor-lib/completion';
 import { data as uniData } from '../data';
 // Resolved by the host Vite (@nuxt/ui/vite + Tailwind). Do not bundle here.
 // @ts-ignore
 import css from '../css/nuxt-editor.css?inline';
 
+export type { InsertOptions } from './nuxt-editor-lib/completion';
 export type { NuxtEditorOptions, NuxtEditorToolbars, NuxtEditorToolbarOverride } from './nuxt-editor-lib/types';
 
 export interface NuxtEditorController {
@@ -27,7 +28,9 @@ export interface NuxtEditorController {
   readonly editor: Editor | null;
   getValue(): string;
   setValue(value: string): void;
-  insert(content: string): void;
+  insert(content: string, options?: InsertOptions): void;
+  getSelection(): string;
+  focus(): void;
   setEditable(editable: boolean): void;
   destroy(): void;
 }
@@ -326,8 +329,18 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
     setValue(value: string) {
       set(value);
     },
-    insert(html: string) {
-      editor.value?.chain().focus().insertContent(html).run();
+    insert(content: string, options?: InsertOptions) {
+      if (editor.value) {
+        insertContent(editor.value, content, options);
+      }
+    },
+    getSelection() {
+      const ed = editor.value;
+
+      return ed ? ed.state.doc.textBetween(ed.state.selection.from, ed.state.selection.to, '\n') : '';
+    },
+    focus() {
+      editor.value?.commands.focus();
     },
     setEditable(value: boolean) {
       editable.value = value;

@@ -1,6 +1,6 @@
 import { MarkdownManager } from '@tiptap/markdown';
 import { Fragment, Slice } from '@tiptap/pm/model';
-import { TextSelection } from '@tiptap/pm/state';
+import { Selection, TextSelection } from '@tiptap/pm/state';
 import type { Editor } from '../../vue/components/NuxtEditor/types';
 
 export type AiMode = 'continue' | 'fix' | 'extend' | 'reduce' | 'simplify' | 'summarize' | 'translate';
@@ -340,4 +340,40 @@ function insertMarkdown(ed: Editor, range: { from: number, to: number }, text: s
 
     return { from: range.from, to: ed.state.selection.to };
   }
+}
+
+export interface InsertOptions {
+  format?: 'markdown' | 'html' | 'text';
+  position?: 'cursor' | 'start' | 'end' | 'replace-selection' | 'replace-all';
+}
+
+// Public insert API for external code. Defaults: markdown at the cursor (replacing any selection).
+export function insertContent(ed: Editor, content: string, options: InsertOptions = {}) {
+  const { format = 'markdown', position = 'replace-selection' } = options;
+  const doc = ed.state.doc;
+  let range: { from: number, to: number };
+
+  switch (position) {
+    case 'start':
+      range = { from: Selection.atStart(doc).from, to: Selection.atStart(doc).from };
+      break;
+    case 'end':
+      range = { from: Selection.atEnd(doc).to, to: Selection.atEnd(doc).to };
+      break;
+    case 'replace-all':
+      range = { from: 0, to: doc.content.size };
+      break;
+    case 'cursor':
+      range = { from: ed.state.selection.to, to: ed.state.selection.to };
+      break;
+    default:
+      range = { from: ed.state.selection.from, to: ed.state.selection.to };
+  }
+
+  if (format === 'markdown') {
+    insertMarkdown(ed, range, content);
+    return;
+  }
+
+  ed.chain().focus().insertContentAt(range, content, { parseOptions: { preserveWhitespace: format === 'text' ? 'full' : false } }).run();
 }
