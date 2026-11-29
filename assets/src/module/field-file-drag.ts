@@ -94,7 +94,7 @@ export class FileDragElement extends HTMLElement {
     if (!button) {
       button = document.createElement('button');
       button.type = 'button';
-      button.setAttribute('class', 'c-file-drag-input__button btn btn-success btn-sm px-2 py-1');
+      button.setAttribute('class', 'c-file-drag-input__button px-2 py-1');
       button.innerText = __('unicorn.field.file.drag.button.text');
       this.overlayLabel.appendChild(button);
     }
@@ -116,7 +116,7 @@ export class FileDragElement extends HTMLElement {
         <span class="label-text d-block">
             <span class="fa fa-upload"></span>
         </span>
-        <button type="button" class="c-file-drag-input__button btn btn-success btn-sm px-2 py-1">
+        <button type="button" class="c-file-drag-input__button px-2 py-1">
             ${btnText}
         </button>
     </label>`);

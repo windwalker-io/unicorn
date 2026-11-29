@@ -81,7 +81,7 @@ $placeholderInput['data-role'] = 'placeholder';
             <span class="label-text d-block">
                 <span class="fa fa-upload"></span>
             </span>
-            <button type="button" class="c-file-drag-input__button btn btn-success btn-sm px-2 py-1">
+            <button type="button" class="c-file-drag-input__button px-2 py-1">
                 @lang('unicorn.field.file.drag.button.text')
             </button>
         </label>
