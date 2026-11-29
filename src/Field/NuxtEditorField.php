@@ -32,6 +32,21 @@ class NuxtEditorField extends AbstractEditorField
     public protected(set) ?\Closure $configureOptionsCallback = null;
 
     /**
+     * Built-in AI actions, keyed by action name. Edit entries to set `label` / `icon`, or remove entries to hide them.
+     *
+     * @var  array<string, array{action: string, label?: string, icon?: string}>
+     */
+    protected array $aiActions = [
+        'fix' => ['action' => 'fix'],
+        'extend' => ['action' => 'extend'],
+        'reduce' => ['action' => 'reduce'],
+        'simplify' => ['action' => 'simplify'],
+        'continue' => ['action' => 'continue'],
+        'summarize' => ['action' => 'summarize'],
+        'translate' => ['action' => 'translate'],
+    ];
+
+    /**
      * Global defaults. Accepts an array or a NuxtFieldOptions (only the set values are applied).
      */
     public static array|NuxtFieldOptions $defaultOptions = [];
@@ -51,21 +66,6 @@ class NuxtEditorField extends AbstractEditorField
 
         return $input;
     }
-
-    /**
-     * Built-in AI actions, keyed by action name. Edit entries to set `label` / `icon`, or remove entries to hide them.
-     *
-     * @var  array<string, array{action: string, label?: string, icon?: string}>
-     */
-    protected array $aiActions = [
-        'fix' => ['action' => 'fix'],
-        'extend' => ['action' => 'extend'],
-        'reduce' => ['action' => 'reduce'],
-        'simplify' => ['action' => 'simplify'],
-        'continue' => ['action' => 'continue'],
-        'summarize' => ['action' => 'summarize'],
-        'translate' => ['action' => 'translate'],
-    ];
 
     public function prepareEditorScript(): void
     {
@@ -117,6 +117,27 @@ class NuxtEditorField extends AbstractEditorField
             ?? (string) $this->getBuiltInUploadUrl(
                 $this->getUploadProfile() ?: $profile ?? 'image'
             );
+    }
+
+    /**
+     * Replace the whole AI action list. An entry is an action name, an `'action' => 'Label'` pair,
+     * or an array with `action`, `label` and `icon`.
+     *
+     * @param  array<string|array{action: string, label?: string, icon?: string}>  $actions
+     */
+    public function aiActions(array $actions): static
+    {
+        $this->aiActions = [];
+
+        foreach ($actions as $key => $item) {
+            match (true) {
+                is_array($item) => $this->addAiAction($item['action'], $item['label'] ?? null, $item['icon'] ?? null),
+                is_string($key) => $this->addAiAction($key, (string) $item),
+                default => $this->addAiAction((string) $item),
+            };
+        }
+
+        return $this;
     }
 
     /**

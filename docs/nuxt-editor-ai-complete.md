@@ -36,7 +36,7 @@ API errors and empty results are written to the `unicorn/ai` log channel.
 
 ### Customize the Improve menu
 
-Use `aiActions` to choose which actions are shown and in what order. An entry is an action name, an
+Use `aiActions()` on the field to choose which actions are shown and in what order. An entry is an action name, an
 `'action' => 'Label'` pair, or an array with `action`, `label` and `icon`. Unknown names are ignored.
 `icon` is a string of CSS classes (see [Extra CSS and icon fonts](#extra-css-and-icon-fonts)).
 Available actions: `fix`, `extend`, `reduce`, `simplify`, `continue`, `summarize`, `translate`.
@@ -112,8 +112,8 @@ loaded with the options above. Iconify names are not supported.
 
 `addAiAction(string $action, ?string $label = null, ?string $icon = null)` adds or replaces an entry in the field's
 built-in list `NuxtEditorField::$aiActions` (keyed by action name, all seven actions by default). To change the
-defaults for every field, override that property in a subclass. A list given with `aiActions` in `editorOptions`
-replaces the whole built-in list.
+defaults for every field, override that property in a subclass. `aiActions()` replaces the whole list, so call `addAiAction()` after it. An `aiActions` list given in `editorOptions`
+still takes priority over both.
 
 ### Limits
 
