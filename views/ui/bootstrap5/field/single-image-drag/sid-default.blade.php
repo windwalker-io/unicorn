@@ -37,11 +37,6 @@ $image = $field->getValue() ?: $field->getDefaultImage() ?: $imageHelper->placeh
 $previewHandler = $field->getPreviewHandler() ?? fn() => $asset->appendVersion($image, \Windwalker\uid());
 $image = $previewHandler($image);
 
-$maxWidth = $field->getMaxWidth();
-$minWidth = $field->getMinWidth();
-$maxHeight = $field->getMaxHeight();
-$minHeight = $field->getMinHeight();
-
 $options['modalTarget'] = '#' . $field->getId('__modal');
 
 ?>
@@ -80,39 +75,8 @@ $options['modalTarget'] = '#' . $field->getId('__modal');
                         <div class="c-sid-default__upload-desc">
                             @lang('unicorn.field.sid.drop.desc')
                         </div>
-                        @if ($field->isShowSizeNotice())
-                            @if ($options['crop'] ?? false)
-                                <div class="c-sid-default__size-info">
-                                    @lang('unicorn.field.sid.crop.size.desc', $options['width'], $options['height'])
-                                </div>
-                            @elseif ($maxHeight || $maxWidth || $minWidth || $minHeight)
-                                <div class="c-sid-default__size-info">
-                                    @if ($minWidth || $maxHeight)
-                                        <div class="c-sid-default__max-size">
-                                            @if ($maxWidth !== null && $maxHeight !== null)
-                                                @lang('unicorn.field.sid.max.width.height', $maxWidth, $maxHeight)
-                                            @elseif ($maxWidth !== null)
-                                                @lang('unicorn.field.sid.max.width', $maxWidth)
-                                            @elseif ($maxHeight !== null)
-                                                @lang('unicorn.field.sid.max.height', $maxHeight)
-                                            @endif
-                                        </div>
-                                    @endif
-
-                                    @if ($minWidth || $minHeight)
-                                        <div class="c-sid-default__min-size">
-                                            @if ($minWidth !== null && $minHeight !== null)
-                                                @lang('unicorn.field.sid.min.width.height', $minWidth, $minHeight)
-                                            @elseif ($minWidth !== null)
-                                                @lang('unicorn.field.sid.min.width', $minWidth)
-                                            @elseif ($minHeight !== null)
-                                                @lang('unicorn.field.sid.min.height', $minHeight)
-                                            @endif
-                                        </div>
-                                    @endif
-                                </div>
-                            @endif
-                        @endif
+                        {{-- Size notice text is rendered by JS from options --}}
+                        <div class="c-sid-default__size-info" data-sid="size-notice" style="display: none;"></div>
                         <div id="{{ $field->getId('__loader') }}"
                             class="spinner-border c-sid-default__loader"
                             style="display: none;">

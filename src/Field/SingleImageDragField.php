@@ -67,6 +67,8 @@ class SingleImageDragField extends TextField
     {
         $this->formScript->singleImageDrag();
 
+        $options['show_size_notice'] = (bool) $this->isShowSizeNotice();
+
         if ($maxSize = $this->getMaxSize()) {
             $options['max_size'] = (int) $maxSize;
         }

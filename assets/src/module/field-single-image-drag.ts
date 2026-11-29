@@ -18,6 +18,7 @@ export interface SingleImageDragOptions {
   max_height?: number;
   min_height?: number;
   max_size?: number;
+  show_size_notice?: boolean;
   modalTarget: string;
 }
 
@@ -50,6 +51,7 @@ export class SingleImageDragElement extends HTMLElement {
   private dragarea: HTMLDivElement | null = null;
   private previewImage!: HTMLImageElement;
   private removeCheckbox!: HTMLInputElement;
+  private sizeNotice!: HTMLDivElement;
   private modalElement!: HTMLDivElement;
   private modal!: Modal;
   private cropContainer!: HTMLDivElement;
@@ -75,6 +77,7 @@ export class SingleImageDragElement extends HTMLElement {
     this.dragarea = this.querySelector<HTMLDivElement>('[data-sid=dragarea]');
     this.previewImage = this.querySelector<HTMLImageElement>('[data-sid=preview]')!;
     this.removeCheckbox = this.querySelector<HTMLInputElement>('[data-sid=remove]')!;
+    this.sizeNotice = this.querySelector<HTMLDivElement>('[data-sid=size-notice]')!;
 
     this.modalElement = document.querySelector<HTMLDivElement>(this.options.modalTarget)!;
     this.modal = Modal.getOrCreateInstance(this.modalElement);
@@ -97,8 +100,49 @@ export class SingleImageDragElement extends HTMLElement {
     });
 
     this.bindEvents();
+    this.renderSizeNotice();
 
     this.style.visibility = '';
+  }
+
+  /**
+   * Render the size notice text from options. Hidden when there is nothing to show.
+   */
+  renderSizeNotice() {
+    if (!this.sizeNotice) {
+      return;
+    }
+
+    const o = this.options;
+    const lines: string[] = [];
+
+    if (o.show_size_notice && o.crop) {
+      lines.push(__('unicorn.field.sid.crop.size.desc', o.width, o.height));
+    } else if (o.show_size_notice) {
+      if (o.max_width !== undefined && o.max_height !== undefined) {
+        lines.push(__('unicorn.field.sid.max.width.height', o.max_width, o.max_height));
+      } else if (o.max_width !== undefined) {
+        lines.push(__('unicorn.field.sid.max.width', o.max_width));
+      } else if (o.max_height !== undefined) {
+        lines.push(__('unicorn.field.sid.max.height', o.max_height));
+      }
+
+      if (o.min_width !== undefined && o.min_height !== undefined) {
+        lines.push(__('unicorn.field.sid.min.width.height', o.min_width, o.min_height));
+      } else if (o.min_width !== undefined) {
+        lines.push(__('unicorn.field.sid.min.width', o.min_width));
+      } else if (o.min_height !== undefined) {
+        lines.push(__('unicorn.field.sid.min.height', o.min_height));
+      }
+    }
+
+    this.sizeNotice.replaceChildren(...lines.map((text) => {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div;
+    }));
+
+    this.sizeNotice.style.display = lines.length ? '' : 'none';
   }
 
   bindEvents() {
@@ -192,6 +236,8 @@ export class SingleImageDragElement extends HTMLElement {
     if (this.cropper && options.width && options.height) {
       this.cropper.setAspectRatio(this.options.width / this.options.height);
     }
+
+    this.renderSizeNotice();
   }
 
   getInputAccept() {
