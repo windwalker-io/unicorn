@@ -98,8 +98,13 @@ async function init() {
 			e.stopPropagation();
 			const im = document.querySelector(target);
 			if (!im) return;
-			if ("src" in el) im.open(el.src, options);
-			else if ("href" in el) im.open(el.href, options);
+			let href = el.dataset.href;
+			if (!href) {
+				if ("src" in el) href = el.src;
+				else if ("href" in el) href = el.href;
+			}
+			if (!href) return;
+			im.open(href, options);
 		});
 	} });
 }

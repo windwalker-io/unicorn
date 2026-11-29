@@ -158,11 +158,21 @@ async function init() {
           return;
         }
 
-        if ('src' in el) {
-          im.open(el.src, options);
-        } else if ('href' in el) {
-          im.open(el.href, options);
+        let href: string | undefined = el.dataset.href;
+
+        if (!href) {
+          if ('src' in el) {
+            href = el.src as string;
+          } else if ('href' in el) {
+            href = el.href as string;
+          }
         }
+
+        if (!href) {
+          return;
+        }
+
+        im.open(href, options);
       });
     }
   });
