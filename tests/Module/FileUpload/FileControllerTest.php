@@ -16,6 +16,7 @@ use Unicorn\Upload\FileUploadService;
 use Unicorn\Upload\ImageRedrawProcessor;
 use Unicorn\Upload\ResizeConfig;
 use Windwalker\Core\Application\AppContext;
+use Windwalker\Core\Auth\UserAuthAdapterInterface;
 use Windwalker\Core\Http\AppRequest;
 use Windwalker\DI\Container;
 use Windwalker\Http\Helper\UploadedFileHelper;
@@ -103,6 +104,14 @@ class FileControllerTest extends TestCase
         return $result;
     }
 
+    private function createUserAuth(): UserAuthAdapterInterface
+    {
+        $userAuth = $this->createStub(UserAuthAdapterInterface::class);
+        $userAuth->method('isLogin')->willReturn(true);
+
+        return $userAuth;
+    }
+
     #[Test]
     public function uploadThrowsWhenProfileIsNotFound(): void
     {
@@ -113,7 +122,7 @@ class FileControllerTest extends TestCase
         $this->expectExceptionMessage('Unable to find profile: unknown');
         $this->expectExceptionCode(400);
 
-        $this->controller->upload($request, $app);
+        $this->controller->upload($request, $app, $this->createUserAuth());
     }
 
     #[Test]
@@ -126,7 +135,7 @@ class FileControllerTest extends TestCase
         $this->expectExceptionMessage('Invalid file data');
         $this->expectExceptionCode(400);
 
-        $this->controller->upload($request, $app);
+        $this->controller->upload($request, $app, $this->createUserAuth());
     }
 
     #[Test]
@@ -142,7 +151,7 @@ class FileControllerTest extends TestCase
 
         $request = $this->createRequest(['profile' => 'default', 'data' => $data, 'path' => 'images/a.png']);
 
-        $result = $this->controller->upload($request, $this->createContext($service));
+        $result = $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         self::assertSame(['url' => 'https://example.com/images/a.png'], $result);
     }
@@ -157,7 +166,7 @@ class FileControllerTest extends TestCase
         $this->expectExceptionMessage('Upload fail');
         $this->expectExceptionCode(400);
 
-        $this->controller->upload($request, $app);
+        $this->controller->upload($request, $app, $this->createUserAuth());
     }
 
     #[Test]
@@ -170,7 +179,7 @@ class FileControllerTest extends TestCase
         $app = $this->createContext($this->createService(['handleFile']), debug: false);
 
         try {
-            $this->controller->upload($request, $app);
+            $this->controller->upload($request, $app, $this->createUserAuth());
             self::fail('Exception expected.');
         } catch (\RuntimeException $e) {
             self::assertSame('Upload fail', $e->getMessage());
@@ -187,7 +196,7 @@ class FileControllerTest extends TestCase
         $app = $this->createContext($this->createService(['handleFile']), debug: true);
 
         try {
-            $this->controller->upload($request, $app);
+            $this->controller->upload($request, $app, $this->createUserAuth());
             self::fail('Exception expected.');
         } catch (\RuntimeException $e) {
             self::assertSame(
@@ -213,7 +222,7 @@ class FileControllerTest extends TestCase
             $file
         );
 
-        $result = $this->controller->upload($request, $this->createContext($service));
+        $result = $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         self::assertSame(['url' => 'https://example.com/docs/a.txt'], $result);
     }
@@ -229,7 +238,7 @@ class FileControllerTest extends TestCase
             $this->createUploadedFile()
         );
 
-        $this->controller->upload($request, $this->createContext($service));
+        $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         self::assertSame('custom/dir', $service->options->dir);
     }
@@ -245,7 +254,7 @@ class FileControllerTest extends TestCase
             $this->createUploadedFile()
         );
 
-        $this->controller->upload($request, $this->createContext($service));
+        $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         $config = $service->getResizeConfig();
 
@@ -267,7 +276,7 @@ class FileControllerTest extends TestCase
             $this->createUploadedFile()
         );
 
-        $this->controller->upload($request, $this->createContext($service));
+        $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         self::assertSame(300, $service->getResizeConfig()->width);
         self::assertSame(200, $service->getResizeConfig()->height);
@@ -285,7 +294,7 @@ class FileControllerTest extends TestCase
             $this->createUploadedFile()
         );
 
-        $this->controller->upload($request, $this->createContext($service));
+        $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         self::assertSame(70, $service->getResizeConfig()->quality);
         self::assertSame(100, $service->getResizeConfig()->width);
@@ -302,7 +311,7 @@ class FileControllerTest extends TestCase
             $this->createUploadedFile()
         );
 
-        $this->controller->upload($request, $this->createContext($service));
+        $this->controller->upload($request, $this->createContext($service), $this->createUserAuth());
 
         self::assertFalse($service->getResizeConfig()->enabled);
     }
