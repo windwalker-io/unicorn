@@ -407,6 +407,9 @@ export class UnicornFieldValidation {
 
   protected ownCustomMessage = '';
 
+  // Increased on every validity check, so late async results from an older check can be ignored.
+  protected customValidationSeq = 0;
+
   get validationMessage(): string {
     return this.$input?.validationMessage || '';
   }
@@ -526,6 +529,8 @@ export class UnicornFieldValidation {
       this.setCustomValidity('');
     }
 
+    this.customValidationSeq++;
+
     let valid = this.$input.checkValidity();
 
     if (valid && this.$form) {
@@ -563,11 +568,18 @@ export class UnicornFieldValidation {
 
         const options = Object.assign({}, params, validator.options);
 
-        let r = validator.handler(this.$input.value, this.$input, options, this);
+        const seq = this.customValidationSeq;
+        const value = this.$input.value;
+
+        let r = validator.handler(value, this.$input, options, this);
 
         // If return is a promise, push to stack and resolve later
         if (r instanceof Promise || (typeof r === 'object' && r.then)) {
           r.then((result: boolean) => {
+            if (this.isStaleAsyncResult(seq, value)) {
+              return;
+            }
+
             this.handleAsyncCustomResult(result, validator, params);
           });
           continue;
@@ -606,6 +618,8 @@ export class UnicornFieldValidation {
       this.setCustomValidity('');
     }
 
+    this.customValidationSeq++;
+
     let valid = this.$input.checkValidity();
 
     if (valid && this.$form) {
@@ -641,10 +655,16 @@ export class UnicornFieldValidation {
         }
 
         const options = Object.assign({}, params, validator.options || {});
+        const seq = this.customValidationSeq;
+        const value = this.$input.value;
 
         promises.push(
-          Promise.resolve(validator.handler(this.$input.value, this.$input, options, this))
+          Promise.resolve(validator.handler(value, this.$input, options, this))
             .then((r) => {
+              if (this.isStaleAsyncResult(seq, value)) {
+                return r;
+              }
+
               results.push(this.handleAsyncCustomResult(r, validator, params));
 
               return r;
@@ -817,6 +837,11 @@ export class UnicornFieldValidation {
     }
 
     return result;
+  }
+
+  // A result is stale when a newer check started, or the input value has changed since the validator was called.
+  protected isStaleAsyncResult(seq: number, value: string): boolean {
+    return seq !== this.customValidationSeq || this.$input?.value !== value;
   }
 
   handleAsyncCustomResult(

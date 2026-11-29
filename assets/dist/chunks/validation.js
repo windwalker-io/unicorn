@@ -423,6 +423,7 @@ var UnicornFieldValidation = class {
 		return Boolean(this.mergedOptions.inputOptions);
 	}
 	ownCustomMessage = "";
+	customValidationSeq = 0;
 	get validationMessage() {
 		return this.$input?.validationMessage || "";
 	}
@@ -482,6 +483,7 @@ var UnicornFieldValidation = class {
 		if (this.$input.closest("[data-novalidate]")) return true;
 		if (this.hasChildDirectives()) return true;
 		if (!this.hasExternalCustomValidity()) this.setCustomValidity("");
+		this.customValidationSeq++;
 		let valid = this.$input.checkValidity();
 		if (valid && this.$form) valid = this.runCustomValidity();
 		this.updateValidClass(valid);
@@ -494,17 +496,20 @@ var UnicornFieldValidation = class {
 		if (this.$input.value !== "" && validates.length) {
 			if (!this.checkCustomDataAttributeValidity()) return false;
 			for (const validatorName of validates) {
-				const [validator, options] = this.getValidator(validatorName) || [null, {}];
+				const [validator, params] = this.getValidator(validatorName) || [null, {}];
 				if (!validator) continue;
-				Object.assign(options, validator.options);
-				let r = validator.handler(this.$input.value, this.$input, options, this);
+				const options = Object.assign({}, params, validator.options);
+				const seq = this.customValidationSeq;
+				const value = this.$input.value;
+				let r = validator.handler(value, this.$input, options, this);
 				if (r instanceof Promise || typeof r === "object" && r.then) {
 					r.then((result) => {
-						this.handleAsyncCustomResult(result, validator);
+						if (this.isStaleAsyncResult(seq, value)) return;
+						this.handleAsyncCustomResult(result, validator, params);
 					});
 					continue;
 				}
-				if (!this.handleCustomResult(r, validator)) {
+				if (!this.handleCustomResult(r, validator, params)) {
 					result = false;
 					break;
 				}
@@ -518,6 +523,7 @@ var UnicornFieldValidation = class {
 		if (this.$input.hasAttribute("[data-novalidate]")) return true;
 		if (this.hasChildDirectives()) return true;
 		if (!this.hasExternalCustomValidity()) this.setCustomValidity("");
+		this.customValidationSeq++;
 		let valid = this.$input.checkValidity();
 		if (valid && this.$form) valid = await this.runCustomValidityAsync();
 		this.updateValidClass(valid);
@@ -531,11 +537,14 @@ var UnicornFieldValidation = class {
 		if (this.$input.value !== "" && validates.length) {
 			if (!this.checkCustomDataAttributeValidity()) return false;
 			for (const validatorName of validates) {
-				let [validator, options] = this.getValidator(validatorName) || [null, {}];
+				const [validator, params] = this.getValidator(validatorName) || [null, {}];
 				if (!validator) continue;
-				options = Object.assign({}, options, validator.options || {});
-				promises.push(Promise.resolve(validator.handler(this.$input.value, this.$input, options, this)).then((r) => {
-					results.push(this.handleAsyncCustomResult(r, validator));
+				const options = Object.assign({}, params, validator.options || {});
+				const seq = this.customValidationSeq;
+				const value = this.$input.value;
+				promises.push(Promise.resolve(validator.handler(value, this.$input, options, this)).then((r) => {
+					if (this.isStaleAsyncResult(seq, value)) return r;
+					results.push(this.handleAsyncCustomResult(r, validator, params));
 					return r;
 				}));
 			}
@@ -616,25 +625,28 @@ var UnicornFieldValidation = class {
 		}
 		return [validator, options];
 	}
-	handleCustomResult(result, validator) {
+	handleCustomResult(result, validator, params) {
 		if (typeof result === "string") {
 			this.setCustomValidity(result);
 			result = result === "";
 		} else if (result === void 0) result = true;
 		if (result) this.setCustomValidity("");
-		else if (validator) this.raiseCustomErrorState(validator);
+		else if (validator) this.raiseCustomErrorState(validator, params);
 		return result;
 	}
-	handleAsyncCustomResult(result, validator) {
-		result = this.handleCustomResult(result, validator);
+	isStaleAsyncResult(seq, value) {
+		return seq !== this.customValidationSeq || this.$input?.value !== value;
+	}
+	handleAsyncCustomResult(result, validator, params) {
+		result = this.handleCustomResult(result, validator, params);
 		this.$input?.checkValidity();
 		this.updateValidClass(result);
 		return result;
 	}
-	raiseCustomErrorState(validator) {
+	raiseCustomErrorState(validator, params = {}) {
 		let help;
 		if (this.$input?.validationMessage === "") {
-			help = validator.options?.notice;
+			help = params.notice ?? validator.options?.notice;
 			if (typeof help === "function") help = help(this.$input, this);
 			if (help != null) this.setCustomValidity(help);
 		}
