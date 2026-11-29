@@ -317,6 +317,16 @@ class S3Service
             return ltrim(substr($url, strlen($host)), '/');
         }
 
+        $publicHost = $this->getPublicHost();
+
+        if ($publicHost) {
+            $host = $this->appendSubfolder(new Uri($publicHost))->__toString();
+
+            if (str_starts_with($url, $host)) {
+                return ltrim(substr($url, strlen($host)), '/');
+            }
+        }
+
         $host = $this->getCDNHost();
 
         if ($host && str_starts_with($url, $host)) {
@@ -427,7 +437,16 @@ class S3Service
             }
         }
 
-        if ($subfolder && (string) $this->getSubfolder() !== '') {
+        if ($subfolder) {
+            $uri = $this->appendSubfolder($uri);
+        }
+
+        return $uri;
+    }
+
+    protected function appendSubfolder(UriInterface $uri): UriInterface
+    {
+        if ($this->getSubfolder() !== '') {
             $uri = $uri->withPath(
                 Path::clean($uri->getPath() . '/' . $this->getSubfolder(), '/')
             );
@@ -436,8 +455,20 @@ class S3Service
         return $uri;
     }
 
+    /**
+     * Get the host used to publicly view objects, by priority:
+     * `public_host` > `cdn.root` > bucket endpoint host.
+     */
     public function getViewerHost(bool $subfolder = true, bool $pathStyle = false): UriInterface
     {
+        $publicHost = $this->getPublicHost();
+
+        if ($publicHost) {
+            $uri = new Uri($publicHost);
+
+            return $subfolder ? $this->appendSubfolder($uri) : $uri;
+        }
+
         $cdn = $this->getCDNHost();
 
         if ($cdn) {
@@ -452,6 +483,13 @@ class S3Service
         return new Uri(
             $this->getViewerHost(true, $pathStyle) . '/' . ltrim($path, '/')
         );
+    }
+
+    public function getPublicHost(): ?string
+    {
+        $host = $this->options['public_host'] ?? null;
+
+        return $host ? rtrim((string) $host, '/') : null;
     }
 
     public function getCDNHost(): ?string
