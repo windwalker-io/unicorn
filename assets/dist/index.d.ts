@@ -410,7 +410,7 @@ export declare class IFrameModalElement extends HTMLElement {
     bindEvents(): void;
     open(href: string, options?: IFrameModalOptions): Promise<void>;
     close(): Promise<void>;
-    resize(iframe: HTMLIFrameElement): void;
+    resize(iframe: HTMLIFrameElement, minHeight?: number): void;
     getModalId(): string;
 }
 
@@ -424,6 +424,7 @@ declare interface IFrameModalOptions {
     size?: string;
     resize?: boolean;
     height?: string;
+    minHeight?: number;
 }
 
 export declare function initAlpineComponent(directive: string): Promise<void>;

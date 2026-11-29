@@ -47,13 +47,15 @@ var IFrameModalElement = class extends HTMLElement {
 		options = mergeDeep({
 			height: void 0,
 			resize: false,
-			size: "modal-lg"
+			size: "modal-lg",
+			minHeight: 500
 		}, this.options, options);
 		if (options.resize) {
 			const onload = () => {
-				this.resize(this.iframe);
+				this.resize(this.iframe, options.minHeight);
 				this.iframe.removeEventListener("load", onload);
 			};
+			this.iframe.style.height = "0px";
 			this.iframe.addEventListener("load", onload);
 		} else this.iframe.style.height = options.height || "500px";
 		if (options.size != null) {
@@ -68,12 +70,13 @@ var IFrameModalElement = class extends HTMLElement {
 		this.iframe.src = "";
 		(await this.getBootstrapModal()).hide();
 	}
-	resize(iframe) {
+	resize(iframe, minHeight = 500) {
 		setTimeout(() => {
 			if (!iframe.contentWindow) return;
-			let height = iframe.contentWindow.document.documentElement.scrollHeight;
+			const doc = iframe.contentWindow.document;
+			let height = Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0);
 			height += 30;
-			if (height < 500) height = 500;
+			if (height < minHeight) height = minHeight;
 			iframe.style.height = height + "px";
 		}, 30);
 	}

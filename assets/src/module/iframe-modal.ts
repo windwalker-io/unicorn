@@ -7,6 +7,7 @@ interface IFrameModalOptions {
   size?: string;
   resize?: boolean;
   height?: string;
+  minHeight?: number;
 }
 
 export class IFrameModalElement extends HTMLElement {
@@ -72,6 +73,7 @@ export class IFrameModalElement extends HTMLElement {
         height: undefined,
         resize: false,
         size: 'modal-lg',
+        minHeight: 500,
       },
       this.options,
       options
@@ -79,11 +81,13 @@ export class IFrameModalElement extends HTMLElement {
 
     if (options.resize) {
       const onload = () => {
-        this.resize(this.iframe);
+        this.resize(this.iframe, options.minHeight);
 
         this.iframe.removeEventListener('load', onload);
       };
 
+      // Collapse the iframe so the new page's height is not clamped by the previous page's height.
+      this.iframe.style.height = '0px';
       this.iframe.addEventListener('load', onload);
     } else {
       this.iframe.style.height = options.height || '500px';
@@ -106,18 +110,19 @@ export class IFrameModalElement extends HTMLElement {
     modal.hide();
   }
 
-  resize(iframe: HTMLIFrameElement) {
+  resize(iframe: HTMLIFrameElement, minHeight: number = 500) {
     setTimeout(() => {
       if (!iframe.contentWindow) {
         return;
       }
 
-      let height = iframe.contentWindow.document.documentElement.scrollHeight;
+      const doc = iframe.contentWindow.document;
+      let height = Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0);
 
       height += 30;
 
-      if (height < 500) {
-        height = 500;
+      if (height < minHeight) {
+        height = minHeight;
       }
 
       iframe.style.height = height + 'px';
