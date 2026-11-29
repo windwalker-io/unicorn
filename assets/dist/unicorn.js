@@ -522,6 +522,7 @@ async function useTomSelect(selector, options = {}, theme = "bootstrap5") {
 			}
 		}
 		const t = new UnicornTomSelect(ele, options);
+		if (ele.hasAttribute("readonly")) t.lock();
 		ele.addEventListener("list:updated", () => {
 			t.syncOptionsWithoutKeepSelected();
 		});

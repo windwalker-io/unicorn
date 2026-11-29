@@ -14,6 +14,7 @@ import { a as resolveColors, i as createColorMenu, o as toBackground, r as parse
 import * as vue from "vue";
 import { Fragment, Teleport, camelize, computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createSlots, createTextVNode, createVNode, defineAsyncComponent, defineComponent, getCurrentInstance, getCurrentScope, guardReactiveProps, h, inject, isRef, markRaw, mergeDefaults, mergeModels, mergeProps, nextTick, normalizeClass, normalizeProps, normalizeStyle, onBeforeMount, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, openBlock, provide, reactive, ref, renderList, renderSlot, resolveDynamicComponent, shallowReactive, shallowReadonly, shallowRef, toDisplayString, toHandlers, toRef, toRefs, toValue, unref, useAttrs, useId, useModel, useSlots, useTemplateRef, watch, watchEffect, watchPostEffect, watchSyncEffect, withCtx, withKeys, withMemo, withModifiers } from "vue";
 import { Markdown } from "@tiptap/markdown";
+import { PluginKey } from "@tiptap/pm/state";
 import { mergeAttributes } from "@tiptap/core";
 import Code from "@tiptap/extension-code";
 import HorizontalRule from "@tiptap/extension-horizontal-rule";
@@ -25,7 +26,6 @@ import { EditorContent, VueRenderer, useEditor } from "@tiptap/vue-3";
 import DragHandle from "@tiptap/extension-drag-handle-vue-3";
 import { BubbleMenu, FloatingMenu } from "@tiptap/vue-3/menus";
 import Suggestion from "@tiptap/suggestion";
-import { PluginKey } from "@tiptap/pm/state";
 //#region ../../../../node_modules/reka-ui/dist/shared/handleAndDispatchCustomEvent.js
 function handleAndDispatchCustomEvent(name, handler, detail) {
 	const target = detail.originalEvent.target;
@@ -1650,7 +1650,7 @@ var PopperAnchor_default = /*@__PURE__*/ defineComponent({
 });
 //#endregion
 //#region ../../../../node_modules/reka-ui/dist/component/Arrow.js
-var _hoisted_1$8 = {
+var _hoisted_1$9 = {
 	key: 0,
 	d: "M0 0L6 6L12 0"
 };
@@ -1695,7 +1695,7 @@ var Arrow_default = /*@__PURE__*/ defineComponent({
 				viewBox: __props.asChild ? void 0 : "0 0 12 6",
 				preserveAspectRatio: __props.asChild ? void 0 : "none"
 			}), {
-				default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [!__props.rounded ? (openBlock(), createElementBlock("path", _hoisted_1$8)) : (openBlock(), createElementBlock("path", _hoisted_2$2))])]),
+				default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [!__props.rounded ? (openBlock(), createElementBlock("path", _hoisted_1$9)) : (openBlock(), createElementBlock("path", _hoisted_2$2))])]),
 				_: 3
 			}, 16, [
 				"width",
@@ -1918,7 +1918,7 @@ function useFloating(reference, floating, options) {
 }
 //#endregion
 //#region ../../../../node_modules/reka-ui/dist/Popper/PopperContent.js
-var _hoisted_1$7 = ["dir"];
+var _hoisted_1$8 = ["dir"];
 var PopperContentPropsDefaultValue = {
 	side: "bottom",
 	sideOffset: 0,
@@ -2207,7 +2207,7 @@ var PopperContent_default = /*@__PURE__*/ defineComponent({
 				"data-align",
 				"dir",
 				"style"
-			]))], 12, _hoisted_1$7);
+			]))], 12, _hoisted_1$8);
 		};
 	}
 });
@@ -7665,7 +7665,7 @@ var _sfc_main$13 = /*@__PURE__*/ Object.assign({ name: "Toaster" }, { inheritAtt
 		return __returned__;
 	}
 });
-function _sfc_render$23(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["ToastProvider"], mergeProps({
 		"swipe-direction": $setup.swipeDirection,
 		label: $setup.props.label ?? $setup.t("toaster.label")
@@ -7741,7 +7741,7 @@ function _sfc_render$23(_ctx, _cache, $props, $setup, $data, $options) {
 		_: 3
 	}, 16, ["swipe-direction", "label"]);
 }
-var Toaster_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$13, [["render", _sfc_render$23], ["__file", "Toaster.vue"]]);
+var Toaster_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$13, [["render", _sfc_render$24], ["__file", "Toaster.vue"]]);
 //#endregion
 //#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useOverlay.js
 function _useOverlay() {
@@ -7860,7 +7860,7 @@ var _sfc_main$12 = {
 		return __returned__;
 	}
 };
-function _sfc_render$22(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$23(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(true), createElementBlock(Fragment, null, renderList($setup.mountedOverlays, (overlay) => {
 		return openBlock(), createBlock(resolveDynamicComponent(overlay.component), mergeProps({ key: overlay.id }, { ref_for: true }, overlay.props, {
 			open: overlay.isOpen,
@@ -7875,7 +7875,7 @@ function _sfc_render$22(_ctx, _cache, $props, $setup, $data, $options) {
 		]);
 	}), 128);
 }
-var OverlayProvider_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$12, [["render", _sfc_render$22], ["__file", "OverlayProvider.vue"]]);
+var OverlayProvider_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$12, [["render", _sfc_render$23], ["__file", "OverlayProvider.vue"]]);
 //#endregion
 //#region ../../../../node_modules/@nuxt/ui/dist/runtime/components/App.vue
 var _sfc_main$11 = /*@__PURE__*/ Object.assign({ name: "App" }, {
@@ -7971,7 +7971,7 @@ var _sfc_main$11 = /*@__PURE__*/ Object.assign({ name: "App" }, {
 		return __returned__;
 	}
 });
-function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$22(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["ConfigProvider"], mergeProps({
 		"use-id": () => $setup.useId(),
 		dir: $setup.props.dir || $setup.locale?.dir,
@@ -7991,7 +7991,7 @@ function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
 		"locale"
 	]);
 }
-var App_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$11, [["render", _sfc_render$21], ["__file", "App.vue"]]);
+var App_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$11, [["render", _sfc_render$22], ["__file", "App.vue"]]);
 //#endregion
 //#region virtual:nuxt-ui-templates/ui/editor.ts
 var editor_default = {
@@ -8423,7 +8423,7 @@ var _sfc_main$10 = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 		return __returned__;
 	}
 });
-function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["Primitive"], {
 		as: $setup.props.as,
 		"data-slot": _ctx.$attrs["data-slot"] ?? "root",
@@ -8445,7 +8445,7 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
 		"class"
 	]);
 }
-var Editor_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$10, [["render", _sfc_render$20], ["__file", "Editor.vue"]]);
+var Editor_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$10, [["render", _sfc_render$21], ["__file", "Editor.vue"]]);
 //#endregion
 //#region src/composable/nuxt-editor/useLinkAutoSelect.ts
 function useLinkAutoSelect() {
@@ -9097,7 +9097,7 @@ var _sfc_main$9 = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 		return __returned__;
 	}
 });
-var _hoisted_1$6 = [
+var _hoisted_1$7 = [
 	"id",
 	"type",
 	"value",
@@ -9107,7 +9107,7 @@ var _hoisted_1$6 = [
 	"required",
 	"autocomplete"
 ];
-function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["Primitive"], {
 		as: $setup.props.as,
 		"data-slot": _ctx.$attrs["data-slot"] ?? "root",
@@ -9134,7 +9134,7 @@ function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
 				onBlur: $setup.onBlur,
 				onChange: $setup.onChange,
 				onFocus: _cache[0] || (_cache[0] = (...args) => $setup.emitFormFocus && $setup.emitFormFocus(...args))
-			}), null, 16, _hoisted_1$6),
+			}), null, 16, _hoisted_1$7),
 			renderSlot(_ctx.$slots, "default", { ui: $setup.ui }),
 			$setup.isLeading || !!$setup.props.avatar || !!$setup.slots.leading ? (openBlock(), createElementBlock("span", {
 				key: 0,
@@ -9173,7 +9173,7 @@ function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
 		"class"
 	]);
 }
-var Input_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$9, [["render", _sfc_render$19], ["__file", "Input.vue"]]);
+var Input_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$9, [["render", _sfc_render$20], ["__file", "Input.vue"]]);
 //#endregion
 //#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/usePrefix.js
 function usePrefix() {
@@ -9445,7 +9445,7 @@ var _sfc_main$8 = {
 		return __returned__;
 	}
 };
-function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["Primitive"], {
 		as: $setup.props.as,
 		class: normalizeClass($setup.ui({
@@ -9459,7 +9459,7 @@ function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
 		_: 3
 	}, 8, ["as", "class"]);
 }
-var Kbd_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$8, [["render", _sfc_render$18], ["__file", "Kbd.vue"]]);
+var Kbd_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$8, [["render", _sfc_render$19], ["__file", "Kbd.vue"]]);
 //#endregion
 //#region ../../../../node_modules/@nuxt/ui/dist/runtime/components/DropdownMenuContent.vue
 var _sfc_main$7 = {
@@ -9788,7 +9788,7 @@ var _sfc_main$7 = {
 		return __returned__;
 	}
 };
-function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createElementBlock(Fragment, null, [createVNode($setup["DefineItemTemplate"], null, {
 		default: withCtx(({ item, active, index }) => [renderSlot(_ctx.$slots, item.slot || "item", {
 			item,
@@ -10117,7 +10117,7 @@ function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
 		_: 3
 	}, 16)], 64);
 }
-var DropdownMenuContent_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$7, [["render", _sfc_render$17], ["__file", "DropdownMenuContent.vue"]]);
+var DropdownMenuContent_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$7, [["render", _sfc_render$18], ["__file", "DropdownMenuContent.vue"]]);
 //#endregion
 //#region virtual:nuxt-ui-templates/ui/dropdown-menu.ts
 var dropdown_menu_default = {
@@ -10493,7 +10493,7 @@ var _sfc_main$6 = {
 		return __returned__;
 	}
 };
-function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["DropdownMenuRoot"], normalizeProps(guardReactiveProps($setup.rootProps)), {
 		default: withCtx(({ open }) => [!!$setup.slots.default ? (openBlock(), createBlock($setup["DropdownMenuTrigger"], {
 			key: 0,
@@ -10552,7 +10552,7 @@ function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
 		_: 3
 	}, 16);
 }
-var DropdownMenu_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$6, [["render", _sfc_render$16], ["__file", "DropdownMenu.vue"]]);
+var DropdownMenu_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$6, [["render", _sfc_render$17], ["__file", "DropdownMenu.vue"]]);
 //#endregion
 //#region virtual:nuxt-ui-templates/ui/editor-drag-handle.ts
 var editor_drag_handle_default = { "slots": {
@@ -10828,7 +10828,7 @@ var _sfc_main$5 = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 		return __returned__;
 	}
 });
-function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["DragHandle"], mergeProps($setup.dragHandleProps, {
 		"compute-position-config": $setup.computePositionConfig,
 		editor: $setup.props.editor,
@@ -10857,7 +10857,7 @@ function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
 		"class"
 	]);
 }
-var EditorDragHandle_default$1 = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$5, [["render", _sfc_render$15], ["__file", "EditorDragHandle.vue"]]);
+var EditorDragHandle_default$1 = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$5, [["render", _sfc_render$16], ["__file", "EditorDragHandle.vue"]]);
 //#endregion
 //#region src/vue/components/NuxtEditor/EditorDragHandle.vue?vue&type=script&setup=true&lang.ts
 var EditorDragHandle_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
@@ -10898,7 +10898,7 @@ var EditorDragHandle_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 });
 //#endregion
 //#region src/vue/components/NuxtEditor/EditorDragHandle.vue
-function _sfc_render$14(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createBlock($setup["UEditorDragHandle"], {
 		editor: $props.editor,
 		onNodeChange: _cache[0] || (_cache[0] = ($event) => $setup.emit("node-change", $event))
@@ -10931,7 +10931,38 @@ function _sfc_render$14(_ctx, _cache, $props, $setup, $data, $options) {
 		_: 1
 	}, 8, ["editor"]);
 }
-var EditorDragHandle_default = /*@__PURE__*/ _plugin_vue_export_helper_default(EditorDragHandle_vue_vue_type_script_setup_true_lang_default, [["render", _sfc_render$14], ["__file", "EditorDragHandle.vue"]]);
+var EditorDragHandle_default = /*@__PURE__*/ _plugin_vue_export_helper_default(EditorDragHandle_vue_vue_type_script_setup_true_lang_default, [["render", _sfc_render$15], ["__file", "EditorDragHandle.vue"]]);
+//#endregion
+//#region src/vue/components/NuxtEditor/EditorReady.vue?vue&type=script&setup=true&lang.ts
+var EditorReady_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "EditorReady",
+	props: { editor: {} },
+	emits: ["ready"],
+	setup(__props, { expose: __expose, emit: __emit }) {
+		__expose();
+		const props = __props;
+		const emit = __emit;
+		watch(() => props.editor, (ed) => {
+			if (ed) emit("ready", ed);
+		}, { immediate: true });
+		const __returned__ = {
+			props,
+			emit
+		};
+		Object.defineProperty(__returned__, "__isScriptSetup", {
+			enumerable: false,
+			value: true
+		});
+		return __returned__;
+	}
+});
+//#endregion
+//#region src/vue/components/NuxtEditor/EditorReady.vue
+var _hoisted_1$6 = { hidden: "" };
+function _sfc_render$14(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("span", _hoisted_1$6);
+}
+var EditorReady_default = /*@__PURE__*/ _plugin_vue_export_helper_default(EditorReady_vue_vue_type_script_setup_true_lang_default, [["render", _sfc_render$14], ["__file", "EditorReady.vue"]]);
 //#endregion
 //#region virtual:nuxt-ui-templates/ui/tooltip.ts
 var tooltip_default = { "slots": {
@@ -13731,7 +13762,7 @@ var NuxtEditorApp_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ de
 		__expose();
 		const emit = __emit;
 		const linkAutoSelect = useLinkAutoSelect();
-		function onCreate({ editor }) {
+		function onCreate(editor) {
 			linkAutoSelect.bind(editor);
 			emit("create", editor);
 		}
@@ -13745,6 +13776,7 @@ var NuxtEditorApp_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ de
 				return trans;
 			},
 			EditorDragHandle: EditorDragHandle_default,
+			EditorReady: EditorReady_default,
 			EditorToolbars: EditorToolbars_default,
 			TableHandle: TableHandle_default
 		};
@@ -13773,11 +13805,11 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 			editable: $props.editable,
 			class: "w-full",
 			ui: { base: "p-4 pl-16 sm:p-4 sm:pl-16 min-h-48 border border-default rounded-md" }
-		}, $props.editorProps, {
-			"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.emit("update:modelValue", $event)),
-			onCreate: $setup.onCreate
-		}), {
-			default: withCtx(({ editor, handlers: editorHandlers }) => [$props.editable ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+		}, $props.editorProps, { "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.emit("update:modelValue", $event)) }), {
+			default: withCtx(({ editor, handlers: editorHandlers }) => [createVNode($setup["EditorReady"], {
+				editor,
+				onReady: $setup.onCreate
+			}, null, 8, ["editor"]), $props.editable ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				createVNode($setup["EditorToolbars"], {
 					editor,
 					"fixed-items": $props.items.fixed(editor),

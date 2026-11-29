@@ -437,6 +437,11 @@ declare type InjectionKey<T = any> = string | symbol | Constructor<T>;
 
 declare type InputElements = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
+declare interface InsertOptions {
+    format?: 'markdown' | 'html' | 'text';
+    position?: 'cursor' | 'start' | 'end' | 'replace-selection' | 'replace-all';
+}
+
 export declare function isDebug(): boolean;
 
 export declare function isError<E = Error>(e: any): e is E;
@@ -606,7 +611,9 @@ declare interface NuxtEditorController {
     readonly editor: Editor_2 | null;
     getValue(): string;
     setValue(value: string): void;
-    insert(content: string): void;
+    insert(content: string, options?: InsertOptions): void;
+    getSelection(): string;
+    focus(): void;
     setEditable(editable: boolean): void;
     destroy(): void;
 }
@@ -974,6 +981,7 @@ declare class SingleImageDragElement extends HTMLElement {
     private dragarea;
     private previewImage;
     private removeCheckbox;
+    private sizeNotice;
     private modalElement;
     private modal;
     private cropContainer;
@@ -982,9 +990,19 @@ declare class SingleImageDragElement extends HTMLElement {
     private cropper;
     constructor();
     connectedCallback(): void;
+    /**
+     * Render the size notice text from options. Hidden when there is nothing to show.
+     */
+    renderSizeNotice(): void;
     bindEvents(): void;
+    /**
+     * Merge new options at runtime. Size, accept, crop and ajax options take effect on the next action.
+     * Changing modalTarget is not supported after connection.
+     */
+    setOptions(options: Partial<SingleImageDragOptions>): void;
     getInputAccept(): string;
     handleFileSelect(file: File): Promise<void>;
+    checkFileSize(file: File): boolean;
     saveCropped(): Promise<void>;
     getCropper(): Promise<default_2>;
     toolbarClicked(button: HTMLButtonElement, event: MouseEvent): Promise<void>;
@@ -1007,6 +1025,21 @@ declare class SingleImageDragElement extends HTMLElement {
 declare interface SingleImageDragModule {
     SingleImageDragElement: typeof SingleImageDragElement;
     ready: typeof ready_4;
+}
+
+declare interface SingleImageDragOptions {
+    accept: string | string[];
+    ajax_url?: string;
+    crop: boolean;
+    width: number;
+    height: number;
+    max_width?: number;
+    min_width?: number;
+    max_height?: number;
+    min_height?: number;
+    max_size?: number;
+    show_size_notice?: boolean;
+    modalTarget: string;
 }
 
 export { sleep }
@@ -1128,6 +1161,7 @@ declare class UnicornFieldValidation {
     get isVisible(): boolean;
     get isInputOptions(): boolean;
     protected ownCustomMessage: string;
+    protected customValidationSeq: number;
     get validationMessage(): string;
     get validity(): ValidityState | undefined;
     selectInput(): InputElements | undefined;
@@ -1147,9 +1181,10 @@ declare class UnicornFieldValidation {
     getFormValidation(element?: Nullable<HTMLFormElement>): UnicornFormValidation | null;
     get globalOptions(): Partial<FieldValidationOptions>;
     getValidator(name: string): [Validator, Record<string, any>] | null;
-    handleCustomResult(result: boolean | string | undefined, validator?: Nullable<Validator>): boolean;
-    handleAsyncCustomResult(result: boolean, validator?: Nullable<Validator>): boolean;
-    raiseCustomErrorState(validator: Validator): void;
+    handleCustomResult(result: boolean | string | undefined, validator?: Nullable<Validator>, params?: Record<string, any>): boolean;
+    protected isStaleAsyncResult(seq: number, value: string): boolean;
+    handleAsyncCustomResult(result: boolean, validator?: Nullable<Validator>, params?: Record<string, any>): boolean;
+    raiseCustomErrorState(validator: Validator, params?: Record<string, any>): void;
     setAsInvalidAndReport(error: string): void;
     setCustomValidity(error: string): void;
     /**
@@ -1360,6 +1395,15 @@ declare class UnicornGridElement {
     validateCheckedPromise(): Promise<this>;
     getMustCheckedMessage(): string;
     hasChecked(): boolean;
+    /**
+     * Show a confirm dialog and resolve with the user's choice.
+     */
+    confirmTrue(message?: Nullable<string>): Promise<boolean>;
+    /**
+     * Require at least one checked row, then ask for confirmation.
+     * Resolves false (with an alert) when nothing is checked.
+     */
+    hasCheckedAndConfirmTrue(message?: Nullable<string>): Promise<boolean>;
     /**
      * Reorder all.
      */
@@ -1705,14 +1749,6 @@ declare global {
 }
 
 
-declare module '@windwalker-io/unicorn-next' {
-    interface UnicornApp {
-        /** @deprecated Only for code generator use. */
-        $ui: typeof methods;
-    }
-}
-
-
 declare global {
     var Alpine: AlpineGlobal;
     var TomSelect: typeof TomSelectGlobal;
@@ -1720,8 +1756,12 @@ declare global {
     var Mark: any;
 }
 
-declare global {
-    var S: any;
+
+declare module '@windwalker-io/unicorn-next' {
+    interface UnicornApp {
+        /** @deprecated Only for code generator use. */
+        $ui: typeof methods;
+    }
 }
 
 
@@ -1733,6 +1773,10 @@ declare module 'axios' {
     }
     interface CreateAxiosDefaults {
     }
+}
+
+declare global {
+    var S: any;
 }
 
 

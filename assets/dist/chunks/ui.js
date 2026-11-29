@@ -243,6 +243,7 @@ function useDisableOnSubmit(formSelector = "#admin-form", buttonSelector = "", o
 	const loadingClass = options.loadingCass || "is-uni-loading";
 	selectAll(buttonSelector, (button) => {
 		button.addEventListener("click", (e) => {
+			if (isDisabled(button)) return;
 			button.dataset.clicked = "1";
 			setTimeout(() => {
 				delete button.dataset.clicked;
@@ -251,17 +252,35 @@ function useDisableOnSubmit(formSelector = "#admin-form", buttonSelector = "", o
 	});
 	const form = selectOne(formSelector);
 	form?.addEventListener(event, (e) => {
+		const alreadyDisabled = /* @__PURE__ */ new Set();
+		selectAll(buttonSelector, (button) => {
+			if (isDisabled(button)) alreadyDisabled.add(button);
+		});
 		setTimeout(() => {
 			if (!form.checkValidity()) return;
 			selectAll(buttonSelector, (button) => {
+				if (alreadyDisabled.has(button)) return;
 				button.style.pointerEvents = "none";
 				button.setAttribute("disabled", "disabled");
 				button.classList.add("disabled");
+				button.dataset.dosLocked = "1";
 				if (button.dataset.clicked) makeButtonLoading(button);
 			});
-			if (e instanceof SubmitEvent && e.submitter) makeButtonLoading(e.submitter);
+			if (e instanceof SubmitEvent && e.submitter && !alreadyDisabled.has(e.submitter)) makeButtonLoading(e.submitter);
 		}, 0);
 	});
+	form?.addEventListener("stop.loading", () => {
+		selectAll(buttonSelector, (button) => {
+			if (button.dataset.dosLocked !== "1") return;
+			delete button.dataset.dosLocked;
+			button.style.pointerEvents = "";
+			button.removeAttribute("disabled");
+			button.classList.remove("disabled");
+		});
+	});
+	function isDisabled(button) {
+		return button.hasAttribute("disabled") || button.classList.contains("disabled");
+	}
 	function makeButtonLoading(button) {
 		let icon = button.querySelector(iconSelector);
 		button.classList.add(loadingClass);

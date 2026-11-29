@@ -34,6 +34,7 @@ var SingleImageDragElement = class extends HTMLElement {
 	dragarea = null;
 	previewImage;
 	removeCheckbox;
+	sizeNotice;
 	modalElement;
 	modal;
 	cropContainer;
@@ -52,6 +53,7 @@ var SingleImageDragElement = class extends HTMLElement {
 		this.dragarea = this.querySelector("[data-sid=dragarea]");
 		this.previewImage = this.querySelector("[data-sid=preview]");
 		this.removeCheckbox = this.querySelector("[data-sid=remove]");
+		this.sizeNotice = this.querySelector("[data-sid=size-notice]");
 		this.modalElement = document.querySelector(this.options.modalTarget);
 		this.modal = Modal.getOrCreateInstance(this.modalElement);
 		this.cropContainer = this.modalElement.querySelector("[data-sid=\"crop-container\"]");
@@ -68,7 +70,31 @@ var SingleImageDragElement = class extends HTMLElement {
 			this.modal.hide();
 		});
 		this.bindEvents();
+		this.renderSizeNotice();
 		this.style.visibility = "";
+	}
+	/**
+	* Render the size notice text from options. Hidden when there is nothing to show.
+	*/
+	renderSizeNotice() {
+		if (!this.sizeNotice) return;
+		const o = this.options;
+		const lines = [];
+		if (o.show_size_notice && o.crop) lines.push(__("unicorn.field.sid.crop.size.desc", o.width, o.height));
+		else if (o.show_size_notice) {
+			if (o.max_width !== void 0 && o.max_height !== void 0) lines.push(__("unicorn.field.sid.max.width.height", o.max_width, o.max_height));
+			else if (o.max_width !== void 0) lines.push(__("unicorn.field.sid.max.width", o.max_width));
+			else if (o.max_height !== void 0) lines.push(__("unicorn.field.sid.max.height", o.max_height));
+			if (o.min_width !== void 0 && o.min_height !== void 0) lines.push(__("unicorn.field.sid.min.width.height", o.min_width, o.min_height));
+			else if (o.min_width !== void 0) lines.push(__("unicorn.field.sid.min.width", o.min_width));
+			else if (o.min_height !== void 0) lines.push(__("unicorn.field.sid.min.height", o.min_height));
+		}
+		this.sizeNotice.replaceChildren(...lines.map((text) => {
+			const div = document.createElement("div");
+			div.textContent = text;
+			return div;
+		}));
+		this.sizeNotice.style.display = lines.length ? "" : "none";
 	}
 	bindEvents() {
 		if (this.dragarea) {
@@ -131,6 +157,15 @@ var SingleImageDragElement = class extends HTMLElement {
 			});
 		});
 	}
+	/**
+	* Merge new options at runtime. Size, accept, crop and ajax options take effect on the next action.
+	* Changing modalTarget is not supported after connection.
+	*/
+	setOptions(options) {
+		this.options = mergeDeep({}, this.options, options);
+		if (this.cropper && options.width && options.height) this.cropper.setAspectRatio(this.options.width / this.options.height);
+		this.renderSizeNotice();
+	}
 	getInputAccept() {
 		let accept = this.options.accept;
 		if (Array.isArray(accept)) accept = accept.join(",");
@@ -150,7 +185,14 @@ var SingleImageDragElement = class extends HTMLElement {
 			reader.readAsDataURL(file);
 			return;
 		}
+		if (!this.checkFileSize(file)) return;
 		this.saveImage(file);
+	}
+	checkFileSize(file) {
+		const maxSize = this.options.max_size;
+		if (!maxSize || file.size <= maxSize) return true;
+		this.alert(__("unicorn.field.sid.message.invalid.size.title"), __("unicorn.field.sid.message.invalid.size.max.file", Math.round(maxSize / 1024)), "error");
+		return false;
 	}
 	async saveCropped() {
 		(await this.getCropper()).getCroppedCanvas({

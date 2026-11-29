@@ -325,6 +325,23 @@ var UnicornGridElement = class {
 		return this.countChecked() > 0;
 	}
 	/**
+	* Show a confirm dialog and resolve with the user's choice.
+	*/
+	async confirmTrue(message) {
+		return simpleConfirm(message ?? __("unicorn.message.delete.confirm"));
+	}
+	/**
+	* Require at least one checked row, then ask for confirmation.
+	* Resolves false (with an alert) when nothing is checked.
+	*/
+	async hasCheckedAndConfirmTrue(message) {
+		if (!this.hasChecked()) {
+			this.validateChecked();
+			return false;
+		}
+		return this.confirmTrue(message);
+	}
+	/**
 	* Reorder all.
 	*/
 	reorderAll(url, data) {

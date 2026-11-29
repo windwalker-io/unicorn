@@ -7,6 +7,8 @@ import { useHttpClient } from "../unicorn.js";
 import { a as resolveColors, i as createColorMenu, n as createVideoEmbed, o as toBackground } from "./video-embed.js";
 import { createApp, defineComponent, h, ref, shallowRef, watch } from "vue";
 import { MarkdownManager } from "@tiptap/markdown";
+import { Fragment as Fragment$1, Slice } from "@tiptap/pm/model";
+import { Selection, TextSelection } from "@tiptap/pm/state";
 //#region src/module/nuxt-editor-lib/caption-image.ts
 var imageOptions = {
 	resize: {
@@ -1648,11 +1650,7 @@ function createEditorCompletion(deps, request, isLoading) {
 			let last = 0;
 			const apply = (text) => {
 				if (!text) return;
-				ed.chain().focus().insertContentAt(range, toContent(ed, text)).run();
-				range = {
-					from: range.from,
-					to: ed.state.selection.to
-				};
+				range = insertMarkdown(ed, range, text);
 			};
 			run(ed, ed.state.doc.textBetween(from, to, "\n"), mode, cmd?.language, (acc) => {
 				if (Date.now() - last > 100) {
@@ -1685,11 +1683,7 @@ function createEditorCompletion(deps, request, isLoading) {
 			ed.on("transaction", track);
 			const apply = (text) => {
 				if (!text) return;
-				ed.chain().focus().insertContentAt(range, toContent(ed, /^[\s,.;:!?)]/.test(text) ? text : " " + text)).run();
-				range = {
-					from: range.from,
-					to: ed.state.selection.to
-				};
+				range = insertMarkdown(ed, range, /^[\s,.;:!?)]/.test(text) ? text : " " + text);
 			};
 			run(ed, prompt, "continue", void 0, (acc) => {
 				if (Date.now() - last > 100) {
@@ -1707,15 +1701,82 @@ function createEditorCompletion(deps, request, isLoading) {
 		isLoading
 	};
 }
-function toContent(ed, text) {
+function insertMarkdown(ed, range, text) {
+	let blocks = [];
 	try {
-		const blocks = new MarkdownManager({ extensions: ed.extensionManager.extensions }).parse(text).content ?? [];
-		if (blocks.length === 1 && blocks[0].type === "paragraph") return blocks[0].content ?? text;
-		return blocks.length ? blocks : text;
+		blocks = new MarkdownManager({ extensions: ed.extensionManager.extensions }).parse(text).content ?? [];
 	} catch (e) {
 		console.error(e);
-		return text;
 	}
+	const view = ed.view;
+	const schema = ed.schema;
+	if (!blocks.length) {
+		ed.chain().focus().insertContentAt(range, text).run();
+		return {
+			from: range.from,
+			to: ed.state.selection.to
+		};
+	}
+	try {
+		const nodes = blocks.map((b) => schema.nodeFromJSON(b));
+		const textblocks = nodes[0].isTextblock && nodes[nodes.length - 1].isTextblock;
+		const slice = new Slice(Fragment$1.fromArray(nodes), textblocks ? 1 : 0, textblocks ? 1 : 0);
+		const tr = view.state.tr.replace(range.from, range.to, slice);
+		const end = range.from + slice.size;
+		tr.setSelection(TextSelection.near(tr.doc.resolve(Math.min(end, tr.doc.content.size))));
+		view.dispatch(tr.scrollIntoView());
+		return {
+			from: range.from,
+			to: end
+		};
+	} catch (e) {
+		console.error(e);
+		ed.chain().focus().insertContentAt(range, text).run();
+		return {
+			from: range.from,
+			to: ed.state.selection.to
+		};
+	}
+}
+function insertContent(ed, content, options = {}) {
+	const { format = "markdown", position = "replace-selection" } = options;
+	const doc = ed.state.doc;
+	let range;
+	switch (position) {
+		case "start":
+			range = {
+				from: Selection.atStart(doc).from,
+				to: Selection.atStart(doc).from
+			};
+			break;
+		case "end":
+			range = {
+				from: Selection.atEnd(doc).to,
+				to: Selection.atEnd(doc).to
+			};
+			break;
+		case "replace-all":
+			range = {
+				from: 0,
+				to: doc.content.size
+			};
+			break;
+		case "cursor":
+			range = {
+				from: ed.state.selection.to,
+				to: ed.state.selection.to
+			};
+			break;
+		default: range = {
+			from: ed.state.selection.from,
+			to: ed.state.selection.to
+		};
+	}
+	if (format === "markdown") {
+		insertMarkdown(ed, range, content);
+		return;
+	}
+	ed.chain().focus().insertContentAt(range, content, { parseOptions: { preserveWhitespace: format === "text" ? "full" : false } }).run();
 }
 //#endregion
 //#region src/css/nuxt-editor.css?inline
@@ -1929,8 +1990,15 @@ async function mount(element, options) {
 		setValue(value) {
 			set(value);
 		},
-		insert(html) {
-			editor.value?.chain().focus().insertContent(html).run();
+		insert(content, options) {
+			if (editor.value) insertContent(editor.value, content, options);
+		},
+		getSelection() {
+			const ed = editor.value;
+			return ed ? ed.state.doc.textBetween(ed.state.selection.from, ed.state.selection.to, "\n") : "";
+		},
+		focus() {
+			editor.value?.commands.focus();
 		},
 		setEditable(value) {
 			editable.value = value;
