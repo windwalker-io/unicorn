@@ -52,6 +52,15 @@ class SingleImageDragField extends TextField
         return '@theme::field.single-image-drag.sid-default';
     }
 
+    /**
+     * Skip server-side required check. Uploaded files are not part of the text value,
+     * so the required rule would always fail. The HTML required attribute is kept for the client.
+     */
+    public function checkRequired(mixed $value): bool
+    {
+        return true;
+    }
+
     public function compileFieldElement(HTMLElement $input, array $options = []): string|HTMLElement
     {
         $this->formScript->singleImageDrag();
