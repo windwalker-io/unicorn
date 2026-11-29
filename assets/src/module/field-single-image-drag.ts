@@ -17,6 +17,7 @@ export interface SingleImageDragOptions {
   min_width?: number;
   max_height?: number;
   min_height?: number;
+  max_size?: number;
   modalTarget: string;
 }
 
@@ -216,7 +217,27 @@ export class SingleImageDragElement extends HTMLElement {
       return;
     }
 
+    if (!this.checkFileSize(file)) {
+      return;
+    }
+
     this.saveImage(file);
+  }
+
+  checkFileSize(file: File): boolean {
+    const maxSize = this.options.max_size;
+
+    if (!maxSize || file.size <= maxSize) {
+      return true;
+    }
+
+    this.alert(
+      __('unicorn.field.sid.message.invalid.size.title'),
+      __('unicorn.field.sid.message.invalid.size.max.file', Math.round(maxSize / 1024)),
+      'error'
+    );
+
+    return false;
   }
 
   async saveCropped() {

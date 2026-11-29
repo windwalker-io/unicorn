@@ -26,6 +26,8 @@ use Windwalker\Form\Field\TextField;
  * @method  mixed  getMaxHeight()
  * @method  $this  minHeight(int $value = null)
  * @method  mixed  getMinHeight()
+ * @method  $this  maxSize(int $value = null)              Max file size in bytes, only works when crop is disabled.
+ * @method  mixed  getMaxSize()
  * @method  $this  showSizeNotice(bool $value = null)
  * @method  mixed  isShowSizeNotice()
  * @method  $this  crop(bool $value = null)
@@ -64,6 +66,10 @@ class SingleImageDragField extends TextField
     public function compileFieldElement(HTMLElement $input, array $options = []): string|HTMLElement
     {
         $this->formScript->singleImageDrag();
+
+        if ($maxSize = $this->getMaxSize()) {
+            $options['max_size'] = (int) $maxSize;
+        }
 
         if ($ajax = $this->getAjax()) {
             if (is_bool($ajax)) {
@@ -104,6 +110,7 @@ class SingleImageDragField extends TextField
                 'maxWidth',
                 'minHeight',
                 'minWidth',
+                'maxSize',
                 'showSizeNotice',
                 'previewHandler',
                 'originSize',
