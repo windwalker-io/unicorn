@@ -1,4 +1,5 @@
-import type { NuxtEditorOptions, NuxtEditorToolbars, UploadImage } from './types';
+import { AI_ACTIONS } from './types';
+import type { NuxtEditorAiAction, NuxtEditorOptions, NuxtEditorToolbars, UploadImage } from './types';
 import { trans } from '../../service/lang';
 import { fileNameFromUrl } from './upload';
 
@@ -241,24 +242,45 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
 
     const languages = opts.aiLanguages ?? ['English', '繁體中文', '日本語'];
 
+    const actions: Record<NuxtEditorAiAction, any> = {
+      fix: { kind: 'aiFix', icon: 'i-lucide-spell-check-2', label: trans('unicorn.nuxt.editor.action.ai.fix') },
+      extend: { kind: 'aiExtend', icon: 'i-lucide-unfold-vertical', label: trans('unicorn.nuxt.editor.action.ai.extend') },
+      reduce: { kind: 'aiReduce', icon: 'i-lucide-fold-vertical', label: trans('unicorn.nuxt.editor.action.ai.reduce') },
+      simplify: { kind: 'aiSimplify', icon: 'i-lucide-lightbulb', label: trans('unicorn.nuxt.editor.action.ai.simplify') },
+      continue: { kind: 'aiContinue', icon: 'i-lucide-text', label: trans('unicorn.nuxt.editor.action.ai.continue') },
+      summarize: { kind: 'aiSummarize', icon: 'i-lucide-list', label: trans('unicorn.nuxt.editor.action.ai.summarize') },
+      translate: {
+        icon: 'i-lucide-languages',
+        label: trans('unicorn.nuxt.editor.action.ai.translate'),
+        children: languages.map((language) => ({ kind: 'aiTranslate', language, label: language })),
+      },
+    };
+
+    // Entries are an action name or `{ action, label?, icon? }`. Unknown names are ignored.
+    // Translate is hidden when `aiLanguages` is set to an empty list.
+    const items = (opts.aiActions?.length ? opts.aiActions : AI_ACTIONS)
+      .map((entry) => {
+        const { action, label, icon } = typeof entry === 'string' ? { action: entry } as any : entry;
+        const base = actions[action as NuxtEditorAiAction];
+
+        if (!base || (action === 'translate' && !languages.length)) {
+          return null;
+        }
+
+        return { ...base, ...(label ? { label } : {}), ...(icon ? { icon } : {}) };
+      })
+      .filter(Boolean);
+
+    if (!items.length) {
+      return [];
+    }
+
     return [[{
       label: trans('unicorn.nuxt.editor.action.ai.improve'),
       icon: 'i-lucide-sparkles',
       loading: aiLoading.value,
       content: { align: 'start' },
-      items: [
-        { kind: 'aiFix', icon: 'i-lucide-spell-check-2', label: trans('unicorn.nuxt.editor.action.ai.fix') },
-        { kind: 'aiExtend', icon: 'i-lucide-unfold-vertical', label: trans('unicorn.nuxt.editor.action.ai.extend') },
-        { kind: 'aiReduce', icon: 'i-lucide-fold-vertical', label: trans('unicorn.nuxt.editor.action.ai.reduce') },
-        { kind: 'aiSimplify', icon: 'i-lucide-lightbulb', label: trans('unicorn.nuxt.editor.action.ai.simplify') },
-        { kind: 'aiContinue', icon: 'i-lucide-text', label: trans('unicorn.nuxt.editor.action.ai.continue') },
-        { kind: 'aiSummarize', icon: 'i-lucide-list', label: trans('unicorn.nuxt.editor.action.ai.summarize') },
-        {
-          icon: 'i-lucide-languages',
-          label: trans('unicorn.nuxt.editor.action.ai.translate'),
-          children: languages.map((language) => ({ kind: 'aiTranslate', language, label: language })),
-        },
-      ],
+      items,
     }]];
   };
 

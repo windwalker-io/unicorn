@@ -9,6 +9,7 @@ use Unicorn\Upload\FileUploadService;
 use Unicorn\Upload\ResizeConfig;
 use Windwalker\Core\Application\AppContext;
 use Windwalker\Core\Attributes\Controller;
+use Windwalker\Core\Auth\UserAuthAdapterInterface;
 use Windwalker\Core\Http\AppRequest;
 use Windwalker\Http\Helper\UploadedFileHelper;
 
@@ -18,8 +19,14 @@ use Windwalker\Http\Helper\UploadedFileHelper;
 #[Controller]
 class FileController
 {
-    public function upload(AppRequest $request, AppContext $app): array
+    public function upload(AppRequest $request, AppContext $app, UserAuthAdapterInterface $userAuth): array
     {
+        $allowGuest = $request->getMatchedRoute()?->getExtraValue('allow_guest');
+
+        if (!$allowGuest && !$userAuth->isLogin()) {
+            throw new \RuntimeException('Please login first', 401);
+        }
+
         [$dir, $path, $resize, $profile] = $request->input('dir', 'path', 'resize', 'profile')
             ->values()
             ->dump();

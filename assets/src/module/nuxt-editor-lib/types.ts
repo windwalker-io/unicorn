@@ -11,6 +11,10 @@ export type NuxtEditorToolbarOverride =
   | any[]
   | ((defaults: any[], ctx: { editor: any; options: NuxtEditorOptions }) => any[] | void);
 
+export const AI_ACTIONS = ['fix', 'extend', 'reduce', 'simplify', 'continue', 'summarize', 'translate'] as const;
+
+export type NuxtEditorAiAction = (typeof AI_ACTIONS)[number];
+
 export interface NuxtEditorToolbars {
   /** Fixed toolbar above the editor. */
   fixed?: NuxtEditorToolbarOverride;
@@ -37,6 +41,8 @@ export interface NuxtEditorOptions {
   aiCompleteUrl?: string;
   /** Target languages of the AI "Translate" action. */
   aiLanguages?: string[];
+  /** Actions of the AI "Improve" menu, in display order. Default: all of them. */
+  aiActions?: (NuxtEditorAiAction | { action: NuxtEditorAiAction; label?: string; icon?: string })[];
   captionSyncAttrs?: string[];
   captionFigure?: boolean;
   imageFetchUrl?: string;

@@ -49,6 +49,8 @@ export declare function addRoute(route: string, url: string): void;
 
 export declare function addUriBase(uri: string, type?: string): string;
 
+declare const AI_ACTIONS: readonly ["fix", "extend", "reduce", "simplify", "continue", "summarize", "translate"];
+
 export declare interface AlertAdapterConfig {
     alert?: typeof AlertAdapter['alert'];
     confirm?: typeof AlertAdapter['confirm'];
@@ -595,6 +597,8 @@ export declare function nextTick(callback?: () => any): Promise<any>;
 
 declare type Nullable<T> = T | null | undefined;
 
+declare type NuxtEditorAiAction = (typeof AI_ACTIONS)[number];
+
 declare interface NuxtEditorController {
     element: HTMLTextAreaElement;
     options: NuxtEditorOptions;
@@ -623,6 +627,12 @@ declare interface NuxtEditorOptions {
     aiCompleteUrl?: string;
     /** Target languages of the AI "Translate" action. */
     aiLanguages?: string[];
+    /** Actions of the AI "Improve" menu, in display order. Default: all of them. */
+    aiActions?: (NuxtEditorAiAction | {
+        action: NuxtEditorAiAction;
+        label?: string;
+        icon?: string;
+    })[];
     captionSyncAttrs?: string[];
     captionFigure?: boolean;
     imageFetchUrl?: string;
@@ -1687,13 +1697,6 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare global {
-    interface Node {
-        __unicorn?: any;
-    }
-}
-
-
 declare module '@windwalker-io/unicorn-next' {
     interface UnicornApp {
         /** @deprecated Only for code generator use. */
@@ -1703,14 +1706,17 @@ declare module '@windwalker-io/unicorn-next' {
 
 
 declare global {
+    interface Node {
+        __unicorn?: any;
+    }
+}
+
+
+declare global {
     var Alpine: AlpineGlobal;
     var TomSelect: typeof TomSelectGlobal;
     var Spectrum: typeof SpectrumGlobal;
     var Mark: any;
-}
-
-declare global {
-    var S: any;
 }
 
 
@@ -1734,4 +1740,8 @@ declare global {
 
 declare global {
     var tinymce: TinyMCE;
+}
+
+declare global {
+    var S: any;
 }

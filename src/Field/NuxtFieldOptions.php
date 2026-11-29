@@ -121,6 +121,20 @@ class NuxtFieldOptions implements \JsonSerializable
          */
         public ?string $aiCompleteUrl = null,
         /**
+         * Actions of the "Improve" menu in display order: fix, extend, reduce, simplify, continue, summarize, translate.
+         * Each entry is a name, `'action' => 'Label'`
+         * or `['action' => 'fix', 'label' => '...', 'icon' => '...']`. Replaced, not merged. Empty: all of them.
+         *
+         * @var  array<string|array{action: string, label?: string, icon?: string}>|null
+         */
+        public ?array $aiActions = null,
+        /**
+         * Target languages of the "Translate" action, Default: English, 繁體中文, 日本語. Translate is hidden when set to an empty list. Replaced, not merged.
+         *
+         * @var  string[]|null
+         */
+        public ?array $aiLanguages = null,
+        /**
          * Hosts treated as "own" (not fetched). Empty: only the current page host. A list: it is replaced, not merged.
          *
          * @var  string[]|null
@@ -165,13 +179,30 @@ class NuxtFieldOptions implements \JsonSerializable
         }
 
         // Lists are also re-indexed so they serialize to a JSON array, not an object.
-        foreach (['captionSyncAttrs', 'imageOwnHosts'] as $listKey) {
+        foreach (['captionSyncAttrs', 'imageOwnHosts', 'aiLanguages'] as $listKey) {
             if (isset($values[$listKey])) {
                 $this->$listKey = array_values((array) $values[$listKey]);
             }
 
             unset($values[$listKey]);
         }
+
+        // `['fix', 'extend' => 'Label', ['action' => 'reduce']]` is normalized to a list of entries.
+        if (isset($values['aiActions'])) {
+            $actions = [];
+
+            foreach ((array) $values['aiActions'] as $key => $item) {
+                $actions[] = match (true) {
+                    is_array($item) => $item,
+                    is_string($key) => ['action' => $key, 'label' => (string) $item],
+                    default => $item,
+                };
+            }
+
+            $this->aiActions = $actions;
+        }
+
+        unset($values['aiActions']);
 
         // Nulls never override already-set values.
         return $this->traitMerge($values, $recursive, true);
@@ -189,6 +220,8 @@ class NuxtFieldOptions implements \JsonSerializable
      *           captionFigure?: bool,
      *           imageFetchUrl?: string,
      *           aiCompleteUrl?: string,
+     *           aiActions?: array<string|array{action: string, label?: string, icon?: string}>,
+     *           aiLanguages?: string[],
      *           imageOwnHosts?: string[],
      *           codeBlockLanguages?: array<string, string>,
      *           codeBlockAliases?: array<string, string>,

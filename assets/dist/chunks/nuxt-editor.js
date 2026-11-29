@@ -428,6 +428,17 @@ function collectProperties(rule) {
 	return children ? Array.from(children).flatMap(collectProperties) : [];
 }
 //#endregion
+//#region src/module/nuxt-editor-lib/types.ts
+var AI_ACTIONS = [
+	"fix",
+	"extend",
+	"reduce",
+	"simplify",
+	"continue",
+	"summarize",
+	"translate"
+];
+//#endregion
 //#region src/module/nuxt-editor-lib/toolbars.ts
 function createToolbars(opts, uploadImage, aiLoading = { value: false }) {
 	const headingLevels = [
@@ -872,52 +883,64 @@ function createToolbars(opts, uploadImage, aiLoading = { value: false }) {
 			"繁體中文",
 			"日本語"
 		];
+		const actions = {
+			fix: {
+				kind: "aiFix",
+				icon: "i-lucide-spell-check-2",
+				label: trans("unicorn.nuxt.editor.action.ai.fix")
+			},
+			extend: {
+				kind: "aiExtend",
+				icon: "i-lucide-unfold-vertical",
+				label: trans("unicorn.nuxt.editor.action.ai.extend")
+			},
+			reduce: {
+				kind: "aiReduce",
+				icon: "i-lucide-fold-vertical",
+				label: trans("unicorn.nuxt.editor.action.ai.reduce")
+			},
+			simplify: {
+				kind: "aiSimplify",
+				icon: "i-lucide-lightbulb",
+				label: trans("unicorn.nuxt.editor.action.ai.simplify")
+			},
+			continue: {
+				kind: "aiContinue",
+				icon: "i-lucide-text",
+				label: trans("unicorn.nuxt.editor.action.ai.continue")
+			},
+			summarize: {
+				kind: "aiSummarize",
+				icon: "i-lucide-list",
+				label: trans("unicorn.nuxt.editor.action.ai.summarize")
+			},
+			translate: {
+				icon: "i-lucide-languages",
+				label: trans("unicorn.nuxt.editor.action.ai.translate"),
+				children: languages.map((language) => ({
+					kind: "aiTranslate",
+					language,
+					label: language
+				}))
+			}
+		};
+		const items = (opts.aiActions?.length ? opts.aiActions : AI_ACTIONS).map((entry) => {
+			const { action, label, icon } = typeof entry === "string" ? { action: entry } : entry;
+			const base = actions[action];
+			if (!base || action === "translate" && !languages.length) return null;
+			return {
+				...base,
+				...label ? { label } : {},
+				...icon ? { icon } : {}
+			};
+		}).filter(Boolean);
+		if (!items.length) return [];
 		return [[{
 			label: trans("unicorn.nuxt.editor.action.ai.improve"),
 			icon: "i-lucide-sparkles",
 			loading: aiLoading.value,
 			content: { align: "start" },
-			items: [
-				{
-					kind: "aiFix",
-					icon: "i-lucide-spell-check-2",
-					label: trans("unicorn.nuxt.editor.action.ai.fix")
-				},
-				{
-					kind: "aiExtend",
-					icon: "i-lucide-unfold-vertical",
-					label: trans("unicorn.nuxt.editor.action.ai.extend")
-				},
-				{
-					kind: "aiReduce",
-					icon: "i-lucide-fold-vertical",
-					label: trans("unicorn.nuxt.editor.action.ai.reduce")
-				},
-				{
-					kind: "aiSimplify",
-					icon: "i-lucide-lightbulb",
-					label: trans("unicorn.nuxt.editor.action.ai.simplify")
-				},
-				{
-					kind: "aiContinue",
-					icon: "i-lucide-text",
-					label: trans("unicorn.nuxt.editor.action.ai.continue")
-				},
-				{
-					kind: "aiSummarize",
-					icon: "i-lucide-list",
-					label: trans("unicorn.nuxt.editor.action.ai.summarize")
-				},
-				{
-					icon: "i-lucide-languages",
-					label: trans("unicorn.nuxt.editor.action.ai.translate"),
-					children: languages.map((language) => ({
-						kind: "aiTranslate",
-						language,
-						label: language
-					}))
-				}
-			]
+			items
 		}]];
 	};
 	return {

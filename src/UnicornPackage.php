@@ -30,6 +30,8 @@ use Unicorn\Generator\SubCommand\WorkflowSubCommand;
 use Unicorn\Html\Breadcrumb;
 use Unicorn\Image\ImagePlaceholder;
 use Unicorn\Listener\EmptyArrayFieldSubscriber;
+use Unicorn\Module\Ai\AiCompletionDriverInterface;
+use Unicorn\Module\Ai\OpenAICompletion;
 use Unicorn\Script\AwsScript;
 use Unicorn\Script\BootstrapScript;
 use Unicorn\Script\EditorScript;
@@ -138,6 +140,8 @@ class UnicornPackage extends AbstractPackage implements
         $container->prepareSharedObject(MimeTypes::class)
             ->alias(MimeTypesInterface::class, MimeTypes::class);
         $container->prepareSharedObject(Breadcrumb::class);
+        $container->prepareSharedObject(OpenAICompletion::class)
+            ->alias(AiCompletionDriverInterface::class, OpenAICompletion::class);
 
         // Services
         $container->prepareSharedObject(ImagePlaceholder::class);
