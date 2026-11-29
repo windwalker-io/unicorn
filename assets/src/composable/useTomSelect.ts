@@ -59,6 +59,11 @@ export async function useTomSelect(
         // @ts-ignore
         const t = new UnicornTomSelect(ele as TomInput, options);
 
+        // Host input is readonly: lock Tom Select so it cannot be changed.
+        if (ele.hasAttribute('readonly')) {
+          t.lock();
+        }
+
         ele.addEventListener('list:updated', () => {
           t.syncOptionsWithoutKeepSelected();
         });
