@@ -543,6 +543,26 @@ export class UnicornGridElement {
   }
 
   /**
+   * Show a confirm dialog and resolve with the user's choice.
+   */
+  async confirmTrue(message?: Nullable<string>): Promise<boolean> {
+    return simpleConfirm(message ?? __('unicorn.message.delete.confirm'));
+  }
+
+  /**
+   * Require at least one checked row, then ask for confirmation.
+   * Resolves false (with an alert) when nothing is checked.
+   */
+  async hasCheckedAndConfirmTrue(message?: Nullable<string>): Promise<boolean> {
+    if (!this.hasChecked()) {
+      this.validateChecked();
+      return false;
+    }
+
+    return this.confirmTrue(message);
+  }
+
+  /**
    * Reorder all.
    */
   reorderAll(url?: Nullable<string>, data?: Nullable<Record<string, any>>) {
