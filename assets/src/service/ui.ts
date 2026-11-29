@@ -446,6 +446,10 @@ export function useDisableOnSubmit(
 
   selectAll<HTMLElement>(buttonSelector, (button) => {
     button.addEventListener('click', (e) => {
+      if (isDisabled(button)) {
+        return;
+      }
+
       button.dataset.clicked = '1';
 
       setTimeout(() => {
@@ -457,26 +461,56 @@ export function useDisableOnSubmit(
   const form = selectOne<HTMLFormElement>(formSelector);
 
   form?.addEventListener(event, (e: Event) => {
+    // Capture buttons that are already disabled before this submit, so they are left untouched.
+    const alreadyDisabled = new Set<HTMLElement>();
+    selectAll<HTMLElement>(buttonSelector, (button) => {
+      if (isDisabled(button)) {
+        alreadyDisabled.add(button);
+      }
+    });
+
     setTimeout(() => {
       if (!form.checkValidity()) {
         return;
       }
 
       selectAll<HTMLElement>(buttonSelector, (button) => {
+        if (alreadyDisabled.has(button)) {
+          return;
+        }
+
         button.style.pointerEvents = 'none';
         button.setAttribute('disabled', 'disabled');
         button.classList.add('disabled');
+        button.dataset.dosLocked = '1';
 
         if (button.dataset.clicked) {
           makeButtonLoading(button);
         }
       });
 
-      if (e instanceof SubmitEvent && e.submitter) {
+      if (e instanceof SubmitEvent && e.submitter && !alreadyDisabled.has(e.submitter)) {
         makeButtonLoading(e.submitter);
       }
     }, 0);
   });
+
+  form?.addEventListener('stop.loading', () => {
+    selectAll<HTMLElement>(buttonSelector, (button) => {
+      if (button.dataset.dosLocked !== '1') {
+        return;
+      }
+
+      delete button.dataset.dosLocked;
+      button.style.pointerEvents = '';
+      button.removeAttribute('disabled');
+      button.classList.remove('disabled');
+    });
+  });
+
+  function isDisabled(button: HTMLElement): boolean {
+    return button.hasAttribute('disabled') || button.classList.contains('disabled');
+  }
 
   function makeButtonLoading(button: HTMLElement) {
     let icon = button.querySelector(iconSelector);
