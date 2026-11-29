@@ -67,7 +67,7 @@ class NuxtEditorField extends AbstractEditorField
             $options->imageUploadUrl = $this->getImageUploadUrl($profile);
         }
 
-        $aiComplete = $this->get('aiComplete');
+        $aiComplete = env('UNICORN_AI_COMPLETE_ENABLED') === '1' ? $this->get('aiComplete') : null;
 
         if (is_string($aiComplete) && $aiComplete !== '') {
             $options->aiCompleteUrl = $aiComplete;

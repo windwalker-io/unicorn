@@ -34,6 +34,10 @@ class AiController
         #[Input]
         string $language = '',
     ): CallbackResponse {
+        if (env('UNICORN_AI_COMPLETE_ENABLED') !== '1') {
+            throw new RouteNotFoundException();
+        }
+
         $allowGuest = $appRequest->getMatchedRoute()?->getExtraValue('allow_guest');
 
         if (!$allowGuest && !$userAuth->isLogin()) {

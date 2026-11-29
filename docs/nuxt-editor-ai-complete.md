@@ -26,6 +26,7 @@ The default driver, `OpenAICompletion`, reads these environment variables:
 
 | Variable                                | Default                     | Description                                                                |
 |-----------------------------------------|-----------------------------|----------------------------------------------------------------------------|
+| `UNICORN_AI_COMPLETE_ENABLED`           | (off)                       | Must be `1`. Otherwise `aiComplete` is ignored by the field and `/ai/complete` returns 404. |
 | `UNICORN_AI_COMPLETE_API_KEY`           | (required)                  | API key. A missing key makes the endpoint fail with a 500 error.           |
 | `UNICORN_AI_COMPLETE_API_BASE`          | `https://api.openai.com/v1` | Base URL of any OpenAI compatible API.                                     |
 | `UNICORN_AI_COMPLETE_MODEL`             | `gpt-6-luna`                | Model name.                                                                |
