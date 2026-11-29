@@ -1,24 +1,59 @@
 // Host + shadow root: isolate Tailwind from Bootstrap.
 // `root` hosts the Vue app; `portal` receives popovers/menus so they also live inside the shadow root.
-export function createShadowHost(css: string) {
+export interface ShadowExtraCss {
+  /** Raw CSS texts injected into the shadow root. */
+  styles?: string[];
+  /** Stylesheet URLs loaded into the shadow root (and the document, so their `@font-face` works). */
+  stylesheets?: string[];
+}
+
+export function createShadowHost(css: string, extra: ShadowExtraCss = {}) {
   const host = document.createElement('div');
   host.className = 'c-nuxt-editor';
   const shadow = host.attachShadow({ mode: 'open' });
 
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(css);
-  shadow.adoptedStyleSheets = [sheet];
+  const sheets = [sheet];
 
-  // `@property` rules are ignored inside shadow roots, hoist them to document.
-  const properties = Array.from(sheet.cssRules)
-    .flatMap((r) => collectProperties(r))
+  for (const text of extra.styles ?? []) {
+    const extraSheet = new CSSStyleSheet();
+    extraSheet.replaceSync(text);
+    sheets.push(extraSheet);
+  }
+
+  shadow.adoptedStyleSheets = sheets;
+
+  // `@property` and `@font-face` rules are ignored inside shadow roots, hoist them to document.
+  const hoisted = sheets
+    .flatMap((s) => Array.from(s.cssRules).flatMap((r) => collectHoisted(r)))
     .join('\n');
 
-  if (properties && !document.getElementById('nuxt-editor-properties')) {
-    const style = document.createElement('style');
-    style.id = 'nuxt-editor-properties';
-    style.textContent = properties;
-    document.head.appendChild(style);
+  if (hoisted) {
+    const id = 'nuxt-editor-hoisted-' + hash(hoisted);
+
+    if (!document.getElementById(id)) {
+      const style = document.createElement('style');
+      style.id = id;
+      style.textContent = hoisted;
+      document.head.appendChild(style);
+    }
+  }
+
+  for (const href of extra.stylesheets ?? []) {
+    const link = () => {
+      const el = document.createElement('link');
+      el.rel = 'stylesheet';
+      el.href = href;
+      return el;
+    };
+
+    shadow.appendChild(link());
+
+    // Fonts declared by a stylesheet inside a shadow root are not registered, load it in the document too.
+    if (!Array.from(document.querySelectorAll('link[rel=stylesheet]')).some((l) => (l as HTMLLinkElement).href === link().href)) {
+      document.head.appendChild(link());
+    }
   }
 
   const portal = document.createElement('div');
@@ -43,13 +78,23 @@ export function createShadowHost(css: string) {
   return { host, root, portal };
 }
 
-// Recursively collect `@property` rules (they must live in the document, not a shadow root).
-function collectProperties(rule: CSSRule): string[] {
-  if (rule instanceof CSSPropertyRule) {
+function hash(str: string): string {
+  let h = 0;
+
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) | 0;
+  }
+
+  return (h >>> 0).toString(36);
+}
+
+// Recursively collect `@property` and `@font-face` rules (they must live in the document, not a shadow root).
+function collectHoisted(rule: CSSRule): string[] {
+  if (rule instanceof CSSPropertyRule || rule instanceof CSSFontFaceRule) {
     return [rule.cssText];
   }
 
   const children = (rule as any).cssRules as CSSRuleList | undefined;
 
-  return children ? Array.from(children).flatMap(collectProperties) : [];
+  return children ? Array.from(children).flatMap(collectHoisted) : [];
 }

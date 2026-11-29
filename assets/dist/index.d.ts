@@ -633,6 +633,10 @@ declare interface NuxtEditorOptions {
     imageUploadUrl?: string;
     /** Endpoint of the AI completion API. Enables ghost text, "Improve" bubble menu and "Continue writing" slash item. */
     aiCompleteUrl?: string;
+    /** Extra CSS texts injected into the editor's shadow root (e.g. an icon font). `@font-face` is hoisted to the document. */
+    extraStyles?: string[];
+    /** Extra stylesheet URLs loaded into the editor's shadow root (e.g. FontAwesome). Also loaded in the document for fonts. */
+    extraStylesheets?: string[];
     /** Target languages of the AI "Translate" action. */
     aiLanguages?: string[];
     /** Actions of the AI "Improve" menu, in display order. Default: all of them. */
@@ -1742,17 +1746,17 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare module '@windwalker-io/unicorn-next' {
-    interface UnicornApp {
-        /** @deprecated Only for code generator use. */
-        $ui: typeof methods;
+declare global {
+    interface Node {
+        __unicorn?: any;
     }
 }
 
 
-declare global {
-    interface Node {
-        __unicorn?: any;
+declare module '@windwalker-io/unicorn-next' {
+    interface UnicornApp {
+        /** @deprecated Only for code generator use. */
+        $ui: typeof methods;
     }
 }
 
@@ -1781,12 +1785,12 @@ declare module 'axios' {
 
 
 declare global {
-    var tinymce: TinyMCE;
+    export interface Window {
+        bootstrap: typeof bootstrap;
+    }
 }
 
 
 declare global {
-    export interface Window {
-        bootstrap: typeof bootstrap;
-    }
+    var tinymce: TinyMCE;
 }

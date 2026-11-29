@@ -38,6 +38,7 @@ API errors and empty results are written to the `unicorn/ai` log channel.
 
 Use `aiActions` to choose which actions are shown and in what order. An entry is an action name, an
 `'action' => 'Label'` pair, or an array with `action`, `label` and `icon`. Unknown names are ignored.
+`icon` is a string of CSS classes (see [Extra CSS and icon fonts](#extra-css-and-icon-fonts)).
 Available actions: `fix`, `extend`, `reduce`, `simplify`, `continue`, `summarize`, `translate`.
 
 ```php
@@ -46,7 +47,7 @@ $form->add('fulltext', NuxtEditorField::class)
     ->aiActions([
         'fix',
         'extend' => 'Make it longer',
-        ['action' => 'reduce', 'label' => 'Shorter', 'icon' => 'i-lucide-scissors'],
+        ['action' => 'reduce', 'label' => 'Shorter', 'icon' => 'fas fa-scissors'],
         'translate',
     ])
     ->aiLanguages(['English', '正體中文']);
@@ -91,6 +92,28 @@ $driver->disableBuiltInModes(['extend', 'reduce']); // only these
 ```
 
 Custom modes are not affected. Requesting a disabled mode returns a 400 error.
+
+### Extra CSS and icon fonts
+
+The editor lives in a shadow root, so page CSS does not reach it. Use `extraStyles` (CSS text) and
+`extraStylesheets` (URLs) to inject styles. `@font-face` rules are hoisted to the document automatically.
+
+```php
+$form->add('fulltext', NuxtEditorField::class)
+    ->aiComplete(true)
+    ->editorOptions(new NuxtFieldOptions(
+        extraStylesheets: ['https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css'],
+    ))
+    ->addAiAction('fix', 'Fix it', 'fas fa-wrench');
+```
+
+An action `icon` is always treated as CSS classes and rendered as `<i class="...">`, so the icon font's CSS must be
+loaded with the options above. Iconify names are not supported.
+
+`addAiAction(string $action, ?string $label = null, ?string $icon = null)` adds or replaces an entry in the field's
+built-in list `NuxtEditorField::$aiActions` (keyed by action name, all seven actions by default). To change the
+defaults for every field, override that property in a subclass. A list given with `aiActions` in `editorOptions`
+replaces the whole built-in list.
 
 ### Limits
 

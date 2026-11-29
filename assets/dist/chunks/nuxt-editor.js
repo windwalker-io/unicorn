@@ -394,19 +394,38 @@ function createImageUpload(deps) {
 }
 //#endregion
 //#region src/module/nuxt-editor-lib/shadow.ts
-function createShadowHost(css) {
+function createShadowHost(css, extra = {}) {
 	const host = document.createElement("div");
 	host.className = "c-nuxt-editor";
 	const shadow = host.attachShadow({ mode: "open" });
 	const sheet = new CSSStyleSheet();
 	sheet.replaceSync(css);
-	shadow.adoptedStyleSheets = [sheet];
-	const properties = Array.from(sheet.cssRules).flatMap((r) => collectProperties(r)).join("\n");
-	if (properties && !document.getElementById("nuxt-editor-properties")) {
-		const style = document.createElement("style");
-		style.id = "nuxt-editor-properties";
-		style.textContent = properties;
-		document.head.appendChild(style);
+	const sheets = [sheet];
+	for (const text of extra.styles ?? []) {
+		const extraSheet = new CSSStyleSheet();
+		extraSheet.replaceSync(text);
+		sheets.push(extraSheet);
+	}
+	shadow.adoptedStyleSheets = sheets;
+	const hoisted = sheets.flatMap((s) => Array.from(s.cssRules).flatMap((r) => collectHoisted(r))).join("\n");
+	if (hoisted) {
+		const id = "nuxt-editor-hoisted-" + hash(hoisted);
+		if (!document.getElementById(id)) {
+			const style = document.createElement("style");
+			style.id = id;
+			style.textContent = hoisted;
+			document.head.appendChild(style);
+		}
+	}
+	for (const href of extra.stylesheets ?? []) {
+		const link = () => {
+			const el = document.createElement("link");
+			el.rel = "stylesheet";
+			el.href = href;
+			return el;
+		};
+		shadow.appendChild(link());
+		if (!Array.from(document.querySelectorAll("link[rel=stylesheet]")).some((l) => l.href === link().href)) document.head.appendChild(link());
 	}
 	const portal = document.createElement("div");
 	const root = document.createElement("div");
@@ -426,10 +445,15 @@ function createShadowHost(css) {
 		portal
 	};
 }
-function collectProperties(rule) {
-	if (rule instanceof CSSPropertyRule) return [rule.cssText];
+function hash(str) {
+	let h = 0;
+	for (let i = 0; i < str.length; i++) h = h * 31 + str.charCodeAt(i) | 0;
+	return (h >>> 0).toString(36);
+}
+function collectHoisted(rule) {
+	if (rule instanceof CSSPropertyRule || rule instanceof CSSFontFaceRule) return [rule.cssText];
 	const children = rule.cssRules;
-	return children ? Array.from(children).flatMap(collectProperties) : [];
+	return children ? Array.from(children).flatMap(collectHoisted) : [];
 }
 //#endregion
 //#region src/module/nuxt-editor-lib/types.ts
@@ -935,7 +959,7 @@ function createToolbars(opts, uploadImage, aiLoading = { value: false }) {
 			return {
 				...base,
 				...label ? { label } : {},
-				...icon ? { icon } : {}
+				...icon ? { icon: resolveIcon(icon) } : {}
 			};
 		}).filter(Boolean);
 		if (!items.length) return [];
@@ -968,6 +992,12 @@ function createItemsResolver(toolbars, opts) {
 		}) ?? defaults;
 		return defaults;
 	};
+}
+function resolveIcon(icon) {
+	return () => h("i", {
+		class: icon,
+		"aria-hidden": "true"
+	});
 }
 //#endregion
 //#region src/module/nuxt-editor-lib/code-block.ts
@@ -1846,7 +1876,10 @@ async function mount(element, options) {
 		unicorn: {}
 	}, options);
 	const format = opts.format;
-	const { host, root, portal } = createShadowHost(nuxt_editor_default);
+	const { host, root, portal } = createShadowHost(nuxt_editor_default, {
+		styles: opts.extraStyles,
+		stylesheets: opts.extraStylesheets
+	});
 	loader.replaceWith(host);
 	const { content, update, set } = useEditorSync(element, format, parseValue);
 	const editor = shallowRef(null);

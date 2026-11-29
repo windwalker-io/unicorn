@@ -39,6 +39,10 @@ export interface NuxtEditorOptions {
   imageUploadUrl?: string;
   /** Endpoint of the AI completion API. Enables ghost text, "Improve" bubble menu and "Continue writing" slash item. */
   aiCompleteUrl?: string;
+  /** Extra CSS texts injected into the editor's shadow root (e.g. an icon font). `@font-face` is hoisted to the document. */
+  extraStyles?: string[];
+  /** Extra stylesheet URLs loaded into the editor's shadow root (e.g. FontAwesome). Also loaded in the document for fonts. */
+  extraStylesheets?: string[];
   /** Target languages of the AI "Translate" action. */
   aiLanguages?: string[];
   /** Actions of the AI "Improve" menu, in display order. Default: all of them. */

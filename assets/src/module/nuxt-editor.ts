@@ -167,7 +167,7 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   const opts: NuxtEditorOptions = mergeDeep({ format: 'html', props: {}, unicorn: {} }, options);
   const format = opts.format!;
 
-  const { host, root, portal } = createShadowHost(css as string);
+  const { host, root, portal } = createShadowHost(css as string, { styles: opts.extraStyles, stylesheets: opts.extraStylesheets });
 
   // The original textarea stays hidden (it remains in the form as the submitted value).
   loader.replaceWith(host);

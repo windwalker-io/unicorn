@@ -120,6 +120,10 @@ class OpenAICompletion implements AiCompletionDriverInterface
         return $content;
     }
 
+    /**
+     * Throw an exception (status 400) if the mode is unknown or disabled.
+     * Fail fast before the stream starts.
+     */
     public function validateMode(string $mode): void
     {
         $this->getInstructions($mode, '');

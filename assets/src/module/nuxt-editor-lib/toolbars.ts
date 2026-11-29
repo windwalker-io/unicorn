@@ -1,3 +1,4 @@
+import { h } from 'vue';
 import { AI_ACTIONS } from './types';
 import type { NuxtEditorAiAction, NuxtEditorOptions, NuxtEditorToolbars, UploadImage } from './types';
 import { trans } from '../../service/lang';
@@ -267,7 +268,7 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
           return null;
         }
 
-        return { ...base, ...(label ? { label } : {}), ...(icon ? { icon } : {}) };
+        return { ...base, ...(label ? { label } : {}), ...(icon ? { icon: resolveIcon(icon) } : {}) };
       })
       .filter(Boolean);
 
@@ -306,4 +307,9 @@ export function createItemsResolver(toolbars: NuxtEditorToolbars, opts: NuxtEdit
 
     return defaults;
   };
+}
+
+// User-supplied icons are CSS classes (e.g. `fas fa-wrench`), rendered as `<i>`. Load the CSS with `extraStylesheets`.
+function resolveIcon(icon: string): any {
+  return () => h('i', { class: icon, 'aria-hidden': 'true' });
 }

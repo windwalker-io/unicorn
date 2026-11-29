@@ -129,6 +129,18 @@ class NuxtFieldOptions implements \JsonSerializable
          */
         public ?array $aiActions = null,
         /**
+         * Extra CSS texts injected into the editor's shadow root, e.g. an icon font. `@font-face` is hoisted to the document.
+         *
+         * @var  string[]|null
+         */
+        public ?array $extraStyles = null,
+        /**
+         * Extra stylesheet URLs loaded into the editor's shadow root, e.g. FontAwesome. Also loaded in the document for fonts.
+         *
+         * @var  string[]|null
+         */
+        public ?array $extraStylesheets = null,
+        /**
          * Target languages of the "Translate" action, Default: English, 繁體中文, 日本語. Translate is hidden when set to an empty list. Replaced, not merged.
          *
          * @var  string[]|null
@@ -221,6 +233,8 @@ class NuxtFieldOptions implements \JsonSerializable
      *           imageFetchUrl?: string,
      *           aiCompleteUrl?: string,
      *           aiActions?: array<string|array{action: string, label?: string, icon?: string}>,
+     *           extraStyles?: string[],
+     *           extraStylesheets?: string[],
      *           aiLanguages?: string[],
      *           imageOwnHosts?: string[],
      *           codeBlockLanguages?: array<string, string>,

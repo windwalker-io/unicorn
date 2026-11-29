@@ -52,6 +52,21 @@ class NuxtEditorField extends AbstractEditorField
         return $input;
     }
 
+    /**
+     * Built-in AI actions, keyed by action name. Edit entries to set `label` / `icon`, or remove entries to hide them.
+     *
+     * @var  array<string, array{action: string, label?: string, icon?: string}>
+     */
+    protected array $aiActions = [
+        'fix' => ['action' => 'fix'],
+        'extend' => ['action' => 'extend'],
+        'reduce' => ['action' => 'reduce'],
+        'simplify' => ['action' => 'simplify'],
+        'continue' => ['action' => 'continue'],
+        'summarize' => ['action' => 'summarize'],
+        'translate' => ['action' => 'translate'],
+    ];
+
     public function prepareEditorScript(): void
     {
         $options = new NuxtFieldOptions(
@@ -80,6 +95,8 @@ class NuxtEditorField extends AbstractEditorField
             $options->toolbars = $this->getToolbar();
         }
 
+        $options->aiActions = array_values($this->aiActions);
+
         $options->merge(static::$defaultOptions, true)->merge($this->getEditorOptions() ?? [], true);
         $options->unicorn = [...($options->unicorn ?? []), 'stack_name' => $this->getStackName() ?: 'uploading'];
 
@@ -100,6 +117,20 @@ class NuxtEditorField extends AbstractEditorField
             ?? (string) $this->getBuiltInUploadUrl(
                 $this->getUploadProfile() ?: $profile ?? 'image'
             );
+    }
+
+    /**
+     * Add or replace an AI action. `$icon` is used as CSS classes (e.g. `fas fa-wrench`),
+     * so load its CSS with the `extraStylesheets` option.
+     */
+    public function addAiAction(string $action, ?string $label = null, ?string $icon = null): static
+    {
+        $this->aiActions[$action] = array_filter(
+            ['action' => $action, 'label' => $label, 'icon' => $icon],
+            static fn($v) => $v !== null
+        );
+
+        return $this;
     }
 
     public function configureOptions(?\Closure $configureOptionsCallback): static
