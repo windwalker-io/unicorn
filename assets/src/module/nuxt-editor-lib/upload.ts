@@ -3,6 +3,11 @@ import { trans } from '../../service/lang';
 import type { NuxtEditorOptions, UploadImage } from './types';
 
 // File name (without query / hash) of an uploaded URL, used as the default alt text.
+export interface MediaUploaders {
+  video?: UploadImage;
+  file?: UploadImage;
+}
+
 export function fileNameFromUrl(src: string): string {
   const path = src.split(/[?#]/)[0];
 
@@ -15,11 +20,20 @@ export function fileNameFromUrl(src: string): string {
 
 // Build the uploader: POST the file to `imageUploadUrl`, show the unicorn loading stack, return the uploaded URL.
 export function createUploadImage(element: HTMLElement, opts: NuxtEditorOptions): UploadImage {
+  return createUploader(element, opts, 'imageUploadUrl');
+}
+
+// Same flow for any upload URL option (`imageUploadUrl`, `videoUploadUrl`, `fileUploadUrl`).
+export function createUploader(
+  element: HTMLElement,
+  opts: NuxtEditorOptions,
+  urlKey: 'imageUploadUrl' | 'videoUploadUrl' | 'fileUploadUrl',
+): UploadImage {
   return async (file: File) => {
-    const url = opts.imageUploadUrl;
+    const url = opts[urlKey];
 
     if (!url) {
-      throw new Error('imageUploadUrl is not configured.');
+      throw new Error(`${urlKey} is not configured.`);
     }
 
     element.dispatchEvent(new CustomEvent('upload-start'));
@@ -81,9 +95,10 @@ const IMAGE_URL_RE = /^https?:\/\/\S+\.(png|jpe?g|gif|webp|svg|avif)(\?\S*)?$/i;
 function createPasteDropPlugins(
   ed: any,
   { Plugin, key, Decoration, DecorationSet }: Record<string, any>,
-  uploadImage: UploadImage,
+  uploadImage: UploadImage | undefined,
   opts: NuxtEditorOptions = {},
   fetchImage?: (url: string) => Promise<string>,
+  uploaders: MediaUploaders = {},
 ) {
   const ownHosts = opts.imageOwnHosts?.length ? opts.imageOwnHosts : [location.host];
 
@@ -145,15 +160,39 @@ function createPasteDropPlugins(
     return false;
   };
 
-  const insertFiles = (files: File[], pos?: number) => {
-    const images = files.filter((f) => f.type.startsWith('image/'));
+  // Resolve the uploader and node factory of a file by its mime type; null when that kind is not enabled.
+  const kindOf = (file: File) => {
+    if (file.type.startsWith('image/')) {
+      return uploadImage ? {
+        upload: uploadImage,
+        node: (src: string) => ({ type: 'image', attrs: { src, alt: fileNameFromUrl(src) } }),
+      } : null;
+    }
 
-    if (!images.length) {
+    if (file.type.startsWith('video/') && uploaders.video) {
+      return {
+        upload: uploaders.video,
+        node: (src: string) => ({ type: 'videoEmbed', attrs: { src, type: 'video', title: fileNameFromUrl(src) } }),
+      };
+    }
+
+    return uploaders.file ? {
+      upload: uploaders.file,
+      node: (src: string, name: string) => ({
+        type: 'text', text: name, marks: [{ type: 'link', attrs: { href: src } }],
+      }),
+    } : null;
+  };
+
+  const insertFiles = (files: File[], pos?: number) => {
+    const targets = files.map((file) => ({ file, kind: kindOf(file) })).filter((t) => t.kind);
+
+    if (!targets.length) {
       return false;
     }
 
     (async () => {
-      for (const file of images) {
+      for (const { file, kind } of targets) {
         const id = {};
         const at = pos ?? ed.state.selection.from;
 
@@ -162,13 +201,13 @@ function createPasteDropPlugins(
         const findPlaceholder = () => key.getState(ed.state).find(undefined, undefined, (s: any) => s.id === id)[0]?.from;
 
         try {
-          const src = await uploadImage(file);
+          const src = await kind!.upload(file);
           const where = findPlaceholder();
 
           ed.view.dispatch(ed.state.tr.setMeta(key, { remove: id }));
 
           if (where != null) {
-            ed.chain().focus().insertContentAt(where, { type: 'image', attrs: { src, alt: fileNameFromUrl(src) } }).run();
+            ed.chain().focus().insertContentAt(where, kind!.node(src, file.name)).run();
           }
         } catch (e) {
           ed.view.dispatch(ed.state.tr.setMeta(key, { remove: id }));
@@ -226,16 +265,17 @@ function createPasteDropPlugins(
 // A TipTap extension (not `setOptions`, which UEditor overrides) wiring paste / drop of images.
 export function createImagePasteDrop(
   { Extension, Plugin, PluginKey, Decoration, DecorationSet }: Record<string, any>,
-  uploadImage: UploadImage,
+  uploadImage: UploadImage | undefined,
   opts: NuxtEditorOptions = {},
   fetchImage?: (url: string) => Promise<string>,
+  uploaders: MediaUploaders = {},
 ) {
   const key = new PluginKey('imagePasteDrop');
 
   return Extension.create({
     name: 'imagePasteDrop',
     addProseMirrorPlugins() {
-      return createPasteDropPlugins(this.editor, { Plugin, key, Decoration, DecorationSet }, uploadImage, opts, fetchImage);
+      return createPasteDropPlugins(this.editor, { Plugin, key, Decoration, DecorationSet }, uploadImage, opts, fetchImage, uploaders);
     },
   });
 }

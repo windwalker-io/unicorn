@@ -30,6 +30,15 @@ export interface NuxtEditorToolbars {
   blockMenu?: NuxtEditorToolbarOverride;
 }
 
+/** Shared TipTap classes, so external extensions don't bundle a second copy of TipTap. */
+export interface NuxtEditorExtensionContext {
+  tiptap: { Node: any; Extension: any; Mark?: any; mergeAttributes: any; Plugin: any; PluginKey: any; Decoration: any; DecorationSet: any };
+  options: NuxtEditorOptions;
+  uploadImage: UploadImage;
+  uploadVideo?: UploadImage;
+  uploadFile?: UploadImage;
+}
+
 export interface NuxtEditorOptions {
   toolbars?: NuxtEditorToolbars;
   props?: Record<string, any>;
@@ -37,6 +46,18 @@ export interface NuxtEditorOptions {
   locale?: string;
   readonly?: boolean;
   imageUploadUrl?: string;
+  /** Upload endpoint of videos. Enables the "Upload video" toolbar/slash items and video paste/drop. */
+  videoUploadUrl?: string;
+  /** Upload endpoint of other files. Enables the "Upload file" items; dropped files become links. */
+  fileUploadUrl?: string;
+  /**
+   * JS only. Append TipTap extensions (array), or return the final list from the defaults (function).
+   */
+  extensions?: any[] | ((defaults: any[], context: NuxtEditorExtensionContext) => any[]);
+  /**
+   * JS only. Custom Nuxt UI editor handlers (`kind` => handler), merged over the built-in ones.
+   */
+  handlers?: Record<string, any> | ((defaults: Record<string, any>, context: NuxtEditorExtensionContext) => Record<string, any>);
   /** Endpoint of the AI completion API. Enables ghost text, "Improve" bubble menu and "Continue writing" slash item. */
   aiCompleteUrl?: string;
   /** Extra CSS texts injected into the editor's shadow root (e.g. an icon font). `@font-face` is hoisted to the document. */
@@ -55,6 +76,8 @@ export interface NuxtEditorOptions {
   codeBlockAliases?: Record<string, string>;
   /** Palette of the table Colors menu (label => CSS color). Replaces the built-in palette. */
   tableColors?: Record<string, string>;
+  /** Class(es) set on every table. Default `table table-bordered`; empty string: none. */
+  tableClass?: string;
   unicorn?: { stack_name?: string };
   [key: string]: any;
 }

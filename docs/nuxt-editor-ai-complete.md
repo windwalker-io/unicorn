@@ -148,3 +148,32 @@ editor.focus();
 
 - `format`: `markdown` (default), `html`, `text`.
 - `position`: `cursor`, `start`, `end`, `replace-selection` (default), `replace-all`.
+
+## Table class
+
+`tableClass` (default `table table-bordered`) is applied to every `<table>`. Table cells are serialized without `<p>` wrappers.
+
+## Video and file upload
+
+```php
+$field->enableVideoUpload(true);   // or a profile name, e.g. 'video'
+$field->enableFileUpload('default');
+// or an explicit endpoint:
+$field->videoUploadUrl('/my/video-upload');
+```
+
+Each enabled kind adds a toolbar button and a slash item, and handles paste/drop by mime type:
+images → image, `video/*` → `videoEmbed` (`type: 'video'`), any other file → a link. Endpoints follow the image upload protocol (POST `file`, JSON `data.url`).
+
+## Customizing the internal TipTap (JS only)
+
+```js
+u.nuxtEditor('#editor', {
+  // array: appended; function: receives the defaults and returns the final list
+  extensions: (defaults, { tiptap, options, uploadFile }) => [...defaults, MyNode(tiptap)],
+  // object: merged over built-in handlers; function: receives the defaults
+  handlers: { myAction: { canExecute: () => true, execute: (ed) => ({ run: () => true }), isActive: () => false } },
+});
+```
+
+`context.tiptap` shares `Node, Extension, mergeAttributes, Plugin, PluginKey, Decoration, DecorationSet` so external code needn't bundle a second TipTap. Use a handler's `kind` in `toolbars` items to trigger it.

@@ -1,38 +1,12 @@
 import { a as useComponentProps, i as tv, o as Primitive, r as Icon_default, s as Slot, t as Avatar_default } from "./Avatar.js";
-import { h as createSharedComposable, w as useDebounceFn } from "./dist.js";
+import { C as useDebounceFn, h as createSharedComposable } from "./dist.js";
 import { t as defu } from "./defu.js";
 import { i as useAppConfig } from "./iconify.js";
 import { t as en_default } from "./en.js";
-import { a as mergeClasses, o as omit, t as get } from "./utils2.js";
+import { i as isUnsafeAs, s as mergeClasses, t as get } from "./utils.js";
 import { t as _plugin_vue_export_helper_default } from "./_plugin-vue_export-helper.js";
-import { camelize, computed, createBlock, createCommentVNode, createElementBlock, createVNode, defineComponent, getCurrentInstance, getCurrentScope, guardReactiveProps, inject, isRef, mergeProps, normalizeClass, normalizeProps, onScopeDispose, openBlock, provide, ref, renderSlot, toDisplayString, toHandlerKey, toRef, toValue, unref, useSlots, withCtx } from "vue";
-//#region ../../../../node_modules/reka-ui/dist/shared/useEmitAsProps.js
-/**
-* The `useEmitAsProps` function is a TypeScript utility that converts emitted events into props for a
-* Vue component.
-*
-* @template Name - The event name string union type.
-* @template Fn - The emit function type.
-*
-* @param emit - The `emit` parameter is a function that is used to emit events from a component. It
-*
-* takes two parameters: `name` which is the name of the event to be emitted, and `...args` which are
-* the arguments to be passed along with the event.
-* @returns The function `useEmitAsProps` returns an object that maps event names to functions that
-* call the `emit` function with the corresponding event name and arguments.
-*/
-function useEmitAsProps(emit) {
-	const vm = getCurrentInstance();
-	const events = vm?.type.emits;
-	const result = {};
-	if (!events?.length) console.warn(`No emitted event found. Please check component: ${vm?.type.__name}`);
-	events?.forEach((ev) => {
-		result[toHandlerKey(camelize(ev))] = (...arg) => emit(ev, ...arg);
-	});
-	return result;
-}
-//#endregion
-//#region ../../../../node_modules/reka-ui/dist/VisuallyHidden/VisuallyHidden.js
+import { computed, createBlock, createCommentVNode, createElementBlock, createVNode, defineComponent, getCurrentScope, guardReactiveProps, inject, isRef, mergeProps, normalizeClass, normalizeProps, onScopeDispose, openBlock, provide, ref, renderSlot, resolveDynamicComponent, toDisplayString, toRef, toValue, unref, useSlots, withCtx } from "vue";
+// ../../../../node_modules/reka-ui/dist/VisuallyHidden/VisuallyHidden.js
 var VisuallyHidden_default = /*@__PURE__*/ defineComponent({
 	__name: "VisuallyHidden",
 	props: {
@@ -95,8 +69,7 @@ function hasProtocol(inputString, opts = {}) {
 	if (opts.strict) return PROTOCOL_STRICT_REGEX.test(inputString);
 	return PROTOCOL_REGEX.test(inputString) || (opts.acceptRelative ? PROTOCOL_RELATIVE_REGEX.test(inputString) : false);
 }
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/utils/locale.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/utils/locale.js
 function buildTranslator(locale) {
 	return (path, option) => translate(path, option, unref(locale));
 }
@@ -112,16 +85,14 @@ function buildLocaleContext(locale) {
 		t: buildTranslator(locale)
 	};
 }
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useLocale.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useLocale.js
 var localeContextInjectionKey = /*@__PURE__*/ Symbol.for("nuxt-ui.locale-context");
 var _useLocale = (localeOverrides) => {
 	const locale = localeOverrides || toRef(inject(localeContextInjectionKey, en_default));
 	return buildLocaleContext(computed(() => locale.value || en_default));
 };
 var useLocale = /*@__PURE__*/ createSharedComposable(_useLocale);
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useFormField.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useFormField.js
 var formOptionsInjectionKey = /*@__PURE__*/ Symbol("nuxt-ui.form-options");
 var formBusInjectionKey = /*@__PURE__*/ Symbol("nuxt-ui.form-events");
 var formFieldInjectionKey = /*@__PURE__*/ Symbol("nuxt-ui.form-field");
@@ -194,22 +165,7 @@ function useFormField(props, opts) {
 		})
 	};
 }
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useForwardProps.js
-function useForwardProps(source, emits) {
-	const emitAsProps = emits ? useEmitAsProps(emits) : {};
-	return computed(() => {
-		const src = unref(source);
-		const out = { ...emitAsProps };
-		for (const key in src) {
-			const value = src[key];
-			if (value !== void 0) out[key] = value;
-		}
-		return out;
-	});
-}
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useComponentIcons.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useComponentIcons.js
 function useComponentIcons(componentProps) {
 	const appConfig = useAppConfig();
 	const props = computed(() => toValue(componentProps));
@@ -227,8 +183,7 @@ function useComponentIcons(componentProps) {
 		})
 	};
 }
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useFieldGroup.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useFieldGroup.js
 var fieldGroupInjectionKey = /*@__PURE__*/ Symbol("nuxt-ui.field-group");
 function useFieldGroup(props) {
 	const fieldGroup = inject(fieldGroupInjectionKey, void 0);
@@ -247,9 +202,8 @@ var FieldGroupReset = /*@__PURE__*/ defineComponent({
 		return () => slots.default?.();
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/utils/link.js
-var linkKeySet = /*@__PURE__*/ new Set([
+// ../../../../node_modules/@nuxt/ui/dist/runtime/utils/link-keys.js
+var linkKeys = [
 	"active",
 	"activeClass",
 	"ariaCurrentValue",
@@ -288,14 +242,34 @@ var linkKeySet = /*@__PURE__*/ new Set([
 	"trailingSlash",
 	"type",
 	"viewTransition"
-]);
+];
+// ../../../../node_modules/@nuxt/ui/dist/runtime/utils/link.js
+var linkKeySet = /*@__PURE__*/ new Set(linkKeys);
 function pickLinkProps(link) {
 	const picked = {};
 	for (const key of Object.keys(link)) if (linkKeySet.has(key) || key.startsWith("aria-") || key.startsWith("data-")) picked[key] = link[key];
 	return picked;
 }
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/components/LinkBase.vue
+var LinkSlot = (props, { attrs, slots }) => {
+	const children = slots.default?.({
+		...attrs,
+		as: props.as,
+		type: props.type,
+		disabled: props.disabled,
+		active: props.active ?? false,
+		isExternal: false
+	});
+	return children?.length === 1 ? children[0] : children;
+};
+LinkSlot.props = [
+	"as",
+	"type",
+	"disabled",
+	"active",
+	"custom"
+];
+LinkSlot.inheritAttrs = false;
+// ../../../../node_modules/@nuxt/ui/dist/runtime/components/LinkBase.vue
 var _sfc_main$2 = {
 	__name: "LinkBase",
 	props: {
@@ -369,6 +343,9 @@ var _sfc_main$2 = {
 			onClickWrapper,
 			get Primitive() {
 				return Primitive;
+			},
+			get isUnsafeAs() {
+				return isUnsafeAs;
 			}
 		};
 		Object.defineProperty(__returned__, "__isScriptSetup", {
@@ -385,8 +362,8 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
 		"aria-disabled": $props.disabled ? "true" : void 0,
 		"role": $props.disabled ? "link" : void 0,
 		"tabindex": $props.disabled ? -1 : void 0
-	} : $props.as === "button" ? {
-		as: $props.as,
+	} : $props.as === "button" || $setup.isUnsafeAs($props.as) ? {
+		as: "button",
 		type: $props.type,
 		disabled: $props.disabled
 	} : { as: $props.as }, {
@@ -399,8 +376,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
 	}, 16, ["rel", "target"]);
 }
 var LinkBase_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$2, [["render", _sfc_render$2], ["__file", "LinkBase.vue"]]);
-//#endregion
-//#region virtual:nuxt-ui-templates/ui/link.ts
+// virtual:nuxt-ui-templates/ui/link.ts
 var link_default = {
 	"base": "outline-primary/25 focus-visible:outline-3 rounded-md",
 	"variants": {
@@ -416,8 +392,7 @@ var link_default = {
 		"class": ["hover:text-default", "transition-colors"]
 	}]
 };
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/vue/overrides/none/Link.vue
+// ../../../../node_modules/@nuxt/ui/dist/runtime/vue/overrides/none/Link.vue
 var _sfc_main$1 = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 	__name: "Link",
 	props: {
@@ -630,8 +605,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
 	}, 16, ["class"]));
 }
 var Link_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$1, [["render", _sfc_render$1], ["__file", "Link.vue"]]);
-//#endregion
-//#region virtual:nuxt-ui-templates/ui/button.ts
+// virtual:nuxt-ui-templates/ui/button.ts
 var button_default = {
 	"slots": {
 		"base": ["rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75", "transition-colors"],
@@ -962,8 +936,7 @@ var button_default = {
 		"size": "md"
 	}
 };
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/components/Button.vue
+// ../../../../node_modules/@nuxt/ui/dist/runtime/components/Button.vue
 var _sfc_main = {
 	__name: "Button",
 	props: {
@@ -1163,12 +1136,16 @@ var _sfc_main = {
 		const props = useComponentProps("button", _props);
 		const appConfig = useAppConfig();
 		const { orientation, size: buttonSize } = useFieldGroup(_props);
-		const linkProps = useForwardProps(computed(() => pickLinkProps(props)));
-		const forwardedLinkProps = computed(() => omit(linkProps.value, [
-			"type",
-			"disabled",
-			"onClick"
-		]));
+		const isLink = computed(() => !!(props.to ?? props.href));
+		const forwardedLinkProps = computed(() => {
+			const forwarded = {};
+			for (const key of linkKeys) {
+				if (key === "type" || key === "disabled" || key === "onClick") continue;
+				const value = props[key];
+				if (value !== void 0) forwarded[key] = value;
+			}
+			return forwarded;
+		});
 		const loadingAutoState = ref(false);
 		const formLoading = inject(formLoadingInjectionKey, void 0);
 		async function onClickWrapper(event) {
@@ -1199,7 +1176,7 @@ var _sfc_main = {
 			appConfig,
 			orientation,
 			buttonSize,
-			linkProps,
+			isLink,
 			forwardedLinkProps,
 			loadingAutoState,
 			formLoading,
@@ -1241,9 +1218,6 @@ var _sfc_main = {
 			get useComponentProps() {
 				return useComponentProps;
 			},
-			get useForwardProps() {
-				return useForwardProps;
-			},
 			get useComponentIcons() {
 				return useComponentIcons;
 			},
@@ -1253,17 +1227,17 @@ var _sfc_main = {
 			get formLoadingInjectionKey() {
 				return formLoadingInjectionKey;
 			},
-			get omit() {
-				return omit;
-			},
 			get mergeClasses() {
 				return mergeClasses;
 			},
 			get tv() {
 				return tv;
 			},
-			get pickLinkProps() {
-				return pickLinkProps;
+			get linkKeys() {
+				return linkKeys;
+			},
+			get LinkSlot() {
+				return LinkSlot;
 			},
 			UIcon: Icon_default,
 			UAvatar: Avatar_default,
@@ -1278,10 +1252,13 @@ var _sfc_main = {
 	}
 };
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createBlock($setup["ULink"], mergeProps({
+	return openBlock(), createBlock(resolveDynamicComponent($setup.isLink ? $setup.ULink : $setup.LinkSlot), mergeProps({
 		type: $setup.props.type,
 		disabled: $setup.props.disabled || $setup.isLoading
-	}, $setup.forwardedLinkProps, { custom: "" }), {
+	}, $setup.isLink ? $setup.forwardedLinkProps : {
+		as: $setup.props.as,
+		active: $setup.props.active
+	}, { custom: "" }), {
 		default: withCtx(({ active, ...slotProps }) => [createVNode($setup["ULinkBase"], mergeProps({ "data-slot": "base" }, slotProps, {
 			class: $setup.ui.base({
 				class: [$setup.props.ui?.base, $setup.props.class],
@@ -1334,7 +1311,6 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 	}, 16, ["type", "disabled"]);
 }
 var Button_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "Button.vue"]]);
-//#endregion
-export { FieldGroupReset as a, useForwardProps as c, useLocale as d, VisuallyHidden_default as f, pickLinkProps as i, useFormField as l, Link_default as n, useFieldGroup as o, useEmitAsProps as p, LinkBase_default as r, useComponentIcons as s, Button_default as t, localeContextInjectionKey as u };
+export { FieldGroupReset as a, useFormField as c, VisuallyHidden_default as d, pickLinkProps as i, localeContextInjectionKey as l, Link_default as n, useFieldGroup as o, LinkBase_default as r, useComponentIcons as s, Button_default as t, useLocale as u };
 
 //# sourceMappingURL=Button.js.map

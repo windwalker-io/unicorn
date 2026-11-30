@@ -10,7 +10,13 @@ export function useEditorSync(
   const content = ref<Content>(parse(element.value, format));
 
   function serialize(value: Content): string {
-    return format === 'json' ? JSON.stringify(value) : ((value as string) ?? '');
+    if (format === 'json') {
+      return JSON.stringify(value);
+    }
+
+    const html = (value as string) ?? '';
+
+    return format === 'html' ? unwrapCellParagraphs(html) : html;
   }
 
   // Write editor content back to the textarea and fire input/change for form listeners.
@@ -27,4 +33,23 @@ export function useEditorSync(
   }
 
   return { content, update, set };
+}
+
+// Table cells are saved without <p>; multiple paragraphs in one cell are joined by <br>.
+function unwrapCellParagraphs(html: string): string {
+  if (!/<t[dh][\s>]/i.test(html)) {
+    return html;
+  }
+
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+
+  doc.querySelectorAll('td > p, th > p').forEach((p) => {
+    if (p.nextElementSibling?.tagName === 'P') {
+      p.after(doc.createElement('br'));
+    }
+
+    p.replaceWith(...Array.from(p.childNodes));
+  });
+
+  return doc.body.innerHTML;
 }

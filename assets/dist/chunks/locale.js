@@ -1,5 +1,5 @@
 import { n as defineLocale, t as en_default } from "./en.js";
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ar.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ar.js
 var ar_default = /*@__PURE__*/ defineLocale({
 	name: "العربية",
 	code: "ar",
@@ -24,14 +24,24 @@ var ar_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "اختر الشريحة المراد عرضها",
-			goto: "الذهاب إلى شريحة {slide}",
+			goto: "الذهاب إلى الشريحة {slide}",
 			next: "التالي",
 			prev: "السابق",
 			roledescription: "عرض شرائح",
 			slide: "شريحة"
 		},
+		chatAttachment: {
+			uploading: "جارٍ الرفع",
+			error: "فشل الرفع"
+		},
 		chatMessages: { autoScroll: "التمرير إلى الأسفل" },
-		chatPrompt: { placeholder: "اكتب رسالتك هنا…" },
+		chatPrompt: {
+			placeholder: "اكتب رسالتك هنا…",
+			queue: "الرسائل في قائمة الانتظار",
+			sendNow: "إرسال الآن",
+			edit: "تعديل",
+			remove: "إزالة"
+		},
 		chatPromptSubmit: {
 			label: "إرسال",
 			reload: "إعادة المحاولة",
@@ -79,6 +89,9 @@ var ar_default = /*@__PURE__*/ defineLocale({
 			open: "فتح الشريط الجانبي"
 		},
 		drawer: { close: "إغلاق" },
+		editorEmojiMenu: { label: "الرموز التعبيرية" },
+		editorMentionMenu: { label: "الإشارات" },
+		editorSuggestionMenu: { label: "الاقتراحات" },
 		error: { clear: "العودة إلى الصفحة الرئيسية" },
 		fileUpload: { removeFile: "إزالة {filename}" },
 		header: {
@@ -133,12 +146,14 @@ var ar_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "طي",
-				name: "كود",
+				label: "{text} {name}",
+				name: "الكود",
 				openText: "توسيع"
 			},
 			collapsible: {
 				closeText: "إخفاء",
-				name: "خصائص",
+				label: "{text} {name}",
+				name: "الخصائص",
 				openText: "إظهار"
 			},
 			pre: { copy: "نسخ الكود إلى الحافظة" },
@@ -174,8 +189,7 @@ var ar_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/az.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/az.js
 var az_default = /*@__PURE__*/ defineLocale({
 	name: "Azərbaycanca",
 	code: "az",
@@ -199,14 +213,24 @@ var az_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Göstərmək üçün slayd seçin",
-			goto: "Slayd {slide} keç",
+			goto: "{slide} nömrəli slayda keç",
 			next: "Növbəti",
 			prev: "Əvvəlki",
 			roledescription: "karusel",
 			slide: "slayd"
 		},
+		chatAttachment: {
+			uploading: "Yüklənir",
+			error: "Yükləmə alınmadı"
+		},
 		chatMessages: { autoScroll: "Aşağı sürüşdür" },
-		chatPrompt: { placeholder: "Buraya mesajınızı yazın…" },
+		chatPrompt: {
+			placeholder: "Buraya mesajınızı yazın…",
+			queue: "Növbədəki mesajlar",
+			sendNow: "İndi göndər",
+			edit: "Redaktə et",
+			remove: "Sil"
+		},
 		chatPromptSubmit: {
 			label: "Göndər",
 			reload: "Yenidən cəhd et",
@@ -254,6 +278,9 @@ var az_default = /*@__PURE__*/ defineLocale({
 			open: "Yan paneli aç"
 		},
 		drawer: { close: "Bağla" },
+		editorEmojiMenu: { label: "Emojilər" },
+		editorMentionMenu: { label: "İstinadlar" },
+		editorSuggestionMenu: { label: "Təkliflər" },
 		error: { clear: "Ana səhifəyə qayıt" },
 		fileUpload: { removeFile: "{filename} sil" },
 		header: {
@@ -307,14 +334,16 @@ var az_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Qiymət planlarının müqayisəsi" },
 		prose: {
 			codeCollapse: {
-				closeText: "Daralt",
-				name: "kod",
-				openText: "Genişlət"
+				closeText: "daralt",
+				label: "{name} {text}",
+				name: "Kodu",
+				openText: "genişlət"
 			},
 			collapsible: {
-				closeText: "Gizlət",
-				name: "xüsusiyyətlər",
-				openText: "Göstər"
+				closeText: "gizlət",
+				label: "{name} {text}",
+				name: "Xüsusiyyətləri",
+				openText: "göstər"
 			},
 			pre: { copy: "Kodu buferə kopyala" },
 			prompt: {
@@ -324,7 +353,7 @@ var az_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Bağla",
-			toggle: "Dəyişdir"
+			toggle: "Aç/bağla"
 		},
 		selectMenu: {
 			create: "\"{label}\" yarat",
@@ -349,8 +378,7 @@ var az_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/be.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/be.js
 var be_default = /*@__PURE__*/ defineLocale({
 	name: "Беларуская",
 	code: "be",
@@ -374,14 +402,24 @@ var be_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Выберыце слайд для адлюстравання",
-			goto: "Перайсці да {slide}",
+			goto: "Перайсці да слайда {slide}",
 			next: "Далей",
 			prev: "Назад",
 			roledescription: "карусель",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Запампоўваецца",
+			error: "Не ўдалося запампаваць"
+		},
 		chatMessages: { autoScroll: "Пракруціць уніз" },
-		chatPrompt: { placeholder: "Увядзіце сваё паведамленне тут…" },
+		chatPrompt: {
+			placeholder: "Увядзіце сваё паведамленне тут…",
+			queue: "Паведамленні ў чарзе",
+			sendNow: "Адправіць зараз",
+			edit: "Рэдагаваць",
+			remove: "Выдаліць"
+		},
 		chatPromptSubmit: {
 			label: "Адправіць",
 			reload: "Паўтарыць",
@@ -429,6 +467,9 @@ var be_default = /*@__PURE__*/ defineLocale({
 			open: "Адкрыць бакавую панэль"
 		},
 		drawer: { close: "Закрыць" },
+		editorEmojiMenu: { label: "Эмодзі" },
+		editorMentionMenu: { label: "Згадкі" },
+		editorSuggestionMenu: { label: "Прапановы" },
 		error: { clear: "Вярнуцца на галоўную" },
 		fileUpload: { removeFile: "Выдаліць {filename}" },
 		header: {
@@ -479,15 +520,17 @@ var be_default = /*@__PURE__*/ defineLocale({
 			prev: "Папярэдняя старонка"
 		},
 		pinInput: { input: "PIN-код, сімвал {index} з {length}" },
-		pricingTable: { caption: "Параўнанне платных планаў" },
+		pricingTable: { caption: "Параўнанне тарыфных планаў" },
 		prose: {
 			codeCollapse: {
 				closeText: "Згарнуць",
+				label: "{text} {name}",
 				name: "код",
 				openText: "Разгарнуць"
 			},
 			collapsible: {
 				closeText: "Схаваць",
+				label: "{text} {name}",
 				name: "уласцівасці",
 				openText: "Паказаць"
 			},
@@ -524,13 +567,12 @@ var be_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/bg.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/bg.js
 var bg_default = /*@__PURE__*/ defineLocale({
 	name: "Български",
 	code: "bg",
 	messages: {
-		alert: { close: "Затворете" },
+		alert: { close: "Затвори" },
 		authForm: {
 			hidePassword: "Скрий паролата",
 			showPassword: "Покажи паролата",
@@ -555,8 +597,18 @@ var bg_default = /*@__PURE__*/ defineLocale({
 			roledescription: "карусел",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Качване",
+			error: "Неуспешно качване"
+		},
 		chatMessages: { autoScroll: "Превърти надолу" },
-		chatPrompt: { placeholder: "Въведете съобщение…" },
+		chatPrompt: {
+			placeholder: "Въведете съобщение…",
+			queue: "Съобщения на опашката",
+			sendNow: "Изпрати сега",
+			edit: "Редактиране",
+			remove: "Премахване"
+		},
 		chatPromptSubmit: {
 			label: "Изпрати",
 			reload: "Опитай отново",
@@ -576,9 +628,9 @@ var bg_default = /*@__PURE__*/ defineLocale({
 		},
 		commandPalette: {
 			back: "Назад",
-			close: "Затворете",
+			close: "Затвори",
 			noData: "Няма данни",
-			noMatch: "Няма съвпадение на данни",
+			noMatch: "Няма съвпадения",
 			placeholder: "Въведете команда или потърсете…",
 			results: "Резултати"
 		},
@@ -587,28 +639,31 @@ var bg_default = /*@__PURE__*/ defineLocale({
 			search: "Резултати",
 			theme: "Тема"
 		},
-		contentSearchButton: { label: "Търсене" },
+		contentSearchButton: { label: "Търсене…" },
 		contentToc: { title: "Съдържание" },
 		dropdownMenu: {
-			noMatch: "Няма съвпадение на данни",
+			noMatch: "Няма съвпадения",
 			search: "Потърсете…"
 		},
 		dashboardSearch: { theme: "Тема" },
-		dashboardSearchButton: { label: "Търсене" },
+		dashboardSearchButton: { label: "Търсене…" },
 		dashboardSidebarCollapse: {
-			collapse: "Свий",
-			expand: "Разшири"
+			collapse: "Свий страничната лента",
+			expand: "Разгъни страничната лента"
 		},
 		dashboardSidebarToggle: {
-			close: "Затвори",
-			open: "Отвори"
+			close: "Затвори страничната лента",
+			open: "Отвори страничната лента"
 		},
-		drawer: { close: "Затворете" },
-		error: { clear: "Изчисти" },
+		drawer: { close: "Затвори" },
+		editorEmojiMenu: { label: "Емоджита" },
+		editorMentionMenu: { label: "Споменавания" },
+		editorSuggestionMenu: { label: "Предложения" },
+		error: { clear: "Към началната страница" },
 		fileUpload: { removeFile: "Премахни {filename}" },
 		header: {
-			close: "Затвори",
-			open: "Отвори"
+			close: "Затвори менюто",
+			open: "Отвори менюто"
 		},
 		inputDate: {
 			day: "ден",
@@ -624,7 +679,7 @@ var bg_default = /*@__PURE__*/ defineLocale({
 		inputMenu: {
 			create: "Създайте \"{label}\"",
 			noData: "Няма данни",
-			noMatch: "Няма съвпадение на данни",
+			noMatch: "Няма съвпадения",
 			trigger: "Показване на опциите"
 		},
 		inputNumber: {
@@ -642,10 +697,10 @@ var bg_default = /*@__PURE__*/ defineLocale({
 		},
 		listbox: {
 			noData: "Няма данни",
-			noMatch: "Няма съвпадение на данни",
+			noMatch: "Няма съвпадения",
 			search: "Потърсете…"
 		},
-		modal: { close: "Затворете" },
+		modal: { close: "Затвори" },
 		pagination: {
 			first: "Първа страница",
 			last: "Последна страница",
@@ -658,32 +713,34 @@ var bg_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Сгъни",
+				label: "{text} {name}",
 				name: "код",
 				openText: "Разгъни"
 			},
 			collapsible: {
 				closeText: "Скрий",
+				label: "{text} {name}",
 				name: "свойства",
 				openText: "Покажи"
 			},
 			pre: { copy: "Копирай кода в клипборда" },
 			prompt: {
-				copy: "Копирай подсказката",
+				copy: "Копирай промпта",
 				openIn: "Отвори в {name}"
 			}
 		},
 		sidebar: {
-			close: "Затворете",
+			close: "Затвори",
 			toggle: "Превключване"
 		},
 		selectMenu: {
 			create: "Създайте \"{label}\"",
 			noData: "Няма данни",
-			noMatch: "Няма съвпадение на данни",
+			noMatch: "Няма съвпадения",
 			search: "Потърсете…"
 		},
 		skeleton: { label: "зареждане" },
-		slideover: { close: "Затворете" },
+		slideover: { close: "Затвори" },
 		slider: {
 			max: "Максимум",
 			min: "Минимум",
@@ -692,15 +749,14 @@ var bg_default = /*@__PURE__*/ defineLocale({
 		},
 		stepper: { label: "напредък" },
 		table: { noData: "Няма данни" },
-		toast: { close: "Затворете" },
+		toast: { close: "Затвори" },
 		toaster: {
 			label: "Известие",
 			viewport: "Известия ({hotkey})"
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/bn.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/bn.js
 var bn_default = /*@__PURE__*/ defineLocale({
 	name: "বাংলা",
 	code: "bn",
@@ -724,14 +780,24 @@ var bn_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "প্রদর্শনের জন্য স্লাইড নির্বাচন করুন",
-			goto: "স্লাইড {slide} এ যান",
+			goto: "স্লাইড {slide}-এ যান",
 			next: "পরবর্তী",
 			prev: "পূর্ববর্তী",
 			roledescription: "ক্যারোসেল",
 			slide: "স্লাইড"
 		},
+		chatAttachment: {
+			uploading: "আপলোড হচ্ছে",
+			error: "আপলোড ব্যর্থ হয়েছে"
+		},
 		chatMessages: { autoScroll: "নিচে স্ক্রোল করুন" },
-		chatPrompt: { placeholder: "এখানে আপনার বার্তা লিখুন…" },
+		chatPrompt: {
+			placeholder: "এখানে আপনার বার্তা লিখুন…",
+			queue: "সারিতে থাকা বার্তা",
+			sendNow: "এখনই পাঠান",
+			edit: "সম্পাদনা করুন",
+			remove: "সরান"
+		},
 		chatPromptSubmit: {
 			label: "প্রেরণ করুন",
 			reload: "আবার চেষ্টা করুন",
@@ -750,10 +816,10 @@ var bn_default = /*@__PURE__*/ defineLocale({
 			system: "সিস্টেম"
 		},
 		commandPalette: {
-			back: "পেছনে",
+			back: "ফিরে যান",
 			close: "বন্ধ করুন",
-			noData: "কোন তথ্য নেই",
-			noMatch: "কোন মিল পাওয়া যায়নি",
+			noData: "কোনো তথ্য নেই",
+			noMatch: "কোনো মিল পাওয়া যায়নি",
 			placeholder: "কমান্ড টাইপ করুন বা অনুসন্ধান করুন…",
 			results: "ফলাফল"
 		},
@@ -765,7 +831,7 @@ var bn_default = /*@__PURE__*/ defineLocale({
 		contentSearchButton: { label: "অনুসন্ধান করুন…" },
 		contentToc: { title: "এই পৃষ্ঠায়" },
 		dropdownMenu: {
-			noMatch: "কোন মিল পাওয়া যায়নি",
+			noMatch: "কোনো মিল পাওয়া যায়নি",
 			search: "অনুসন্ধান করুন…"
 		},
 		dashboardSearch: { theme: "থিম" },
@@ -779,6 +845,9 @@ var bn_default = /*@__PURE__*/ defineLocale({
 			open: "সাইডবার খুলুন"
 		},
 		drawer: { close: "বন্ধ করুন" },
+		editorEmojiMenu: { label: "ইমোজি" },
+		editorMentionMenu: { label: "উল্লেখ" },
+		editorSuggestionMenu: { label: "পরামর্শ" },
 		error: { clear: "হোম পেজে ফিরে যান" },
 		fileUpload: { removeFile: "{filename} সরান" },
 		header: {
@@ -798,8 +867,8 @@ var bn_default = /*@__PURE__*/ defineLocale({
 		},
 		inputMenu: {
 			create: "\"{label}\" তৈরি করুন",
-			noData: "কোন তথ্য নেই",
-			noMatch: "কোন মিল পাওয়া যায়নি",
+			noData: "কোনো তথ্য নেই",
+			noMatch: "কোনো মিল পাওয়া যায়নি",
 			trigger: "বিকল্পগুলি দেখান"
 		},
 		inputNumber: {
@@ -816,8 +885,8 @@ var bn_default = /*@__PURE__*/ defineLocale({
 			timeZoneName: "সময় অঞ্চল"
 		},
 		listbox: {
-			noData: "কোন তথ্য নেই",
-			noMatch: "কোন মিল পাওয়া যায়নি",
+			noData: "কোনো তথ্য নেই",
+			noMatch: "কোনো মিল পাওয়া যায়নি",
 			search: "অনুসন্ধান করুন…"
 		},
 		modal: { close: "বন্ধ করুন" },
@@ -833,11 +902,13 @@ var bn_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "সংকুচিত করুন",
+				label: "{name} {text}",
 				name: "কোড",
 				openText: "প্রসারিত করুন"
 			},
 			collapsible: {
 				closeText: "লুকান",
+				label: "{name} {text}",
 				name: "বৈশিষ্ট্যসমূহ",
 				openText: "দেখান"
 			},
@@ -853,8 +924,8 @@ var bn_default = /*@__PURE__*/ defineLocale({
 		},
 		selectMenu: {
 			create: "\"{label}\" তৈরি করুন",
-			noData: "কোন তথ্য নেই",
-			noMatch: "কোন মিল পাওয়া যায়নি",
+			noData: "কোনো তথ্য নেই",
+			noMatch: "কোনো মিল পাওয়া যায়নি",
 			search: "অনুসন্ধান করুন…"
 		},
 		skeleton: { label: "লোড হচ্ছে" },
@@ -866,7 +937,7 @@ var bn_default = /*@__PURE__*/ defineLocale({
 			value: "{total}-এর মধ্যে মান {index}"
 		},
 		stepper: { label: "অগ্রগতি" },
-		table: { noData: "কোন তথ্য নেই" },
+		table: { noData: "কোনো তথ্য নেই" },
 		toast: { close: "বন্ধ করুন" },
 		toaster: {
 			label: "বিজ্ঞপ্তি",
@@ -874,8 +945,7 @@ var bn_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ca.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ca.js
 var ca_default = /*@__PURE__*/ defineLocale({
 	name: "Català",
 	code: "ca",
@@ -898,15 +968,25 @@ var ca_default = /*@__PURE__*/ defineLocale({
 			yearPicker: "Selector d'any"
 		},
 		carousel: {
-			dots: "Tria la diapositiva a mostrar",
+			dots: "Triar la diapositiva a mostrar",
 			goto: "Anar a la diapositiva {slide}",
 			next: "Següent",
 			prev: "Anterior",
 			roledescription: "carrusel",
 			slide: "diapositiva"
 		},
+		chatAttachment: {
+			uploading: "S'està pujant",
+			error: "No s'ha pogut pujar"
+		},
 		chatMessages: { autoScroll: "Desplaçar cap avall" },
-		chatPrompt: { placeholder: "Escriu el teu missatge aquí…" },
+		chatPrompt: {
+			placeholder: "Escriu el teu missatge aquí…",
+			queue: "Missatges a la cua",
+			sendNow: "Enviar ara",
+			edit: "Editar",
+			remove: "Eliminar"
+		},
 		chatPromptSubmit: {
 			label: "Enviar",
 			reload: "Tornar a provar",
@@ -941,7 +1021,7 @@ var ca_default = /*@__PURE__*/ defineLocale({
 		contentToc: { title: "En aquesta pàgina" },
 		dropdownMenu: {
 			noMatch: "No hi ha dades coincidents",
-			search: "Cerca…"
+			search: "Cercar…"
 		},
 		dashboardSearch: { theme: "Tema" },
 		dashboardSearchButton: { label: "Cercar…" },
@@ -954,6 +1034,9 @@ var ca_default = /*@__PURE__*/ defineLocale({
 			open: "Obrir barra lateral"
 		},
 		drawer: { close: "Tancar" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Mencions" },
+		editorSuggestionMenu: { label: "Suggeriments" },
 		error: { clear: "Tornar a l'inici" },
 		fileUpload: { removeFile: "Eliminar {filename}" },
 		header: {
@@ -975,7 +1058,7 @@ var ca_default = /*@__PURE__*/ defineLocale({
 			create: "Crear \"{label}\"",
 			noData: "Sense dades",
 			noMatch: "No hi ha dades coincidents",
-			trigger: "Mostra les opcions"
+			trigger: "Mostrar les opcions"
 		},
 		inputNumber: {
 			decrement: "Decrementar",
@@ -993,7 +1076,7 @@ var ca_default = /*@__PURE__*/ defineLocale({
 		listbox: {
 			noData: "Sense dades",
 			noMatch: "No hi ha dades coincidents",
-			search: "Cerca…"
+			search: "Cercar…"
 		},
 		modal: { close: "Tancar" },
 		pagination: {
@@ -1007,14 +1090,16 @@ var ca_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Comparació de plans de preu" },
 		prose: {
 			codeCollapse: {
-				closeText: "Replega",
+				closeText: "Replegar",
+				label: "{text} {name}",
 				name: "codi",
-				openText: "Desplega"
+				openText: "Desplegar"
 			},
 			collapsible: {
-				closeText: "Amaga",
+				closeText: "Amagar",
+				label: "{text} {name}",
 				name: "propietats",
-				openText: "Mostra"
+				openText: "Mostrar"
 			},
 			pre: { copy: "Copiar codi al portapapers" },
 			prompt: {
@@ -1024,13 +1109,13 @@ var ca_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Tancar",
-			toggle: "Canviar"
+			toggle: "Alternar"
 		},
 		selectMenu: {
 			create: "Crear \"{label}\"",
 			noData: "Sense dades",
 			noMatch: "No hi ha dades coincidents",
-			search: "Cerca…"
+			search: "Cercar…"
 		},
 		skeleton: { label: "carregant" },
 		slideover: { close: "Tancar" },
@@ -1049,8 +1134,7 @@ var ca_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ckb.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ckb.js
 var ckb_default = /*@__PURE__*/ defineLocale({
 	name: "کوردی",
 	code: "ckb",
@@ -1081,8 +1165,18 @@ var ckb_default = /*@__PURE__*/ defineLocale({
 			roledescription: "کارۆسێل",
 			slide: "سلاید"
 		},
+		chatAttachment: {
+			uploading: "بارکردن",
+			error: "بارکردن سەرکەوتوو نەبوو"
+		},
 		chatMessages: { autoScroll: "بۆ خوارەوە بڕۆ" },
-		chatPrompt: { placeholder: "نامەکەت لێرە بنوسە…" },
+		chatPrompt: {
+			placeholder: "نامەکەت لێرە بنوسە…",
+			queue: "نامە ڕیزکراوەکان",
+			sendNow: "ئێستا بنێرە",
+			edit: "دەستکاری",
+			remove: "لابردن"
+		},
 		chatPromptSubmit: {
 			label: "ناردن",
 			reload: "دووبارە هەوڵبدەرەوە",
@@ -1130,6 +1224,9 @@ var ckb_default = /*@__PURE__*/ defineLocale({
 			open: "کردنەوەی لاتەنیشت"
 		},
 		drawer: { close: "داخستن" },
+		editorEmojiMenu: { label: "ئیمۆجییەکان" },
+		editorMentionMenu: { label: "ئاماژەکان" },
+		editorSuggestionMenu: { label: "پێشنیارەکان" },
 		error: { clear: "گەڕانەوە بۆ سەرەتا" },
 		fileUpload: { removeFile: "{filename} بسڕەوە" },
 		header: {
@@ -1148,7 +1245,7 @@ var ckb_default = /*@__PURE__*/ defineLocale({
 			year: "ساڵ"
 		},
 		inputMenu: {
-			create: "\"{label}\" زیادکردنی",
+			create: "زیادکردنی \"{label}\"",
 			noData: "هیچ داتایەک نییە",
 			noMatch: "هیچ ئەنجامێک نەدۆزرایەوە",
 			trigger: "پیشاندانی هەڵبژاردەکان"
@@ -1183,14 +1280,16 @@ var ckb_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "بەراورکردنی پلانی نرخدانان" },
 		prose: {
 			codeCollapse: {
-				closeText: "داخستن",
+				closeText: "داخستنی",
+				label: "{text} {name}",
 				name: "کۆد",
-				openText: "فراوانکردن"
+				openText: "فراوانکردنی"
 			},
 			collapsible: {
-				closeText: "شاردنەوە",
+				closeText: "شاردنەوەی",
+				label: "{text} {name}",
 				name: "تایبەتمەندییەکان",
-				openText: "پیشاندان"
+				openText: "پیشاندانی"
 			},
 			pre: { copy: "لەبەرگرتنەوەی کۆد" },
 			prompt: {
@@ -1203,7 +1302,7 @@ var ckb_default = /*@__PURE__*/ defineLocale({
 			toggle: "گۆڕین"
 		},
 		selectMenu: {
-			create: "\"{label}\" زیادکردنی",
+			create: "زیادکردنی \"{label}\"",
 			noData: "هیچ داتایەک نییە",
 			noMatch: "هیچ ئەنجامێک نەدۆزرایەوە",
 			search: "گەڕان…"
@@ -1225,8 +1324,7 @@ var ckb_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/cs.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/cs.js
 var cs_default = /*@__PURE__*/ defineLocale({
 	name: "Čeština",
 	code: "cs",
@@ -1250,14 +1348,24 @@ var cs_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Vyberte snímek k zobrazení",
-			goto: "Přejít na {slide}",
+			goto: "Přejít na snímek {slide}",
 			next: "Další",
 			prev: "Předchozí",
 			roledescription: "karusel",
 			slide: "snímek"
 		},
+		chatAttachment: {
+			uploading: "Nahrávání",
+			error: "Nahrání se nezdařilo"
+		},
 		chatMessages: { autoScroll: "Posunout dolů" },
-		chatPrompt: { placeholder: "Zde napište svůj text…" },
+		chatPrompt: {
+			placeholder: "Zde napište svůj text…",
+			queue: "Zprávy ve frontě",
+			sendNow: "Odeslat nyní",
+			edit: "Upravit",
+			remove: "Odebrat"
+		},
 		chatPromptSubmit: {
 			label: "Odeslat",
 			reload: "Zkusit znovu",
@@ -1305,6 +1413,9 @@ var cs_default = /*@__PURE__*/ defineLocale({
 			open: "Otevřít postranní panel"
 		},
 		drawer: { close: "Zavřít" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Zmínky" },
+		editorSuggestionMenu: { label: "Návrhy" },
 		error: { clear: "Zpět na úvod" },
 		fileUpload: { removeFile: "Odebrat {filename}" },
 		header: {
@@ -1359,11 +1470,13 @@ var cs_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Sbalit",
+				label: "{text} {name}",
 				name: "kód",
 				openText: "Rozbalit"
 			},
 			collapsible: {
 				closeText: "Skrýt",
+				label: "{text} {name}",
 				name: "vlastnosti",
 				openText: "Zobrazit"
 			},
@@ -1400,8 +1513,7 @@ var cs_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/da.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/da.js
 var da_default = /*@__PURE__*/ defineLocale({
 	name: "Dansk",
 	code: "da",
@@ -1425,14 +1537,24 @@ var da_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Vælg dias til visning",
-			goto: "Gå til slide {slide}",
+			goto: "Gå til dias {slide}",
 			next: "Næste",
 			prev: "Forrige",
 			roledescription: "karrusel",
 			slide: "dias"
 		},
+		chatAttachment: {
+			uploading: "Uploader",
+			error: "Upload mislykkedes"
+		},
 		chatMessages: { autoScroll: "Rul til bunden" },
-		chatPrompt: { placeholder: "Skriv din besked her…" },
+		chatPrompt: {
+			placeholder: "Skriv din besked her…",
+			queue: "Beskeder i kø",
+			sendNow: "Send nu",
+			edit: "Rediger",
+			remove: "Fjern"
+		},
 		chatPromptSubmit: {
 			label: "Send",
 			reload: "Prøv igen",
@@ -1480,6 +1602,9 @@ var da_default = /*@__PURE__*/ defineLocale({
 			open: "Åbn sidemenu"
 		},
 		drawer: { close: "Luk" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Omtaler" },
+		editorSuggestionMenu: { label: "Forslag" },
 		error: { clear: "Tilbage til forsiden" },
 		fileUpload: { removeFile: "Fjern {filename}" },
 		header: {
@@ -1530,15 +1655,17 @@ var da_default = /*@__PURE__*/ defineLocale({
 			prev: "Forrige side"
 		},
 		pinInput: { input: "pinkode, tegn {index} af {length}" },
-		pricingTable: { caption: "Prisplaneringssammenligning" },
+		pricingTable: { caption: "Sammenligning af prisplaner" },
 		prose: {
 			codeCollapse: {
 				closeText: "Sammenfold",
+				label: "{text} {name}",
 				name: "kode",
 				openText: "Udvid"
 			},
 			collapsible: {
 				closeText: "Skjul",
+				label: "{text} {name}",
 				name: "egenskaber",
 				openText: "Vis"
 			},
@@ -1575,8 +1702,7 @@ var da_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/de.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/de.js
 var de_default = /*@__PURE__*/ defineLocale({
 	name: "Deutsch",
 	code: "de",
@@ -1600,14 +1726,24 @@ var de_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Folie zur Anzeige auswählen",
-			goto: "Gehe zu {slide}",
+			goto: "Zu Folie {slide} wechseln",
 			next: "Weiter",
 			prev: "Zurück",
 			roledescription: "Karussell",
 			slide: "Folie"
 		},
+		chatAttachment: {
+			uploading: "Wird hochgeladen",
+			error: "Hochladen fehlgeschlagen"
+		},
 		chatMessages: { autoScroll: "Nach unten scrollen" },
-		chatPrompt: { placeholder: "Hier schreiben Sie Ihre Nachricht…" },
+		chatPrompt: {
+			placeholder: "Schreiben Sie hier Ihre Nachricht…",
+			queue: "Nachrichten in der Warteschlange",
+			sendNow: "Jetzt senden",
+			edit: "Bearbeiten",
+			remove: "Entfernen"
+		},
 		chatPromptSubmit: {
 			label: "Senden",
 			reload: "Erneut versuchen",
@@ -1636,7 +1772,7 @@ var de_default = /*@__PURE__*/ defineLocale({
 		contentSearch: {
 			links: "Links",
 			search: "Ergebnisse",
-			theme: "Thema"
+			theme: "Design"
 		},
 		contentSearchButton: { label: "Suchen…" },
 		contentToc: { title: "Auf dieser Seite" },
@@ -1644,7 +1780,7 @@ var de_default = /*@__PURE__*/ defineLocale({
 			noMatch: "Nichts gefunden",
 			search: "Suchen…"
 		},
-		dashboardSearch: { theme: "Thema" },
+		dashboardSearch: { theme: "Design" },
 		dashboardSearchButton: { label: "Suchen…" },
 		dashboardSidebarCollapse: {
 			collapse: "Seitenleiste einklappen",
@@ -1655,6 +1791,9 @@ var de_default = /*@__PURE__*/ defineLocale({
 			open: "Seitenleiste öffnen"
 		},
 		drawer: { close: "Schließen" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Erwähnungen" },
+		editorSuggestionMenu: { label: "Vorschläge" },
 		error: { clear: "Zurück zur Startseite" },
 		fileUpload: { removeFile: "{filename} entfernen" },
 		header: {
@@ -1708,14 +1847,16 @@ var de_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Preisplanvergleich" },
 		prose: {
 			codeCollapse: {
-				closeText: "Reduzieren",
+				closeText: "einklappen",
+				label: "{name} {text}",
 				name: "Code",
-				openText: "Erweitern"
+				openText: "ausklappen"
 			},
 			collapsible: {
-				closeText: "Ausblenden",
+				closeText: "ausblenden",
+				label: "{name} {text}",
 				name: "Eigenschaften",
-				openText: "Anzeigen"
+				openText: "anzeigen"
 			},
 			pre: { copy: "Code in die Zwischenablage kopieren" },
 			prompt: {
@@ -1750,15 +1891,13 @@ var de_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/de_at.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/de_at.js
 var de_at_default = /*@__PURE__*/ defineLocale({
 	name: "Deutsch (Österreich)",
 	code: "de-AT",
 	messages: /*@__PURE__*/ (() => de_default.messages)()
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/de_ch.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/de_ch.js
 var de_ch_default = /*@__PURE__*/ defineLocale({
 	name: "Schweizer Hochdeutsch",
 	code: "de-CH",
@@ -1782,14 +1921,24 @@ var de_ch_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Folie zur Anzeige auswählen",
-			goto: "Gehe zu {slide}",
+			goto: "Zu Folie {slide} wechseln",
 			next: "Weiter",
 			prev: "Zurück",
 			roledescription: "Karussell",
 			slide: "Folie"
 		},
+		chatAttachment: {
+			uploading: "Wird hochgeladen",
+			error: "Hochladen fehlgeschlagen"
+		},
 		chatMessages: { autoScroll: "Nach unten scrollen" },
-		chatPrompt: { placeholder: "Hier schreiben Sie Ihre Nachricht…" },
+		chatPrompt: {
+			placeholder: "Schreiben Sie hier Ihre Nachricht…",
+			queue: "Nachrichten in der Warteschlange",
+			sendNow: "Jetzt senden",
+			edit: "Bearbeiten",
+			remove: "Entfernen"
+		},
 		chatPromptSubmit: {
 			label: "Senden",
 			reload: "Erneut versuchen",
@@ -1818,7 +1967,7 @@ var de_ch_default = /*@__PURE__*/ defineLocale({
 		contentSearch: {
 			links: "Links",
 			search: "Ergebnisse",
-			theme: "Thema"
+			theme: "Design"
 		},
 		contentSearchButton: { label: "Suchen…" },
 		contentToc: { title: "Auf dieser Seite" },
@@ -1826,7 +1975,7 @@ var de_ch_default = /*@__PURE__*/ defineLocale({
 			noMatch: "Nichts gefunden",
 			search: "Suchen…"
 		},
-		dashboardSearch: { theme: "Thema" },
+		dashboardSearch: { theme: "Design" },
 		dashboardSearchButton: { label: "Suchen…" },
 		dashboardSidebarCollapse: {
 			collapse: "Seitenleiste einklappen",
@@ -1837,6 +1986,9 @@ var de_ch_default = /*@__PURE__*/ defineLocale({
 			open: "Seitenleiste öffnen"
 		},
 		drawer: { close: "Schliessen" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Erwähnungen" },
+		editorSuggestionMenu: { label: "Vorschläge" },
 		error: { clear: "Zurück zur Startseite" },
 		fileUpload: { removeFile: "{filename} entfernen" },
 		header: {
@@ -1890,14 +2042,16 @@ var de_ch_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Preisplanvergleich" },
 		prose: {
 			codeCollapse: {
-				closeText: "Reduzieren",
+				closeText: "einklappen",
+				label: "{name} {text}",
 				name: "Code",
-				openText: "Erweitern"
+				openText: "ausklappen"
 			},
 			collapsible: {
-				closeText: "Ausblenden",
+				closeText: "ausblenden",
+				label: "{name} {text}",
 				name: "Eigenschaften",
-				openText: "Anzeigen"
+				openText: "anzeigen"
 			},
 			pre: { copy: "Code in die Zwischenablage kopieren" },
 			prompt: {
@@ -1932,8 +2086,7 @@ var de_ch_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/el.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/el.js
 var el_default = /*@__PURE__*/ defineLocale({
 	name: "Ελληνικά",
 	code: "el",
@@ -1963,8 +2116,18 @@ var el_default = /*@__PURE__*/ defineLocale({
 			roledescription: "καρουζέλ",
 			slide: "διαφάνεια"
 		},
+		chatAttachment: {
+			uploading: "Μεταφόρτωση",
+			error: "Η μεταφόρτωση απέτυχε"
+		},
 		chatMessages: { autoScroll: "Κύλιση προς τα κάτω" },
-		chatPrompt: { placeholder: "Εδώ γράψτε το μήνυμά σας…" },
+		chatPrompt: {
+			placeholder: "Εδώ γράψτε το μήνυμά σας…",
+			queue: "Μηνύματα σε αναμονή",
+			sendNow: "Αποστολή τώρα",
+			edit: "Επεξεργασία",
+			remove: "Αφαίρεση"
+		},
 		chatPromptSubmit: {
 			label: "Αποστολή",
 			reload: "Επανάληψη",
@@ -2012,6 +2175,9 @@ var el_default = /*@__PURE__*/ defineLocale({
 			open: "Άνοιγμα πλευρικής μπάρας"
 		},
 		drawer: { close: "Κλείσιμο" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Αναφορές" },
+		editorSuggestionMenu: { label: "Προτάσεις" },
 		error: { clear: "Επιστροφή στην αρχική" },
 		fileUpload: { removeFile: "Αφαίρεση {filename}" },
 		header: {
@@ -2066,12 +2232,14 @@ var el_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Σύμπτυξη",
-				name: "κώδικας",
+				label: "{text} {name}",
+				name: "κώδικα",
 				openText: "Επέκταση"
 			},
 			collapsible: {
 				closeText: "Απόκρυψη",
-				name: "ιδιότητες",
+				label: "{text} {name}",
+				name: "ιδιοτήτων",
 				openText: "Εμφάνιση"
 			},
 			pre: { copy: "Αντιγραφή κώδικα στο πρόχειρο" },
@@ -2107,15 +2275,13 @@ var el_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/en_gb.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/en_gb.js
 var en_gb_default = /*@__PURE__*/ defineLocale({
 	name: "English (United Kingdom)",
 	code: "en-GB",
 	messages: /*@__PURE__*/ (() => en_default.messages)()
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/es.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/es.js
 var es_default = /*@__PURE__*/ defineLocale({
 	name: "Español",
 	code: "es",
@@ -2145,8 +2311,18 @@ var es_default = /*@__PURE__*/ defineLocale({
 			roledescription: "carrusel",
 			slide: "diapositiva"
 		},
+		chatAttachment: {
+			uploading: "Subiendo",
+			error: "Error al subir"
+		},
 		chatMessages: { autoScroll: "Desplazarse hacia abajo" },
-		chatPrompt: { placeholder: "Escribe tu mensaje aquí…" },
+		chatPrompt: {
+			placeholder: "Escribe tu mensaje aquí…",
+			queue: "Mensajes en cola",
+			sendNow: "Enviar ahora",
+			edit: "Editar",
+			remove: "Quitar"
+		},
 		chatPromptSubmit: {
 			label: "Enviar",
 			reload: "Reintentar",
@@ -2194,6 +2370,9 @@ var es_default = /*@__PURE__*/ defineLocale({
 			open: "Abrir barra lateral"
 		},
 		drawer: { close: "Cerrar" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Menciones" },
+		editorSuggestionMenu: { label: "Sugerencias" },
 		error: { clear: "Volver al inicio" },
 		fileUpload: { removeFile: "Eliminar {filename}" },
 		header: {
@@ -2248,11 +2427,13 @@ var es_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Colapsar",
+				label: "{text} {name}",
 				name: "código",
 				openText: "Expandir"
 			},
 			collapsible: {
 				closeText: "Ocultar",
+				label: "{text} {name}",
 				name: "propiedades",
 				openText: "Mostrar"
 			},
@@ -2289,8 +2470,7 @@ var es_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/et.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/et.js
 var et_default = /*@__PURE__*/ defineLocale({
 	name: "Eesti",
 	code: "et",
@@ -2313,15 +2493,25 @@ var et_default = /*@__PURE__*/ defineLocale({
 			yearPicker: "Aasta valik"
 		},
 		carousel: {
-			dots: "Valige kuvatav slaid",
+			dots: "Vali kuvatav slaid",
 			goto: "Mine slaidile {slide}",
-			next: "Järg",
-			prev: "Eel",
+			next: "Järgmine",
+			prev: "Eelmine",
 			roledescription: "karussell",
 			slide: "slaid"
 		},
+		chatAttachment: {
+			uploading: "Üleslaadimine",
+			error: "Üleslaadimine ebaõnnestus"
+		},
 		chatMessages: { autoScroll: "Keri alla" },
-		chatPrompt: { placeholder: "Siia kirjutage oma sõnum…" },
+		chatPrompt: {
+			placeholder: "Kirjuta oma sõnum siia…",
+			queue: "Järjekorras sõnumid",
+			sendNow: "Saada kohe",
+			edit: "Muuda",
+			remove: "Eemalda"
+		},
 		chatPromptSubmit: {
 			label: "Saada",
 			reload: "Proovi uuesti",
@@ -2369,6 +2559,9 @@ var et_default = /*@__PURE__*/ defineLocale({
 			open: "Ava külgriba"
 		},
 		drawer: { close: "Sulge" },
+		editorEmojiMenu: { label: "Emojid" },
+		editorMentionMenu: { label: "Mainimised" },
+		editorSuggestionMenu: { label: "Soovitused" },
 		error: { clear: "Tagasi avalehele" },
 		fileUpload: { removeFile: "Eemalda {filename}" },
 		header: {
@@ -2419,15 +2612,17 @@ var et_default = /*@__PURE__*/ defineLocale({
 			prev: "Eelmine lehekülg"
 		},
 		pinInput: { input: "PIN-kood, märk {index} {length}-st" },
-		pricingTable: { caption: "Hinna plaanide võrdlus" },
+		pricingTable: { caption: "Hinnaplaanide võrdlus" },
 		prose: {
 			codeCollapse: {
 				closeText: "Ahenda",
+				label: "{text} {name}",
 				name: "kood",
 				openText: "Laienda"
 			},
 			collapsible: {
 				closeText: "Peida",
+				label: "{text} {name}",
 				name: "omadused",
 				openText: "Näita"
 			},
@@ -2464,8 +2659,7 @@ var et_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/eu.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/eu.js
 var eu_default = /*@__PURE__*/ defineLocale({
 	name: "Euskara",
 	code: "eu",
@@ -2483,20 +2677,30 @@ var eu_default = /*@__PURE__*/ defineLocale({
 			monthPicker: "Hilabete-hautatzailea",
 			nextMonth: "Hurrengo hilabetea",
 			nextYear: "Hurrengo urtea",
-			prevMonth: "Aurretiko hilabetea",
-			prevYear: "Aurretiko urtea",
+			prevMonth: "Aurreko hilabetea",
+			prevYear: "Aurreko urtea",
 			yearPicker: "Urte-hautatzailea"
 		},
 		carousel: {
 			dots: "Erakutsi beharreko diapositiba aukeratu",
-			goto: "Joan diapositibara {slide}",
+			goto: "Joan {slide}. diapositibara",
 			next: "Hurrengoa",
-			prev: "Aurretikoa",
+			prev: "Aurrekoa",
 			roledescription: "karrusela",
 			slide: "diapositiba"
 		},
+		chatAttachment: {
+			uploading: "Igotzen",
+			error: "Ezin izan da igo"
+		},
 		chatMessages: { autoScroll: "Korritu behera" },
-		chatPrompt: { placeholder: "Idatzi zure mezua hemen…" },
+		chatPrompt: {
+			placeholder: "Idatzi zure mezua hemen…",
+			queue: "Ilaran dauden mezuak",
+			sendNow: "Bidali orain",
+			edit: "Editatu",
+			remove: "Kendu"
+		},
 		chatPromptSubmit: {
 			label: "Bidali",
 			reload: "Saiatu berriro",
@@ -2505,7 +2709,7 @@ var eu_default = /*@__PURE__*/ defineLocale({
 		chatReasoning: {
 			thinking: "Pentsatzen…",
 			thought: "Pentsatu du",
-			thoughtFor: "{duration} pentsatzen"
+			thoughtFor: "{duration} pentsatu du"
 		},
 		colorMode: {
 			dark: "Iluna",
@@ -2536,7 +2740,7 @@ var eu_default = /*@__PURE__*/ defineLocale({
 		dashboardSearch: { theme: "Gaia" },
 		dashboardSearchButton: { label: "Bilatu…" },
 		dashboardSidebarCollapse: {
-			collapse: "Alboko barra itxi",
+			collapse: "Alboko barra tolestu",
 			expand: "Alboko barra zabaldu"
 		},
 		dashboardSidebarToggle: {
@@ -2544,6 +2748,9 @@ var eu_default = /*@__PURE__*/ defineLocale({
 			open: "Alboko barra zabaldu"
 		},
 		drawer: { close: "Itxi" },
+		editorEmojiMenu: { label: "Emojiak" },
+		editorMentionMenu: { label: "Aipamenak" },
+		editorSuggestionMenu: { label: "Iradokizunak" },
 		error: { clear: "Hasierara itzuli" },
 		fileUpload: { removeFile: "Ezabatu {filename}" },
 		header: {
@@ -2594,21 +2801,23 @@ var eu_default = /*@__PURE__*/ defineLocale({
 			prev: "Aurreko orria"
 		},
 		pinInput: { input: "PIN kodea, {length}(e)tik {index}. karakterea" },
-		pricingTable: { caption: "Prezio-plana alderatzea" },
+		pricingTable: { caption: "Prezio-planen alderaketa" },
 		prose: {
 			codeCollapse: {
-				closeText: "Murriztu",
+				closeText: "Tolestu",
+				label: "{text} {name}",
 				name: "kodea",
 				openText: "Zabaldu"
 			},
 			collapsible: {
 				closeText: "Ezkutatu",
+				label: "{text} {name}",
 				name: "propietateak",
 				openText: "Erakutsi"
 			},
-			pre: { copy: "Kopiatu kodea clipboard-era" },
+			pre: { copy: "Kopiatu kodea arbelera" },
 			prompt: {
-				copy: "Kopiatu prompt",
+				copy: "Kopiatu prompta",
 				openIn: "{name}(e)n ireki"
 			}
 		},
@@ -2639,8 +2848,7 @@ var eu_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/fa_ir.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/fa_ir.js
 var fa_ir_default = /*@__PURE__*/ defineLocale({
 	name: "فارسی",
 	code: "fa-IR",
@@ -2671,8 +2879,18 @@ var fa_ir_default = /*@__PURE__*/ defineLocale({
 			roledescription: "کاروسل",
 			slide: "اسلاید"
 		},
+		chatAttachment: {
+			uploading: "در حال بارگذاری",
+			error: "بارگذاری ناموفق بود"
+		},
 		chatMessages: { autoScroll: "پیمایش به پایین" },
-		chatPrompt: { placeholder: "اینجا پیام خود را بنویسید…" },
+		chatPrompt: {
+			placeholder: "اینجا پیام خود را بنویسید…",
+			queue: "پیام‌های در صف",
+			sendNow: "ارسال فوری",
+			edit: "ویرایش",
+			remove: "حذف"
+		},
 		chatPromptSubmit: {
 			label: "ارسال",
 			reload: "تلاش دوباره",
@@ -2720,6 +2938,9 @@ var fa_ir_default = /*@__PURE__*/ defineLocale({
 			open: "باز کردن نوار کناری"
 		},
 		drawer: { close: "بستن" },
+		editorEmojiMenu: { label: "ایموجی‌ها" },
+		editorMentionMenu: { label: "اشاره‌ها" },
+		editorSuggestionMenu: { label: "پیشنهادها" },
 		error: { clear: "بازگشت به صفحه اصلی" },
 		fileUpload: { removeFile: "حذف {filename}" },
 		header: {
@@ -2774,11 +2995,13 @@ var fa_ir_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "جمع کردن",
+				label: "{text} {name}",
 				name: "کد",
 				openText: "گسترش"
 			},
 			collapsible: {
-				closeText: "پنهان",
+				closeText: "پنهان کردن",
+				label: "{text} {name}",
 				name: "ویژگی‌ها",
 				openText: "نمایش"
 			},
@@ -2815,8 +3038,7 @@ var fa_ir_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/fi.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/fi.js
 var fi_default = /*@__PURE__*/ defineLocale({
 	name: "Suomi",
 	code: "fi",
@@ -2840,14 +3062,24 @@ var fi_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Valitse näytettävä dia",
-			goto: "Siirry sivulle {slide}",
+			goto: "Siirry diaan {slide}",
 			next: "Seuraava",
 			prev: "Edellinen",
 			roledescription: "karuselli",
 			slide: "dia"
 		},
+		chatAttachment: {
+			uploading: "Ladataan",
+			error: "Lataus epäonnistui"
+		},
 		chatMessages: { autoScroll: "Vieritä alas" },
-		chatPrompt: { placeholder: "Kirjoita viestisi tähän…" },
+		chatPrompt: {
+			placeholder: "Kirjoita viestisi tähän…",
+			queue: "Jonossa olevat viestit",
+			sendNow: "Lähetä nyt",
+			edit: "Muokkaa",
+			remove: "Poista"
+		},
 		chatPromptSubmit: {
 			label: "Lähetä",
 			reload: "Yritä uudelleen",
@@ -2895,6 +3127,9 @@ var fi_default = /*@__PURE__*/ defineLocale({
 			open: "Avaa sivupalkki"
 		},
 		drawer: { close: "Sulje" },
+		editorEmojiMenu: { label: "Emojit" },
+		editorMentionMenu: { label: "Maininnat" },
+		editorSuggestionMenu: { label: "Ehdotukset" },
 		error: { clear: "Takaisin etusivulle" },
 		fileUpload: { removeFile: "Poista {filename}" },
 		header: {
@@ -2945,15 +3180,17 @@ var fi_default = /*@__PURE__*/ defineLocale({
 			prev: "Edellinen sivu"
 		},
 		pinInput: { input: "PIN-koodi, merkki {index}/{length}" },
-		pricingTable: { caption: "Hinnoitellut suunnitelmat" },
+		pricingTable: { caption: "Hinnoittelupakettien vertailu" },
 		prose: {
 			codeCollapse: {
 				closeText: "Supista",
+				label: "{text} {name}",
 				name: "koodi",
 				openText: "Laajenna"
 			},
 			collapsible: {
 				closeText: "Piilota",
+				label: "{text} {name}",
 				name: "ominaisuudet",
 				openText: "Näytä"
 			},
@@ -2990,8 +3227,7 @@ var fi_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/fr.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/fr.js
 var fr_default = /*@__PURE__*/ defineLocale({
 	name: "Français",
 	code: "fr",
@@ -3015,14 +3251,24 @@ var fr_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Choisir la diapositive à afficher",
-			goto: "Aller à {slide}",
+			goto: "Aller à la diapositive {slide}",
 			next: "Suivant",
 			prev: "Précédent",
 			roledescription: "carrousel",
 			slide: "diapositive"
 		},
+		chatAttachment: {
+			uploading: "Envoi en cours",
+			error: "Échec de l'envoi"
+		},
 		chatMessages: { autoScroll: "Défiler vers le bas" },
-		chatPrompt: { placeholder: "Écrivez votre message ici…" },
+		chatPrompt: {
+			placeholder: "Écrivez votre message ici…",
+			queue: "Messages en attente",
+			sendNow: "Envoyer maintenant",
+			edit: "Modifier",
+			remove: "Retirer"
+		},
 		chatPromptSubmit: {
 			label: "Envoyer",
 			reload: "Réessayer",
@@ -3070,6 +3316,9 @@ var fr_default = /*@__PURE__*/ defineLocale({
 			open: "Ouvrir la barre latérale"
 		},
 		drawer: { close: "Fermer" },
+		editorEmojiMenu: { label: "Émojis" },
+		editorMentionMenu: { label: "Mentions" },
+		editorSuggestionMenu: { label: "Suggestions" },
 		error: { clear: "Retour à l'accueil" },
 		fileUpload: { removeFile: "Supprimer {filename}" },
 		header: {
@@ -3124,12 +3373,14 @@ var fr_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Réduire",
-				name: "code",
+				label: "{text} {name}",
+				name: "le code",
 				openText: "Développer"
 			},
 			collapsible: {
 				closeText: "Masquer",
-				name: "propriétés",
+				label: "{text} {name}",
+				name: "les propriétés",
 				openText: "Afficher"
 			},
 			pre: { copy: "Copier le code dans le presse-papiers" },
@@ -3165,8 +3416,7 @@ var fr_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/gl.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/gl.js
 var gl_default = /*@__PURE__*/ defineLocale({
 	name: "Galego",
 	code: "gl",
@@ -3196,8 +3446,18 @@ var gl_default = /*@__PURE__*/ defineLocale({
 			roledescription: "carrusel",
 			slide: "diapositiva"
 		},
+		chatAttachment: {
+			uploading: "Subindo",
+			error: "Erro ao subir"
+		},
 		chatMessages: { autoScroll: "Desprazar cara abaixo" },
-		chatPrompt: { placeholder: "Escribe a túa mensaxe aquí…" },
+		chatPrompt: {
+			placeholder: "Escribe a túa mensaxe aquí…",
+			queue: "Mensaxes na cola",
+			sendNow: "Enviar agora",
+			edit: "Editar",
+			remove: "Quitar"
+		},
 		chatPromptSubmit: {
 			label: "Enviar",
 			reload: "Tentar de novo",
@@ -3245,6 +3505,9 @@ var gl_default = /*@__PURE__*/ defineLocale({
 			open: "Abrir barra lateral"
 		},
 		drawer: { close: "Pechar" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Mencións" },
+		editorSuggestionMenu: { label: "Suxestións" },
 		error: { clear: "Volver ao inicio" },
 		fileUpload: { removeFile: "Eliminar {filename}" },
 		header: {
@@ -3266,7 +3529,7 @@ var gl_default = /*@__PURE__*/ defineLocale({
 			create: "Crear \"{label}\"",
 			noData: "Sen datos",
 			noMatch: "Non hai datos coincidentes",
-			trigger: "Mostrar opcións"
+			trigger: "Amosar opcións"
 		},
 		inputNumber: {
 			decrement: "Diminuír",
@@ -3299,11 +3562,13 @@ var gl_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Contraer",
+				label: "{text} {name}",
 				name: "código",
 				openText: "Despregar"
 			},
 			collapsible: {
 				closeText: "Ocultar",
+				label: "{text} {name}",
 				name: "propiedades",
 				openText: "Amosar"
 			},
@@ -3340,8 +3605,7 @@ var gl_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/he.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/he.js
 var he_default = /*@__PURE__*/ defineLocale({
 	name: "עברית",
 	code: "he",
@@ -3358,22 +3622,32 @@ var he_default = /*@__PURE__*/ defineLocale({
 		calendar: {
 			label: "תאריך האירוע",
 			monthPicker: "בורר חודש",
-			nextMonth: "חודש הבא",
-			nextYear: "שנה הבאה",
-			prevMonth: "חודש קודם",
-			prevYear: "שנה קודמת",
+			nextMonth: "החודש הבא",
+			nextYear: "השנה הבאה",
+			prevMonth: "החודש הקודם",
+			prevYear: "השנה הקודמת",
 			yearPicker: "בורר שנה"
 		},
 		carousel: {
 			dots: "בחר שקופית להצגה",
-			goto: "מעבר ל {slide}",
+			goto: "מעבר לשקופית {slide}",
 			next: "הבא",
 			prev: "הקודם",
 			roledescription: "קרוסלה",
 			slide: "שקופית"
 		},
+		chatAttachment: {
+			uploading: "מעלה",
+			error: "ההעלאה נכשלה"
+		},
 		chatMessages: { autoScroll: "גלול למטה" },
-		chatPrompt: { placeholder: "כתוב את ההודעה שלך כאן…" },
+		chatPrompt: {
+			placeholder: "כתוב את ההודעה שלך כאן…",
+			queue: "הודעות בתור",
+			sendNow: "שלח עכשיו",
+			edit: "עריכה",
+			remove: "הסרה"
+		},
 		chatPromptSubmit: {
 			label: "שלח",
 			reload: "נסה שוב",
@@ -3394,9 +3668,9 @@ var he_default = /*@__PURE__*/ defineLocale({
 		commandPalette: {
 			back: "חזור",
 			close: "סגור",
-			noData: "אין נתונים זמינים",
+			noData: "אין נתונים",
 			noMatch: "לא נמצאה התאמה",
-			placeholder: "הקלד פקודה…",
+			placeholder: "הקלד פקודה או חפש…",
 			results: "תוצאות"
 		},
 		contentSearch: {
@@ -3421,6 +3695,9 @@ var he_default = /*@__PURE__*/ defineLocale({
 			open: "פתח סרגל צד"
 		},
 		drawer: { close: "סגור" },
+		editorEmojiMenu: { label: "אמוג׳י" },
+		editorMentionMenu: { label: "אזכורים" },
+		editorSuggestionMenu: { label: "הצעות" },
 		error: { clear: "חזרה לדף הבית" },
 		fileUpload: { removeFile: "הסר {filename}" },
 		header: {
@@ -3441,7 +3718,7 @@ var he_default = /*@__PURE__*/ defineLocale({
 		inputMenu: {
 			create: "צור \"{label}\"",
 			noData: "אין נתונים",
-			noMatch: "אין התאמה",
+			noMatch: "לא נמצאה התאמה",
 			trigger: "הצגת אפשרויות"
 		},
 		inputNumber: {
@@ -3466,20 +3743,22 @@ var he_default = /*@__PURE__*/ defineLocale({
 		pagination: {
 			first: "עמוד ראשון",
 			last: "עמוד אחרון",
-			next: "עמוד הבא",
+			next: "העמוד הבא",
 			page: "עמוד {page}",
-			prev: "עמוד הקודם"
+			prev: "העמוד הקודם"
 		},
 		pinInput: { input: "קוד PIN, תו {index} מתוך {length}" },
-		pricingTable: { caption: "שיפור מחירון" },
+		pricingTable: { caption: "השוואת תוכניות מחיר" },
 		prose: {
 			codeCollapse: {
 				closeText: "כווץ",
+				label: "{text} {name}",
 				name: "קוד",
 				openText: "הרחב"
 			},
 			collapsible: {
 				closeText: "הסתר",
+				label: "{text} {name}",
 				name: "מאפיינים",
 				openText: "הצג"
 			},
@@ -3491,7 +3770,7 @@ var he_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "סגור",
-			toggle: "החלף"
+			toggle: "פתיחה/סגירה"
 		},
 		selectMenu: {
 			create: "צור \"{label}\"",
@@ -3508,7 +3787,7 @@ var he_default = /*@__PURE__*/ defineLocale({
 			value: "ערך {index} מתוך {total}"
 		},
 		stepper: { label: "התקדמות" },
-		table: { noData: "אין נתונים להצגה" },
+		table: { noData: "אין נתונים" },
 		toast: { close: "סגור" },
 		toaster: {
 			label: "התראה",
@@ -3516,8 +3795,7 @@ var he_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hi.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hi.js
 var hi_default = /*@__PURE__*/ defineLocale({
 	name: "हिन्दी",
 	code: "hi",
@@ -3547,8 +3825,18 @@ var hi_default = /*@__PURE__*/ defineLocale({
 			roledescription: "कैरोसेल",
 			slide: "स्लाइड"
 		},
+		chatAttachment: {
+			uploading: "अपलोड हो रहा है",
+			error: "अपलोड विफल रहा"
+		},
 		chatMessages: { autoScroll: "नीचे स्क्रॉल करें" },
-		chatPrompt: { placeholder: "यहाँ आपका संदेश लिखें…" },
+		chatPrompt: {
+			placeholder: "यहाँ अपना संदेश लिखें…",
+			queue: "कतार में संदेश",
+			sendNow: "अभी भेजें",
+			edit: "संपादित करें",
+			remove: "हटाएँ"
+		},
 		chatPromptSubmit: {
 			label: "भेजें",
 			reload: "फिर से कोशिश करें",
@@ -3596,6 +3884,9 @@ var hi_default = /*@__PURE__*/ defineLocale({
 			open: "साइडबार खोलें"
 		},
 		drawer: { close: "बंद करें" },
+		editorEmojiMenu: { label: "इमोजी" },
+		editorMentionMenu: { label: "उल्लेख" },
+		editorSuggestionMenu: { label: "सुझाव" },
 		error: { clear: "होम पेज पर वापस जाएं" },
 		fileUpload: { removeFile: "{filename} हटाएं" },
 		header: {
@@ -3650,11 +3941,13 @@ var hi_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "संकुचित करें",
+				label: "{name} {text}",
 				name: "कोड",
-				openText: "विस्तार करें"
+				openText: "विस्तृत करें"
 			},
 			collapsible: {
 				closeText: "छिपाएँ",
+				label: "{name} {text}",
 				name: "गुण",
 				openText: "दिखाएँ"
 			},
@@ -3691,8 +3984,7 @@ var hi_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hr.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hr.js
 var hr_default = /*@__PURE__*/ defineLocale({
 	name: "Hrvatski",
 	code: "hr",
@@ -3722,8 +4014,18 @@ var hr_default = /*@__PURE__*/ defineLocale({
 			roledescription: "vrtuljak",
 			slide: "slajd"
 		},
+		chatAttachment: {
+			uploading: "Prijenos",
+			error: "Prijenos nije uspio"
+		},
 		chatMessages: { autoScroll: "Pomakni na dno" },
-		chatPrompt: { placeholder: "Upišite svoju poruku ovdje…" },
+		chatPrompt: {
+			placeholder: "Upišite svoju poruku ovdje…",
+			queue: "Poruke u redu čekanja",
+			sendNow: "Pošalji sada",
+			edit: "Uredi",
+			remove: "Ukloni"
+		},
 		chatPromptSubmit: {
 			label: "Pošalji upit",
 			reload: "Pokušaj ponovno",
@@ -3771,6 +4073,9 @@ var hr_default = /*@__PURE__*/ defineLocale({
 			open: "Otvori bočnu traku"
 		},
 		drawer: { close: "Zatvori" },
+		editorEmojiMenu: { label: "Emojiji" },
+		editorMentionMenu: { label: "Spominjanja" },
+		editorSuggestionMenu: { label: "Prijedlozi" },
 		error: { clear: "Natrag na početnu" },
 		fileUpload: { removeFile: "Ukloni {filename}" },
 		header: {
@@ -3824,12 +4129,14 @@ var hr_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Usporedba cjenovnih planova" },
 		prose: {
 			codeCollapse: {
-				closeText: "Smanji",
+				closeText: "Sažmi",
+				label: "{text} {name}",
 				name: "kod",
 				openText: "Proširi"
 			},
 			collapsible: {
 				closeText: "Sakrij",
+				label: "{text} {name}",
 				name: "svojstva",
 				openText: "Prikaži"
 			},
@@ -3866,8 +4173,7 @@ var hr_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hu.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hu.js
 var hu_default = /*@__PURE__*/ defineLocale({
 	name: "Magyar",
 	code: "hu",
@@ -3891,14 +4197,24 @@ var hu_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Válassza ki a megjelenítendő diát",
-			goto: "Ugrás ide {slide}",
+			goto: "{slide}. dia megjelenítése",
 			next: "Következő",
 			prev: "Előző",
 			roledescription: "körhinta",
 			slide: "dia"
 		},
+		chatAttachment: {
+			uploading: "Feltöltés",
+			error: "Sikertelen feltöltés"
+		},
 		chatMessages: { autoScroll: "Görgetés az aljára" },
-		chatPrompt: { placeholder: "Írd be a kérdésedet itt…" },
+		chatPrompt: {
+			placeholder: "Írja be ide az üzenetét…",
+			queue: "Várakozó üzenetek",
+			sendNow: "Küldés most",
+			edit: "Szerkesztés",
+			remove: "Eltávolítás"
+		},
 		chatPromptSubmit: {
 			label: "Küldés",
 			reload: "Újrapróbálás",
@@ -3946,6 +4262,9 @@ var hu_default = /*@__PURE__*/ defineLocale({
 			open: "Oldalsáv megnyitása"
 		},
 		drawer: { close: "Bezárás" },
+		editorEmojiMenu: { label: "Emojik" },
+		editorMentionMenu: { label: "Említések" },
+		editorSuggestionMenu: { label: "Javaslatok" },
 		error: { clear: "Vissza a főoldalra" },
 		fileUpload: { removeFile: "{filename} eltávolítása" },
 		header: {
@@ -3970,8 +4289,8 @@ var hu_default = /*@__PURE__*/ defineLocale({
 			trigger: "Lehetőségek megjelenítése"
 		},
 		inputNumber: {
-			decrement: "Csökkent",
-			increment: "Növel",
+			decrement: "Csökkentés",
+			increment: "Növelés",
 			roledescription: "számmező"
 		},
 		inputRating: { rate: "Értékelés: {value} / {length}" },
@@ -3999,14 +4318,16 @@ var hu_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Árlista összehasonlítása" },
 		prose: {
 			codeCollapse: {
-				closeText: "Összecsuk",
-				name: "kód",
-				openText: "Kinyit"
+				closeText: "összecsukása",
+				label: "{name} {text}",
+				name: "Kód",
+				openText: "kibontása"
 			},
 			collapsible: {
-				closeText: "Elrejt",
-				name: "tulajdonságok",
-				openText: "Mutat"
+				closeText: "elrejtése",
+				label: "{name} {text}",
+				name: "Tulajdonságok",
+				openText: "megjelenítése"
 			},
 			pre: { copy: "Kód másolása a vágólapra" },
 			prompt: {
@@ -4041,8 +4362,7 @@ var hu_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hy.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/hy.js
 var hy_default = /*@__PURE__*/ defineLocale({
 	name: "Հայերեն",
 	code: "hy",
@@ -4066,16 +4386,26 @@ var hy_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Ընտրեք ցուցադրելու սլայդը",
-			goto: "Անցնել {slide}-ին",
+			goto: "Անցնել սլայդ {slide}-ին",
 			next: "Առաջ",
 			prev: "Հետ",
 			roledescription: "կարուսել",
 			slide: "սլայդ"
 		},
+		chatAttachment: {
+			uploading: "Վերբեռնվում է",
+			error: "Վերբեռնումը ձախողվեց"
+		},
 		chatMessages: { autoScroll: "Ոլորել ներքև" },
-		chatPrompt: { placeholder: "Շարունակել" },
+		chatPrompt: {
+			placeholder: "Մուտքագրեք ձեր հաղորդագրությունը…",
+			queue: "Հերթում գտնվող հաղորդագրություններ",
+			sendNow: "Ուղարկել հիմա",
+			edit: "Խմբագրել",
+			remove: "Հեռացնել"
+		},
 		chatPromptSubmit: {
-			label: "Շարունակել",
+			label: "Ուղարկել",
 			reload: "Կրկին փորձել",
 			stop: "Դադարեցնել ստեղծումը"
 		},
@@ -4113,7 +4443,7 @@ var hy_default = /*@__PURE__*/ defineLocale({
 		dashboardSearch: { theme: "Թեմա" },
 		dashboardSearchButton: { label: "Որոնել…" },
 		dashboardSidebarCollapse: {
-			collapse: "Կոլապսել կողային վահանակը",
+			collapse: "Ծալել կողային վահանակը",
 			expand: "Ընդլայնել կողային վահանակը"
 		},
 		dashboardSidebarToggle: {
@@ -4121,6 +4451,9 @@ var hy_default = /*@__PURE__*/ defineLocale({
 			open: "Բացել կողային վահանակը"
 		},
 		drawer: { close: "Փակել" },
+		editorEmojiMenu: { label: "Էմոջիներ" },
+		editorMentionMenu: { label: "Հիշատակումներ" },
+		editorSuggestionMenu: { label: "Առաջարկներ" },
 		error: { clear: "Վերադառնալ գլխավոր էջ" },
 		fileUpload: { removeFile: "Ջնջել {filename}" },
 		header: {
@@ -4171,16 +4504,18 @@ var hy_default = /*@__PURE__*/ defineLocale({
 			prev: "Նախորդ էջ"
 		},
 		pinInput: { input: "PIN կոդ, նիշ {index}՝ {length}-ից" },
-		pricingTable: { caption: "Գնումների համեմատություն" },
+		pricingTable: { caption: "Սակագնային պլանների համեմատություն" },
 		prose: {
 			codeCollapse: {
-				closeText: "Կոլապսել",
-				name: "կոդ",
+				closeText: "Ծալել",
+				label: "{text} {name}",
+				name: "կոդը",
 				openText: "Ընդլայնել"
 			},
 			collapsible: {
 				closeText: "Թաքցնել",
-				name: "հատկություններ",
+				label: "{text} {name}",
+				name: "հատկությունները",
 				openText: "Ցույց տալ"
 			},
 			pre: { copy: "Պատճենել կոդը սեղմատախտակին" },
@@ -4216,8 +4551,7 @@ var hy_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/id.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/id.js
 var id_default = /*@__PURE__*/ defineLocale({
 	name: "Bahasa Indonesia",
 	code: "id",
@@ -4247,8 +4581,18 @@ var id_default = /*@__PURE__*/ defineLocale({
 			roledescription: "korsel",
 			slide: "slide"
 		},
+		chatAttachment: {
+			uploading: "Mengunggah",
+			error: "Gagal mengunggah"
+		},
 		chatMessages: { autoScroll: "Gulir ke bawah" },
-		chatPrompt: { placeholder: "Tulis pesan Anda di sini…" },
+		chatPrompt: {
+			placeholder: "Tulis pesan Anda di sini…",
+			queue: "Pesan dalam antrean",
+			sendNow: "Kirim sekarang",
+			edit: "Edit",
+			remove: "Hapus"
+		},
 		chatPromptSubmit: {
 			label: "Kirim",
 			reload: "Coba lagi",
@@ -4296,6 +4640,9 @@ var id_default = /*@__PURE__*/ defineLocale({
 			open: "Buka sidebar"
 		},
 		drawer: { close: "Tutup" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Sebutan" },
+		editorSuggestionMenu: { label: "Saran" },
 		error: { clear: "Kembali ke beranda" },
 		fileUpload: { removeFile: "Hapus {filename}" },
 		header: {
@@ -4350,11 +4697,13 @@ var id_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Ciutkan",
+				label: "{text} {name}",
 				name: "kode",
 				openText: "Perluas"
 			},
 			collapsible: {
 				closeText: "Sembunyikan",
+				label: "{text} {name}",
 				name: "properti",
 				openText: "Tampilkan"
 			},
@@ -4391,8 +4740,7 @@ var id_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/is.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/is.js
 var is_default = /*@__PURE__*/ defineLocale({
 	name: "Íslenska",
 	code: "is",
@@ -4422,8 +4770,18 @@ var is_default = /*@__PURE__*/ defineLocale({
 			roledescription: "hringekja",
 			slide: "mynd"
 		},
+		chatAttachment: {
+			uploading: "Hleður upp",
+			error: "Upphleðsla mistókst"
+		},
 		chatMessages: { autoScroll: "Skruna niður" },
-		chatPrompt: { placeholder: "Skrifaðu skilaboðin þín hér…" },
+		chatPrompt: {
+			placeholder: "Skrifaðu skilaboðin þín hér…",
+			queue: "Skilaboð í biðröð",
+			sendNow: "Senda núna",
+			edit: "Breyta",
+			remove: "Fjarlægja"
+		},
 		chatPromptSubmit: {
 			label: "Senda fyrirspurn",
 			reload: "Reyna aftur",
@@ -4471,6 +4829,9 @@ var is_default = /*@__PURE__*/ defineLocale({
 			open: "Opna hliðarstiku"
 		},
 		drawer: { close: "Loka" },
+		editorEmojiMenu: { label: "Tjáknmyndir" },
+		editorMentionMenu: { label: "Tilvísanir" },
+		editorSuggestionMenu: { label: "Tillögur" },
 		error: { clear: "Til baka heim" },
 		fileUpload: { removeFile: "Fjarlægja {filename}" },
 		header: {
@@ -4525,12 +4886,14 @@ var is_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Fella saman",
-				name: "kóði",
+				label: "{text} {name}",
+				name: "kóða",
 				openText: "Stækka"
 			},
 			collapsible: {
 				closeText: "Fela",
-				name: "eiginleikar",
+				label: "{text} {name}",
+				name: "eiginleika",
 				openText: "Sýna"
 			},
 			pre: { copy: "Afrita kóða á klippiborð" },
@@ -4566,8 +4929,7 @@ var is_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/it.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/it.js
 var it_default = /*@__PURE__*/ defineLocale({
 	name: "Italiano",
 	code: "it",
@@ -4591,21 +4953,31 @@ var it_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Scegli diapositiva da visualizzare",
-			goto: "Vai alla slide {slide}",
+			goto: "Vai alla diapositiva {slide}",
 			next: "Successiva",
 			prev: "Precedente",
 			roledescription: "carosello",
 			slide: "diapositiva"
 		},
+		chatAttachment: {
+			uploading: "Caricamento",
+			error: "Caricamento non riuscito"
+		},
 		chatMessages: { autoScroll: "Scorri in fondo" },
-		chatPrompt: { placeholder: "Scrivi il tuo messaggio qui…" },
+		chatPrompt: {
+			placeholder: "Scrivi il tuo messaggio qui…",
+			queue: "Messaggi in coda",
+			sendNow: "Invia ora",
+			edit: "Modifica",
+			remove: "Rimuovi"
+		},
 		chatPromptSubmit: {
 			label: "Invia",
 			reload: "Riprova",
 			stop: "Interrompi generazione"
 		},
 		chatReasoning: {
-			thinking: "Pensando…",
+			thinking: "Sto pensando…",
 			thought: "Ha pensato",
 			thoughtFor: "Ha pensato per {duration}"
 		},
@@ -4646,6 +5018,9 @@ var it_default = /*@__PURE__*/ defineLocale({
 			open: "Apri barra laterale"
 		},
 		drawer: { close: "Chiudi" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Menzioni" },
+		editorSuggestionMenu: { label: "Suggerimenti" },
 		error: { clear: "Torna alla home" },
 		fileUpload: { removeFile: "Rimuovi {filename}" },
 		header: {
@@ -4700,11 +5075,13 @@ var it_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Comprimi",
+				label: "{text} {name}",
 				name: "codice",
 				openText: "Espandi"
 			},
 			collapsible: {
 				closeText: "Nascondi",
+				label: "{text} {name}",
 				name: "proprietà",
 				openText: "Mostra"
 			},
@@ -4741,8 +5118,7 @@ var it_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ja.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ja.js
 var ja_default = /*@__PURE__*/ defineLocale({
 	name: "日本語",
 	code: "ja",
@@ -4772,8 +5148,18 @@ var ja_default = /*@__PURE__*/ defineLocale({
 			roledescription: "カルーセル",
 			slide: "スライド"
 		},
+		chatAttachment: {
+			uploading: "アップロード中",
+			error: "アップロードに失敗しました"
+		},
 		chatMessages: { autoScroll: "一番下までスクロール" },
-		chatPrompt: { placeholder: "ここにメッセージを入力してください…" },
+		chatPrompt: {
+			placeholder: "ここにメッセージを入力してください…",
+			queue: "キュー内のメッセージ",
+			sendNow: "今すぐ送信",
+			edit: "編集",
+			remove: "削除"
+		},
 		chatPromptSubmit: {
 			label: "送信",
 			reload: "再試行",
@@ -4821,6 +5207,9 @@ var ja_default = /*@__PURE__*/ defineLocale({
 			open: "サイドバーを開く"
 		},
 		drawer: { close: "閉じる" },
+		editorEmojiMenu: { label: "絵文字" },
+		editorMentionMenu: { label: "メンション" },
+		editorSuggestionMenu: { label: "候補" },
 		error: { clear: "ホームに戻る" },
 		fileUpload: { removeFile: "{filename}を削除" },
 		header: {
@@ -4875,11 +5264,13 @@ var ja_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "折りたたむ",
+				label: "{name}を{text}",
 				name: "コード",
 				openText: "展開"
 			},
 			collapsible: {
 				closeText: "非表示",
+				label: "{name}を{text}",
 				name: "プロパティ",
 				openText: "表示"
 			},
@@ -4916,8 +5307,7 @@ var ja_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ka.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ka.js
 var ka_default = /*@__PURE__*/ defineLocale({
 	name: "ქართული",
 	code: "ka",
@@ -4947,8 +5337,18 @@ var ka_default = /*@__PURE__*/ defineLocale({
 			roledescription: "კარუსელი",
 			slide: "სლაიდი"
 		},
+		chatAttachment: {
+			uploading: "იტვირთება",
+			error: "ატვირთვა ვერ მოხერხდა"
+		},
 		chatMessages: { autoScroll: "ქვემოთ გადახვევა" },
-		chatPrompt: { placeholder: "დაწერეთ თქვენი მესიჯი აქ…" },
+		chatPrompt: {
+			placeholder: "დაწერეთ თქვენი შეტყობინება აქ…",
+			queue: "რიგში მყოფი შეტყობინებები",
+			sendNow: "ახლავე გაგზავნა",
+			edit: "რედაქტირება",
+			remove: "წაშლა"
+		},
 		chatPromptSubmit: {
 			label: "შეტყობინების გაგზავნა",
 			reload: "ხელახლა ცდა",
@@ -4962,8 +5362,8 @@ var ka_default = /*@__PURE__*/ defineLocale({
 		colorMode: {
 			dark: "ბნელი",
 			light: "ნათელი",
-			switchToDark: "ბნელ რეჯიმზე გადასვლა",
-			switchToLight: "ნათელ რეჯიმზე გადასვლა",
+			switchToDark: "ბნელ რეჟიმზე გადასვლა",
+			switchToLight: "ნათელ რეჟიმზე გადასვლა",
 			system: "სისტემური"
 		},
 		commandPalette: {
@@ -4971,7 +5371,7 @@ var ka_default = /*@__PURE__*/ defineLocale({
 			close: "დახურვა",
 			noData: "მონაცემები არ არის",
 			noMatch: "შესატყვისი მონაცემები არ არის",
-			placeholder: "ჩაწერეთ ბრძანება ან ძიება…",
+			placeholder: "ჩაწერეთ ბრძანება ან მოძებნეთ…",
 			results: "შედეგები"
 		},
 		contentSearch: {
@@ -4996,8 +5396,11 @@ var ka_default = /*@__PURE__*/ defineLocale({
 			open: "გვერდითი ზოლის გახსნა"
 		},
 		drawer: { close: "დახურვა" },
+		editorEmojiMenu: { label: "ემოჯები" },
+		editorMentionMenu: { label: "მოხსენიებები" },
+		editorSuggestionMenu: { label: "შემოთავაზებები" },
 		error: { clear: "მთავარზე დაბრუნება" },
-		fileUpload: { removeFile: "მოაშორე {filename}" },
+		fileUpload: { removeFile: "{filename}-ის წაშლა" },
 		header: {
 			close: "მენიუს დახურვა",
 			open: "მენიუს გახსნა"
@@ -5014,7 +5417,7 @@ var ka_default = /*@__PURE__*/ defineLocale({
 			year: "წელი"
 		},
 		inputMenu: {
-			create: "შექმენი \"{label}\"",
+			create: "დაამატე \"{label}\"",
 			noData: "მონაცემები არ არის",
 			noMatch: "შესატყვისი მონაცემები არ არის",
 			trigger: "ვარიანტების ჩვენება"
@@ -5050,12 +5453,14 @@ var ka_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "ჩაკეცვა",
-				name: "კოდი",
+				label: "{name} {text}",
+				name: "კოდის",
 				openText: "გაშლა"
 			},
 			collapsible: {
-				closeText: "დახურვა",
-				name: "თვისებები",
+				closeText: "დამალვა",
+				label: "{name} {text}",
+				name: "თვისებების",
 				openText: "ჩვენება"
 			},
 			pre: { copy: "კოდის კოპირება ბუფერში" },
@@ -5091,8 +5496,7 @@ var ka_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/kk.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/kk.js
 var kk_default = /*@__PURE__*/ defineLocale({
 	name: "Қазақша",
 	code: "kk",
@@ -5122,8 +5526,18 @@ var kk_default = /*@__PURE__*/ defineLocale({
 			roledescription: "карусель",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Жүктелуде",
+			error: "Жүктеу сәтсіз аяқталды"
+		},
 		chatMessages: { autoScroll: "Төмен айналдыру" },
-		chatPrompt: { placeholder: "Хабар енгізіңіз…" },
+		chatPrompt: {
+			placeholder: "Хабар енгізіңіз…",
+			queue: "Кезектегі хабарламалар",
+			sendNow: "Қазір жіберу",
+			edit: "Өңдеу",
+			remove: "Жою"
+		},
 		chatPromptSubmit: {
 			label: "Жіберу",
 			reload: "Қайталау",
@@ -5154,14 +5568,14 @@ var kk_default = /*@__PURE__*/ defineLocale({
 			search: "Нәтижелер",
 			theme: "Тақырып"
 		},
-		contentSearchButton: { label: "Іздеу" },
+		contentSearchButton: { label: "Іздеу…" },
 		contentToc: { title: "Мазмұны" },
 		dropdownMenu: {
 			noMatch: "Сәйкес келетін деректер жоқ",
 			search: "Іздеу…"
 		},
 		dashboardSearch: { theme: "Тақырып" },
-		dashboardSearchButton: { label: "Іздеу" },
+		dashboardSearchButton: { label: "Іздеу…" },
 		dashboardSidebarCollapse: {
 			collapse: "Жию",
 			expand: "Кеңейту"
@@ -5171,7 +5585,10 @@ var kk_default = /*@__PURE__*/ defineLocale({
 			open: "Ашу"
 		},
 		drawer: { close: "Жабу" },
-		error: { clear: "Тазалау" },
+		editorEmojiMenu: { label: "Эмодзилер" },
+		editorMentionMenu: { label: "Белгілеулер" },
+		editorSuggestionMenu: { label: "Ұсыныстар" },
+		error: { clear: "Басты бетке оралу" },
 		fileUpload: { removeFile: "{filename} жою" },
 		header: {
 			close: "Жабу",
@@ -5224,14 +5641,16 @@ var kk_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Баға кестесі" },
 		prose: {
 			codeCollapse: {
-				closeText: "Жиыру",
-				name: "код",
-				openText: "Кеңейту"
+				closeText: "жиыру",
+				label: "{name} {text}",
+				name: "Кодты",
+				openText: "кеңейту"
 			},
 			collapsible: {
-				closeText: "Жасыру",
-				name: "қасиеттер",
-				openText: "Көрсету"
+				closeText: "жасыру",
+				label: "{name} {text}",
+				name: "Қасиеттерді",
+				openText: "көрсету"
 			},
 			pre: { copy: "Кодты алмасу буферіне көшіру" },
 			prompt: {
@@ -5241,7 +5660,7 @@ var kk_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Жабу",
-			toggle: "Ауыстыру"
+			toggle: "Ашу/жабу"
 		},
 		selectMenu: {
 			create: "\"{label}\" жасау",
@@ -5266,8 +5685,7 @@ var kk_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/km.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/km.js
 var km_default = /*@__PURE__*/ defineLocale({
 	name: "ភាសាខ្មែរ",
 	code: "km",
@@ -5291,16 +5709,26 @@ var km_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "ជ្រើសរើស​ស្លាយ​ដើម្បី​បង្ហាញ",
-			goto: "ឡើងទៅស្លាយ {slide}",
+			goto: "ទៅកាន់ស្លាយ {slide}",
 			next: "បន្ទាប់",
 			prev: "មុន",
 			roledescription: "ការ៉ូសែល",
 			slide: "ស្លាយ"
 		},
+		chatAttachment: {
+			uploading: "កំពុងផ្ទុកឡើង",
+			error: "ការផ្ទុកឡើងបានបរាជ័យ"
+		},
 		chatMessages: { autoScroll: "រំកិលចុះក្រោម" },
-		chatPrompt: { placeholder: "សួរស្រឡាញ់មួយបីនេះមានប្រភេទបានទាមទារទេ…" },
+		chatPrompt: {
+			placeholder: "វាយសាររបស់អ្នកនៅទីនេះ…",
+			queue: "សារក្នុងជួរ",
+			sendNow: "ផ្ញើឥឡូវនេះ",
+			edit: "កែសម្រួល",
+			remove: "ដកចេញ"
+		},
 		chatPromptSubmit: {
-			label: "សាក់",
+			label: "ផ្ញើ",
 			reload: "ព្យាយាមម្តងទៀត",
 			stop: "បញ្ឈប់ការបង្កើត"
 		},
@@ -5346,6 +5774,9 @@ var km_default = /*@__PURE__*/ defineLocale({
 			open: "បើកបារចំហៀង"
 		},
 		drawer: { close: "បិទ" },
+		editorEmojiMenu: { label: "អេម៉ូជិ" },
+		editorMentionMenu: { label: "ការលើកឡើង" },
+		editorSuggestionMenu: { label: "ការណែនាំ" },
 		error: { clear: "ត្រឡប់ទៅទំព័រដើម" },
 		fileUpload: { removeFile: "លុប {filename}" },
 		header: {
@@ -5396,15 +5827,17 @@ var km_default = /*@__PURE__*/ defineLocale({
 			prev: "ទំព័រមុន"
 		},
 		pinInput: { input: "លេខកូដ PIN តួអក្សរទី {index} នៃ {length}" },
-		pricingTable: { caption: "បញ្ជីតម្លៃបន្ទប់បន្ទប់" },
+		pricingTable: { caption: "ការប្រៀបធៀបគម្រោងតម្លៃ" },
 		prose: {
 			codeCollapse: {
 				closeText: "បង្រួម",
+				label: "{text} {name}",
 				name: "កូដ",
 				openText: "ពង្រីក"
 			},
 			collapsible: {
 				closeText: "លាក់",
+				label: "{text} {name}",
 				name: "លក្ខណៈសម្បត្តិ",
 				openText: "បង្ហាញ"
 			},
@@ -5441,8 +5874,7 @@ var km_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ko.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ko.js
 var ko_default = /*@__PURE__*/ defineLocale({
 	name: "한국어",
 	code: "ko",
@@ -5466,14 +5898,24 @@ var ko_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "표시할 슬라이드 선택",
-			goto: "{slide} 페이지로 이동",
+			goto: "{slide}번 슬라이드로 이동",
 			next: "다음",
 			prev: "이전",
 			roledescription: "캐러셀",
 			slide: "슬라이드"
 		},
+		chatAttachment: {
+			uploading: "업로드 중",
+			error: "업로드 실패"
+		},
 		chatMessages: { autoScroll: "맨 아래로 스크롤" },
-		chatPrompt: { placeholder: "여기에 메시지를 입력하세요…" },
+		chatPrompt: {
+			placeholder: "여기에 메시지를 입력하세요…",
+			queue: "대기 중인 메시지",
+			sendNow: "지금 보내기",
+			edit: "편집",
+			remove: "삭제"
+		},
 		chatPromptSubmit: {
 			label: "전송",
 			reload: "다시 시도",
@@ -5521,6 +5963,9 @@ var ko_default = /*@__PURE__*/ defineLocale({
 			open: "사이드바 열기"
 		},
 		drawer: { close: "닫기" },
+		editorEmojiMenu: { label: "이모지" },
+		editorMentionMenu: { label: "멘션" },
+		editorSuggestionMenu: { label: "제안" },
 		error: { clear: "홈으로 돌아가기" },
 		fileUpload: { removeFile: "{filename} 제거" },
 		header: {
@@ -5575,11 +6020,13 @@ var ko_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "접기",
+				label: "{name} {text}",
 				name: "코드",
 				openText: "펼치기"
 			},
 			collapsible: {
 				closeText: "숨기기",
+				label: "{name} {text}",
 				name: "속성",
 				openText: "보기"
 			},
@@ -5616,8 +6063,7 @@ var ko_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ky.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ky.js
 var ky_default = /*@__PURE__*/ defineLocale({
 	name: "Кыргызча",
 	code: "ky",
@@ -5647,15 +6093,25 @@ var ky_default = /*@__PURE__*/ defineLocale({
 			roledescription: "карусель",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Жүктөлүүдө",
+			error: "Жүктөө ишке ашкан жок"
+		},
 		chatMessages: { autoScroll: "Ылдый жылдыруу" },
-		chatPrompt: { placeholder: "Бул жерге билдирүүңүздү жазыңыз…" },
+		chatPrompt: {
+			placeholder: "Бул жерге билдирүүңүздү жазыңыз…",
+			queue: "Кезектеги билдирүүлөр",
+			sendNow: "Азыр жөнөтүү",
+			edit: "Түзөтүү",
+			remove: "Өчүрүү"
+		},
 		chatPromptSubmit: {
 			label: "Билдирүү жөнөтүү",
 			reload: "Кайра аракет кылуу",
 			stop: "Генерацияны токтотуу"
 		},
 		chatReasoning: {
-			thinking: "Ойлонуда…",
+			thinking: "Ойлонууда…",
 			thought: "Ойлонду",
 			thoughtFor: "{duration} ойлонду"
 		},
@@ -5671,7 +6127,7 @@ var ky_default = /*@__PURE__*/ defineLocale({
 			close: "Жабуу",
 			noData: "Маалымат жок",
 			noMatch: "Эч нерсе табылган жок",
-			placeholder: "Буйрук киргизиңиз же издөө…",
+			placeholder: "Буйрук киргизиңиз же издеңиз…",
 			results: "Жыйынтыктар"
 		},
 		contentSearch: {
@@ -5682,7 +6138,7 @@ var ky_default = /*@__PURE__*/ defineLocale({
 		contentSearchButton: { label: "Издөө…" },
 		contentToc: { title: "Бул бетте" },
 		dropdownMenu: {
-			noMatch: "Сүйлөшкөн маалыматтар жок",
+			noMatch: "Эч нерсе табылган жок",
 			search: "Издөө…"
 		},
 		dashboardSearch: { theme: "Тема" },
@@ -5696,6 +6152,9 @@ var ky_default = /*@__PURE__*/ defineLocale({
 			open: "Каптал тилкесин ачуу"
 		},
 		drawer: { close: "Жабуу" },
+		editorEmojiMenu: { label: "Эмодзилер" },
+		editorMentionMenu: { label: "Белгилөөлөр" },
+		editorSuggestionMenu: { label: "Сунуштар" },
 		error: { clear: "Башкы бетке кайтуу" },
 		fileUpload: { removeFile: "{filename} өчүрүү" },
 		header: {
@@ -5734,7 +6193,7 @@ var ky_default = /*@__PURE__*/ defineLocale({
 		},
 		listbox: {
 			noData: "Маалымат жок",
-			noMatch: "Сүйлөшкөн маалыматтар жок",
+			noMatch: "Эч нерсе табылган жок",
 			search: "Издөө…"
 		},
 		modal: { close: "Жабуу" },
@@ -5749,14 +6208,16 @@ var ky_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Баалардын салыштыруу таблицасы" },
 		prose: {
 			codeCollapse: {
-				closeText: "Жыйноо",
-				name: "код",
-				openText: "Кеңейтүү"
+				closeText: "жыйноо",
+				label: "{name} {text}",
+				name: "Кодду",
+				openText: "кеңейтүү"
 			},
 			collapsible: {
-				closeText: "Жашыруу",
-				name: "касиеттер",
-				openText: "Көрсөтүү"
+				closeText: "жашыруу",
+				label: "{name} {text}",
+				name: "Касиеттерди",
+				openText: "көрсөтүү"
 			},
 			pre: { copy: "Кодду алмашуу буферине көчүрүү" },
 			prompt: {
@@ -5766,12 +6227,12 @@ var ky_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Жабуу",
-			toggle: "Которуу"
+			toggle: "Ачуу/жабуу"
 		},
 		selectMenu: {
 			create: "\"{label}\" жасоо",
 			noData: "Маалымат жок",
-			noMatch: "Сүйлөшкөн маалыматтар жок",
+			noMatch: "Эч нерсе табылган жок",
 			search: "Издөө…"
 		},
 		skeleton: { label: "жүктөлүүдө" },
@@ -5791,8 +6252,7 @@ var ky_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lb.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lb.js
 var lb_default = /*@__PURE__*/ defineLocale({
 	name: "Lëtzebuergesch",
 	code: "lb",
@@ -5816,14 +6276,24 @@ var lb_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Wielt Dia fir ze weisen",
-			goto: "Gitt op d'Slide {slide}",
-			next: "Näch.",
-			prev: "Präz.",
+			goto: "Gitt op d'Dia {slide}",
+			next: "Weider",
+			prev: "Zréck",
 			roledescription: "Karussell",
 			slide: "Dia"
 		},
+		chatAttachment: {
+			uploading: "Gëtt eropgelueden",
+			error: "Eropluede feelgeschloen"
+		},
 		chatMessages: { autoScroll: "No ënnen scrollen" },
-		chatPrompt: { placeholder: "Tippt hei Äre Message…" },
+		chatPrompt: {
+			placeholder: "Tippt hei Äre Message…",
+			queue: "Messagen an der Schlaang",
+			sendNow: "Elo schécken",
+			edit: "Änneren",
+			remove: "Ewechhuelen"
+		},
 		chatPromptSubmit: {
 			label: "Prompt schécken",
 			reload: "Nach eng Kéier probéieren",
@@ -5836,9 +6306,9 @@ var lb_default = /*@__PURE__*/ defineLocale({
 		},
 		colorMode: {
 			dark: "Donkel",
-			light: "Liicht",
+			light: "Hell",
 			switchToDark: "Op de Donkelmodus wiesselen",
-			switchToLight: "Op de Liichtmodus wiesselen",
+			switchToLight: "Op den hellen Modus wiesselen",
 			system: "System"
 		},
 		commandPalette: {
@@ -5871,6 +6341,9 @@ var lb_default = /*@__PURE__*/ defineLocale({
 			open: "Sidebar opmaachen"
 		},
 		drawer: { close: "Zoumaachen" },
+		editorEmojiMenu: { label: "Emojien" },
+		editorMentionMenu: { label: "Ernimmungen" },
+		editorSuggestionMenu: { label: "Virschléi" },
 		error: { clear: "Zréck op d'Startsäit" },
 		fileUpload: { removeFile: "{filename} ewechhuelen" },
 		header: {
@@ -5895,8 +6368,8 @@ var lb_default = /*@__PURE__*/ defineLocale({
 			trigger: "Optiounen uweisen"
 		},
 		inputNumber: {
-			decrement: "Dekrementéieren",
-			increment: "Inkrementéieren",
+			decrement: "Reduzéieren",
+			increment: "Erhéijen",
 			roledescription: "Zuelefeld"
 		},
 		inputRating: { rate: "{value} vu {length} bewäerten" },
@@ -5924,14 +6397,16 @@ var lb_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Vergläich vun de Präispläng" },
 		prose: {
 			codeCollapse: {
-				closeText: "Zouklappen",
-				name: "code",
-				openText: "Opklappen"
+				closeText: "zouklappen",
+				label: "{name} {text}",
+				name: "Code",
+				openText: "opklappen"
 			},
 			collapsible: {
-				closeText: "Verstoppen",
-				name: "eegenschaften",
-				openText: "Uweisen"
+				closeText: "verstoppen",
+				label: "{name} {text}",
+				name: "Eegenschaften",
+				openText: "uweisen"
 			},
 			pre: { copy: "Code an d'Zwëschspäicher kopéieren" },
 			prompt: {
@@ -5966,8 +6441,7 @@ var lb_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lo.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lo.js
 var lo_default = /*@__PURE__*/ defineLocale({
 	name: "ລາວ",
 	code: "lo",
@@ -5997,8 +6471,18 @@ var lo_default = /*@__PURE__*/ defineLocale({
 			roledescription: "ຄາຣູເຊວ",
 			slide: "ສະໄລ້"
 		},
+		chatAttachment: {
+			uploading: "ກຳລັງອັບໂຫຼດ",
+			error: "ອັບໂຫຼດບໍ່ສຳເລັດ"
+		},
 		chatMessages: { autoScroll: "ເລື່ອນລົງລຸ່ມສຸດ" },
-		chatPrompt: { placeholder: "ພິມຂໍ້ຄວາມຂອງທ່ານທີ່ນີ້…" },
+		chatPrompt: {
+			placeholder: "ພິມຂໍ້ຄວາມຂອງທ່ານທີ່ນີ້…",
+			queue: "ຂໍ້ຄວາມທີ່ລໍຖ້າ",
+			sendNow: "ສົ່ງດຽວນີ້",
+			edit: "ແກ້ໄຂ",
+			remove: "ລຶບອອກ"
+		},
 		chatPromptSubmit: {
 			label: "ສົ່ງຄຳສັ່ງ",
 			reload: "ລອງໃໝ່",
@@ -6046,6 +6530,9 @@ var lo_default = /*@__PURE__*/ defineLocale({
 			open: "ເປີດແຖບດ້ານຂ້າງ"
 		},
 		drawer: { close: "ປິດ" },
+		editorEmojiMenu: { label: "ອີໂມຈິ" },
+		editorMentionMenu: { label: "ການກ່າວເຖິງ" },
+		editorSuggestionMenu: { label: "ຄຳແນະນຳ" },
 		error: { clear: "ກັບໄປໜ້າຫຼັກ" },
 		fileUpload: { removeFile: "ລົບ {filename}" },
 		header: {
@@ -6100,11 +6587,13 @@ var lo_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "ຫຍໍ້",
+				label: "{text} {name}",
 				name: "ໂຄ້ດ",
 				openText: "ຂະຫຍາຍ"
 			},
 			collapsible: {
 				closeText: "ເຊື່ອງ",
+				label: "{text} {name}",
 				name: "ຄຸນສົມບັດ",
 				openText: "ສະແດງ"
 			},
@@ -6141,8 +6630,7 @@ var lo_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lt.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lt.js
 var lt_default = /*@__PURE__*/ defineLocale({
 	name: "Lietuvių",
 	code: "lt",
@@ -6172,8 +6660,18 @@ var lt_default = /*@__PURE__*/ defineLocale({
 			roledescription: "karuselė",
 			slide: "skaidrė"
 		},
+		chatAttachment: {
+			uploading: "Įkeliama",
+			error: "Nepavyko įkelti"
+		},
 		chatMessages: { autoScroll: "Slinkti žemyn" },
-		chatPrompt: { placeholder: "Įveskite savo žinutę čia…" },
+		chatPrompt: {
+			placeholder: "Įveskite savo žinutę čia…",
+			queue: "Eilėje esančios žinutės",
+			sendNow: "Siųsti dabar",
+			edit: "Redaguoti",
+			remove: "Pašalinti"
+		},
 		chatPromptSubmit: {
 			label: "Siųsti žinutę",
 			reload: "Bandyti dar kartą",
@@ -6221,6 +6719,9 @@ var lt_default = /*@__PURE__*/ defineLocale({
 			open: "Atidaryti šoninę juostą"
 		},
 		drawer: { close: "Uždaryti" },
+		editorEmojiMenu: { label: "Jaustukai" },
+		editorMentionMenu: { label: "Paminėjimai" },
+		editorSuggestionMenu: { label: "Pasiūlymai" },
 		error: { clear: "Grįžti į pradžią" },
 		fileUpload: { removeFile: "Pašalinti {filename}" },
 		header: {
@@ -6239,7 +6740,7 @@ var lt_default = /*@__PURE__*/ defineLocale({
 			year: "metai"
 		},
 		inputMenu: {
-			create: "Sukurti „{label}\"",
+			create: "Sukurti „{label}“",
 			noData: "Nėra duomenų",
 			noMatch: "Nėra atitinkančių duomenų",
 			trigger: "Rodyti parinktis"
@@ -6275,12 +6776,14 @@ var lt_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Suskleisti",
-				name: "kodas",
+				label: "{text} {name}",
+				name: "kodą",
 				openText: "Išplėsti"
 			},
 			collapsible: {
 				closeText: "Slėpti",
-				name: "savybės",
+				label: "{text} {name}",
+				name: "savybes",
 				openText: "Rodyti"
 			},
 			pre: { copy: "Kopijuoti kodą į iškarpinę" },
@@ -6294,7 +6797,7 @@ var lt_default = /*@__PURE__*/ defineLocale({
 			toggle: "Perjungti"
 		},
 		selectMenu: {
-			create: "Sukurti „{label}\"",
+			create: "Sukurti „{label}“",
 			noData: "Nėra duomenų",
 			noMatch: "Nėra atitinkančių duomenų",
 			search: "Ieškoti…"
@@ -6316,8 +6819,7 @@ var lt_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lv.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/lv.js
 var lv_default = /*@__PURE__*/ defineLocale({
 	name: "Latviešu",
 	code: "lv",
@@ -6347,8 +6849,18 @@ var lv_default = /*@__PURE__*/ defineLocale({
 			roledescription: "karuselis",
 			slide: "slaids"
 		},
+		chatAttachment: {
+			uploading: "Augšupielādē",
+			error: "Augšupielāde neizdevās"
+		},
 		chatMessages: { autoScroll: "Ritināt uz leju" },
-		chatPrompt: { placeholder: "Raksti savu ziņu šeit…" },
+		chatPrompt: {
+			placeholder: "Raksti savu ziņu šeit…",
+			queue: "Rindā esošās ziņas",
+			sendNow: "Sūtīt tagad",
+			edit: "Rediģēt",
+			remove: "Noņemt"
+		},
 		chatPromptSubmit: {
 			label: "Sūtīt ziņu",
 			reload: "Mēģināt vēlreiz",
@@ -6391,6 +6903,9 @@ var lv_default = /*@__PURE__*/ defineLocale({
 			open: "Atvērt sānjoslu"
 		},
 		drawer: { close: "Aizvērt" },
+		editorEmojiMenu: { label: "Emocijzīmes" },
+		editorMentionMenu: { label: "Pieminējumi" },
+		editorSuggestionMenu: { label: "Ieteikumi" },
 		error: { clear: "Atpakaļ uz sākumlapu" },
 		fileUpload: { removeFile: "Noņemt {filename}" },
 		header: {
@@ -6441,22 +6956,24 @@ var lv_default = /*@__PURE__*/ defineLocale({
 			prev: "Iepriekšējā lapa"
 		},
 		pinInput: { input: "PIN kods, rakstzīme {index} no {length}" },
-		pricingTable: { caption: "Cenu salīdzinājums" },
+		pricingTable: { caption: "Cenu plānu salīdzinājums" },
 		prose: {
 			codeCollapse: {
 				closeText: "Sakļaut",
-				name: "kods",
+				label: "{text} {name}",
+				name: "kodu",
 				openText: "Izvērst"
 			},
 			collapsible: {
 				closeText: "Paslēpt",
+				label: "{text} {name}",
 				name: "īpašības",
 				openText: "Rādīt"
 			},
 			pre: { copy: "Kopēt kodu" },
 			prompt: {
 				copy: "Kopēt vaicājumu",
-				openIn: "Atvērt iekš {name}"
+				openIn: "Atvērt ar {name}"
 			}
 		},
 		chatReasoning: {
@@ -6491,8 +7008,7 @@ var lv_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/mn.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/mn.js
 var mn_default = /*@__PURE__*/ defineLocale({
 	name: "Монгол",
 	code: "mn",
@@ -6516,14 +7032,24 @@ var mn_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Харуулах слайдыг сонгоно уу",
-			goto: "{slide}-р хуудсанд шилжих",
+			goto: "{slide}-р слайд руу шилжих",
 			next: "Дараах",
 			prev: "Өмнөх",
 			roledescription: "карусель",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Байршуулж байна",
+			error: "Байршуулж чадсангүй"
+		},
 		chatMessages: { autoScroll: "Доош гүйлгэх" },
-		chatPrompt: { placeholder: "Энд мессежээ бичнэ үү…" },
+		chatPrompt: {
+			placeholder: "Энд мессежээ бичнэ үү…",
+			queue: "Дараалалд буй мессежүүд",
+			sendNow: "Одоо илгээх",
+			edit: "Засах",
+			remove: "Устгах"
+		},
 		chatPromptSubmit: {
 			label: "Мессеж илгээх",
 			reload: "Дахин оролдох",
@@ -6546,7 +7072,7 @@ var mn_default = /*@__PURE__*/ defineLocale({
 			close: "Хаах",
 			noData: "Мэдээлэл байхгүй",
 			noMatch: "Тохирох мэдээлэл олдсонгүй",
-			placeholder: "Комманд бичих эсвэл хайлт хийх…",
+			placeholder: "Команд бичих эсвэл хайлт хийх…",
 			results: "Үр дүн"
 		},
 		contentSearch: {
@@ -6571,6 +7097,9 @@ var mn_default = /*@__PURE__*/ defineLocale({
 			open: "Хажуугийн самбарыг нээх"
 		},
 		drawer: { close: "Хаах" },
+		editorEmojiMenu: { label: "Эможи" },
+		editorMentionMenu: { label: "Дурдалтууд" },
+		editorSuggestionMenu: { label: "Санал болголт" },
 		error: { clear: "Нүүр хуудас руу буцах" },
 		fileUpload: { removeFile: "{filename} устгах" },
 		header: {
@@ -6624,14 +7153,16 @@ var mn_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Үнийн төлөвлөгөөний харьцуулалт" },
 		prose: {
 			codeCollapse: {
-				closeText: "Хураах",
-				name: "код",
-				openText: "Дэлгэх"
+				closeText: "хураах",
+				label: "{name} {text}",
+				name: "Кодыг",
+				openText: "дэлгэх"
 			},
 			collapsible: {
-				closeText: "Нуух",
-				name: "шинж чанарууд",
-				openText: "Харуулах"
+				closeText: "нуух",
+				label: "{name} {text}",
+				name: "Шинж чанаруудыг",
+				openText: "харуулах"
 			},
 			pre: { copy: "Кодыг санах ойд хуулах" },
 			prompt: {
@@ -6666,8 +7197,7 @@ var mn_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ms.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ms.js
 var ms_default = /*@__PURE__*/ defineLocale({
 	name: "Melayu",
 	code: "ms",
@@ -6685,20 +7215,30 @@ var ms_default = /*@__PURE__*/ defineLocale({
 			monthPicker: "Pemilih bulan",
 			nextMonth: "Bulan seterusnya",
 			nextYear: "Tahun seterusnya",
-			prevMonth: "Bulan sebelum",
-			prevYear: "Tahun sebelum",
+			prevMonth: "Bulan sebelumnya",
+			prevYear: "Tahun sebelumnya",
 			yearPicker: "Pemilih tahun"
 		},
 		carousel: {
 			dots: "Pilih slaid untuk dipaparkan",
 			goto: "Pergi ke slaid {slide}",
 			next: "Seterusnya",
-			prev: "Sebelum",
+			prev: "Sebelumnya",
 			roledescription: "karusel",
 			slide: "slaid"
 		},
+		chatAttachment: {
+			uploading: "Memuat naik",
+			error: "Gagal memuat naik"
+		},
 		chatMessages: { autoScroll: "Tatal ke bawah" },
-		chatPrompt: { placeholder: "Taip mesej anda di sini…" },
+		chatPrompt: {
+			placeholder: "Taip mesej anda di sini…",
+			queue: "Mesej dalam baris gilir",
+			sendNow: "Hantar sekarang",
+			edit: "Sunting",
+			remove: "Alih keluar"
+		},
 		chatPromptSubmit: {
 			label: "Hantar mesej",
 			reload: "Cuba lagi",
@@ -6746,6 +7286,9 @@ var ms_default = /*@__PURE__*/ defineLocale({
 			open: "Buka bar sisi"
 		},
 		drawer: { close: "Tutup" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Sebutan" },
+		editorSuggestionMenu: { label: "Cadangan" },
 		error: { clear: "Kembali ke laman utama" },
 		fileUpload: { removeFile: "Buang {filename}" },
 		header: {
@@ -6800,12 +7343,14 @@ var ms_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Runtuhkan",
+				label: "{text} {name}",
 				name: "kod",
 				openText: "Kembangkan"
 			},
 			collapsible: {
 				closeText: "Sembunyikan",
-				name: "ciri",
+				label: "{text} {name}",
+				name: "sifat",
 				openText: "Tunjukkan"
 			},
 			pre: { copy: "Salin kod ke papan klip" },
@@ -6841,8 +7386,7 @@ var ms_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/nb_no.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/nb_no.js
 var nb_no_default = /*@__PURE__*/ defineLocale({
 	name: "Norsk Bokmål",
 	code: "nb-NO",
@@ -6872,8 +7416,18 @@ var nb_no_default = /*@__PURE__*/ defineLocale({
 			roledescription: "karusell",
 			slide: "lysbilde"
 		},
+		chatAttachment: {
+			uploading: "Laster opp",
+			error: "Opplasting mislyktes"
+		},
 		chatMessages: { autoScroll: "Rull til bunnen" },
-		chatPrompt: { placeholder: "Skriv din melding her…" },
+		chatPrompt: {
+			placeholder: "Skriv din melding her…",
+			queue: "Meldinger i kø",
+			sendNow: "Send nå",
+			edit: "Rediger",
+			remove: "Fjern"
+		},
 		chatPromptSubmit: {
 			label: "Send",
 			reload: "Prøv igjen",
@@ -6921,6 +7475,9 @@ var nb_no_default = /*@__PURE__*/ defineLocale({
 			open: "Åpne sidepanel"
 		},
 		drawer: { close: "Lukk" },
+		editorEmojiMenu: { label: "Emojier" },
+		editorMentionMenu: { label: "Omtaler" },
+		editorSuggestionMenu: { label: "Forslag" },
 		error: { clear: "Tilbake til forsiden" },
 		fileUpload: { removeFile: "Fjern {filename}" },
 		header: {
@@ -6971,15 +7528,17 @@ var nb_no_default = /*@__PURE__*/ defineLocale({
 			prev: "Forrige side"
 		},
 		pinInput: { input: "PIN-kode, tegn {index} av {length}" },
-		pricingTable: { caption: "Prisplaneringssammenligning" },
+		pricingTable: { caption: "Sammenligning av prisplaner" },
 		prose: {
 			codeCollapse: {
 				closeText: "Skjul",
+				label: "{text} {name}",
 				name: "kode",
 				openText: "Utvid"
 			},
 			collapsible: {
 				closeText: "Skjul",
+				label: "{text} {name}",
 				name: "egenskaper",
 				openText: "Vis"
 			},
@@ -7016,8 +7575,7 @@ var nb_no_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/nl.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/nl.js
 var nl_default = /*@__PURE__*/ defineLocale({
 	name: "Nederlands",
 	code: "nl",
@@ -7047,8 +7605,18 @@ var nl_default = /*@__PURE__*/ defineLocale({
 			roledescription: "carrousel",
 			slide: "dia"
 		},
+		chatAttachment: {
+			uploading: "Uploaden",
+			error: "Uploaden mislukt"
+		},
 		chatMessages: { autoScroll: "Naar beneden scrollen" },
-		chatPrompt: { placeholder: "Schrijf hier je bericht…" },
+		chatPrompt: {
+			placeholder: "Schrijf hier je bericht…",
+			queue: "Berichten in de wachtrij",
+			sendNow: "Nu verzenden",
+			edit: "Bewerken",
+			remove: "Verwijderen"
+		},
 		chatPromptSubmit: {
 			label: "Versturen",
 			reload: "Opnieuw proberen",
@@ -7096,6 +7664,9 @@ var nl_default = /*@__PURE__*/ defineLocale({
 			open: "Zijbalk openen"
 		},
 		drawer: { close: "Sluiten" },
+		editorEmojiMenu: { label: "Emoji's" },
+		editorMentionMenu: { label: "Vermeldingen" },
+		editorSuggestionMenu: { label: "Suggesties" },
 		error: { clear: "Terug naar home" },
 		fileUpload: { removeFile: "{filename} verwijderen" },
 		header: {
@@ -7149,14 +7720,16 @@ var nl_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Prijsplanvergelijking" },
 		prose: {
 			codeCollapse: {
-				closeText: "Invouwen",
-				name: "code",
-				openText: "Uitvouwen"
+				closeText: "invouwen",
+				label: "{name} {text}",
+				name: "Code",
+				openText: "uitvouwen"
 			},
 			collapsible: {
-				closeText: "Verbergen",
-				name: "eigenschappen",
-				openText: "Tonen"
+				closeText: "verbergen",
+				label: "{name} {text}",
+				name: "Eigenschappen",
+				openText: "tonen"
 			},
 			pre: { copy: "Code naar klembord kopiëren" },
 			prompt: {
@@ -7191,8 +7764,7 @@ var nl_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/pl.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/pl.js
 var pl_default = /*@__PURE__*/ defineLocale({
 	name: "Polski",
 	code: "pl",
@@ -7208,22 +7780,32 @@ var pl_default = /*@__PURE__*/ defineLocale({
 		calendar: {
 			label: "Data wydarzenia",
 			monthPicker: "Wybór miesiąca",
-			nextMonth: "Przyszły miesiąc",
-			nextYear: "Przyszły rok",
+			nextMonth: "Następny miesiąc",
+			nextYear: "Następny rok",
 			prevMonth: "Poprzedni miesiąc",
 			prevYear: "Poprzedni rok",
 			yearPicker: "Wybór roku"
 		},
 		carousel: {
 			dots: "Wybierz slajd do wyświetlenia",
-			goto: "Idź do {slide}",
+			goto: "Przejdź do slajdu {slide}",
 			next: "Następny",
 			prev: "Poprzedni",
 			roledescription: "karuzela",
 			slide: "slajd"
 		},
+		chatAttachment: {
+			uploading: "Przesyłanie",
+			error: "Nie udało się przesłać"
+		},
 		chatMessages: { autoScroll: "Przewiń na dół" },
-		chatPrompt: { placeholder: "Tutaj wpisz swoją wiadomość…" },
+		chatPrompt: {
+			placeholder: "Tutaj wpisz swoją wiadomość…",
+			queue: "Wiadomości w kolejce",
+			sendNow: "Wyślij teraz",
+			edit: "Edytuj",
+			remove: "Usuń"
+		},
 		chatPromptSubmit: {
 			label: "Wyślij",
 			reload: "Spróbuj ponownie",
@@ -7271,6 +7853,9 @@ var pl_default = /*@__PURE__*/ defineLocale({
 			open: "Otwórz pasek boczny"
 		},
 		drawer: { close: "Zamknij" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Wzmianki" },
+		editorSuggestionMenu: { label: "Sugestie" },
 		error: { clear: "Powrót do strony głównej" },
 		fileUpload: { removeFile: "Usuń {filename}" },
 		header: {
@@ -7325,11 +7910,13 @@ var pl_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Zwiń",
+				label: "{text} {name}",
 				name: "kod",
 				openText: "Rozwiń"
 			},
 			collapsible: {
 				closeText: "Ukryj",
+				label: "{text} {name}",
 				name: "właściwości",
 				openText: "Pokaż"
 			},
@@ -7366,16 +7953,15 @@ var pl_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/pt.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/pt.js
 var pt_default = /*@__PURE__*/ defineLocale({
 	name: "Português",
 	code: "pt",
 	messages: {
 		alert: { close: "Fechar" },
 		authForm: {
-			hidePassword: "Ocultar senha",
-			showPassword: "Mostrar senha",
+			hidePassword: "Ocultar palavra-passe",
+			showPassword: "Mostrar palavra-passe",
 			submit: "Continuar"
 		},
 		banner: { close: "Fechar" },
@@ -7390,15 +7976,25 @@ var pt_default = /*@__PURE__*/ defineLocale({
 			yearPicker: "Seletor de ano"
 		},
 		carousel: {
-			dots: "Escolher slide para exibir",
+			dots: "Escolher diapositivo a mostrar",
 			goto: "Ir ao diapositivo {slide}",
 			next: "Próximo",
 			prev: "Anterior",
 			roledescription: "carrossel",
 			slide: "diapositivo"
 		},
+		chatAttachment: {
+			uploading: "A carregar",
+			error: "Falha ao carregar"
+		},
 		chatMessages: { autoScroll: "Deslocar para baixo" },
-		chatPrompt: { placeholder: "Escreva a sua mensagem aqui…" },
+		chatPrompt: {
+			placeholder: "Escreva a sua mensagem aqui…",
+			queue: "Mensagens em fila",
+			sendNow: "Enviar agora",
+			edit: "Editar",
+			remove: "Remover"
+		},
 		chatPromptSubmit: {
 			label: "Enviar",
 			reload: "Tentar novamente",
@@ -7421,7 +8017,7 @@ var pt_default = /*@__PURE__*/ defineLocale({
 			close: "Fechar",
 			noData: "Sem dados",
 			noMatch: "Nenhum dado correspondente",
-			placeholder: "Digite um comando ou pesquise…",
+			placeholder: "Escreva um comando ou pesquise…",
 			results: "Resultados"
 		},
 		contentSearch: {
@@ -7446,6 +8042,9 @@ var pt_default = /*@__PURE__*/ defineLocale({
 			open: "Abrir barra lateral"
 		},
 		drawer: { close: "Fechar" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Menções" },
+		editorSuggestionMenu: { label: "Sugestões" },
 		error: { clear: "Voltar para a página inicial" },
 		fileUpload: { removeFile: "Remover {filename}" },
 		header: {
@@ -7500,11 +8099,13 @@ var pt_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Recolher",
+				label: "{text} {name}",
 				name: "código",
 				openText: "Expandir"
 			},
 			collapsible: {
 				closeText: "Ocultar",
+				label: "{text} {name}",
 				name: "propriedades",
 				openText: "Mostrar"
 			},
@@ -7541,8 +8142,7 @@ var pt_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/pt_br.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/pt_br.js
 var pt_br_default = /*@__PURE__*/ defineLocale({
 	name: "Português (Brasil)",
 	code: "pt-BR",
@@ -7566,14 +8166,24 @@ var pt_br_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Escolher slide para exibir",
-			goto: "Ir para a slide {slide}",
+			goto: "Ir para o slide {slide}",
 			next: "Próximo",
 			prev: "Anterior",
 			roledescription: "carrossel",
 			slide: "slide"
 		},
+		chatAttachment: {
+			uploading: "Enviando",
+			error: "Falha no envio"
+		},
 		chatMessages: { autoScroll: "Rolar para baixo" },
-		chatPrompt: { placeholder: "Escreva sua mensagem aqui…" },
+		chatPrompt: {
+			placeholder: "Escreva sua mensagem aqui…",
+			queue: "Mensagens na fila",
+			sendNow: "Enviar agora",
+			edit: "Editar",
+			remove: "Remover"
+		},
 		chatPromptSubmit: {
 			label: "Enviar",
 			reload: "Tentar novamente",
@@ -7621,6 +8231,9 @@ var pt_br_default = /*@__PURE__*/ defineLocale({
 			open: "Abrir barra lateral"
 		},
 		drawer: { close: "Fechar" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Menções" },
+		editorSuggestionMenu: { label: "Sugestões" },
 		error: { clear: "Voltar para a página inicial" },
 		fileUpload: { removeFile: "Remover {filename}" },
 		header: {
@@ -7675,11 +8288,13 @@ var pt_br_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Recolher",
+				label: "{text} {name}",
 				name: "código",
 				openText: "Expandir"
 			},
 			collapsible: {
 				closeText: "Ocultar",
+				label: "{text} {name}",
 				name: "propriedades",
 				openText: "Mostrar"
 			},
@@ -7716,8 +8331,7 @@ var pt_br_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ro.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ro.js
 var ro_default = /*@__PURE__*/ defineLocale({
 	name: "Română",
 	code: "ro",
@@ -7740,15 +8354,25 @@ var ro_default = /*@__PURE__*/ defineLocale({
 			yearPicker: "Selector de an"
 		},
 		carousel: {
-			dots: "Alegeți diapozitivul de afișat",
+			dots: "Alege diapozitivul de afișat",
 			goto: "Mergi la diapozitivul {slide}",
 			next: "Următor",
 			prev: "Anterior",
 			roledescription: "carusel",
 			slide: "diapozitiv"
 		},
+		chatAttachment: {
+			uploading: "Se încarcă",
+			error: "Încărcarea a eșuat"
+		},
 		chatMessages: { autoScroll: "Derulează în jos" },
-		chatPrompt: { placeholder: "Scrieți mesajul dvs. aici…" },
+		chatPrompt: {
+			placeholder: "Scrie mesajul aici…",
+			queue: "Mesaje în așteptare",
+			sendNow: "Trimite acum",
+			edit: "Editează",
+			remove: "Elimină"
+		},
 		chatPromptSubmit: {
 			label: "Trimite",
 			reload: "Încearcă din nou",
@@ -7757,7 +8381,7 @@ var ro_default = /*@__PURE__*/ defineLocale({
 		chatReasoning: {
 			thinking: "Se gândește…",
 			thought: "A gândit",
-			thoughtFor: "A gândit {duration}"
+			thoughtFor: "A gândit timp de {duration}"
 		},
 		colorMode: {
 			dark: "Întunecat",
@@ -7796,6 +8420,9 @@ var ro_default = /*@__PURE__*/ defineLocale({
 			open: "Deschide bara laterală"
 		},
 		drawer: { close: "Închide" },
+		editorEmojiMenu: { label: "Emoji-uri" },
+		editorMentionMenu: { label: "Mențiuni" },
+		editorSuggestionMenu: { label: "Sugestii" },
 		error: { clear: "Înapoi la pagina principală" },
 		fileUpload: { removeFile: "Elimină {filename}" },
 		header: {
@@ -7850,12 +8477,14 @@ var ro_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Restrânge",
-				name: "cod",
+				label: "{text} {name}",
+				name: "codul",
 				openText: "Extinde"
 			},
 			collapsible: {
 				closeText: "Ascunde",
-				name: "proprietăți",
+				label: "{text} {name}",
+				name: "proprietățile",
 				openText: "Afișează"
 			},
 			pre: { copy: "Copiază codul în clipboard" },
@@ -7866,7 +8495,7 @@ var ro_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Închide",
-			toggle: "Comutare"
+			toggle: "Comută"
 		},
 		selectMenu: {
 			create: "Creează \"{label}\"",
@@ -7891,8 +8520,7 @@ var ro_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ru.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ru.js
 var ru_default = /*@__PURE__*/ defineLocale({
 	name: "Русский",
 	code: "ru",
@@ -7916,14 +8544,24 @@ var ru_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Выберите слайд для отображения",
-			goto: "Перейти к {slide}",
+			goto: "Перейти к слайду {slide}",
 			next: "Далее",
 			prev: "Назад",
 			roledescription: "карусель",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Загрузка",
+			error: "Не удалось загрузить"
+		},
 		chatMessages: { autoScroll: "Прокрутить вниз" },
-		chatPrompt: { placeholder: "Введите ваше сообщение здесь…" },
+		chatPrompt: {
+			placeholder: "Введите ваше сообщение здесь…",
+			queue: "Сообщения в очереди",
+			sendNow: "Отправить сейчас",
+			edit: "Редактировать",
+			remove: "Удалить"
+		},
 		chatPromptSubmit: {
 			label: "Отправить",
 			reload: "Повторить",
@@ -7971,6 +8609,9 @@ var ru_default = /*@__PURE__*/ defineLocale({
 			open: "Открыть боковую панель"
 		},
 		drawer: { close: "Закрыть" },
+		editorEmojiMenu: { label: "Эмодзи" },
+		editorMentionMenu: { label: "Упоминания" },
+		editorSuggestionMenu: { label: "Предложения" },
 		error: { clear: "Вернуться на главную" },
 		fileUpload: { removeFile: "Удалить {filename}" },
 		header: {
@@ -8021,15 +8662,17 @@ var ru_default = /*@__PURE__*/ defineLocale({
 			prev: "Предыдущая страница"
 		},
 		pinInput: { input: "PIN-код, символ {index} из {length}" },
-		pricingTable: { caption: "Сравнение ценных планов" },
+		pricingTable: { caption: "Сравнение тарифных планов" },
 		prose: {
 			codeCollapse: {
 				closeText: "Свернуть",
+				label: "{text} {name}",
 				name: "код",
 				openText: "Развернуть"
 			},
 			collapsible: {
 				closeText: "Скрыть",
+				label: "{text} {name}",
 				name: "свойства",
 				openText: "Показать"
 			},
@@ -8066,8 +8709,7 @@ var ru_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sk.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sk.js
 var sk_default = /*@__PURE__*/ defineLocale({
 	name: "Slovenčina",
 	code: "sk",
@@ -8091,14 +8733,24 @@ var sk_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Vyberte snímku na zobrazenie",
-			goto: "Prejsť na {slide}",
+			goto: "Prejsť na snímku {slide}",
 			next: "Nasledujúci",
 			prev: "Predchádzajúci",
 			roledescription: "karusel",
 			slide: "snímka"
 		},
+		chatAttachment: {
+			uploading: "Nahrávanie",
+			error: "Nahrávanie zlyhalo"
+		},
 		chatMessages: { autoScroll: "Posunúť nadol" },
-		chatPrompt: { placeholder: "Tu napíšte svoje správu…" },
+		chatPrompt: {
+			placeholder: "Tu napíšte svoju správu…",
+			queue: "Správy vo fronte",
+			sendNow: "Odoslať teraz",
+			edit: "Upraviť",
+			remove: "Odstrániť"
+		},
 		chatPromptSubmit: {
 			label: "Odoslať",
 			reload: "Skúsiť znova",
@@ -8118,7 +8770,7 @@ var sk_default = /*@__PURE__*/ defineLocale({
 		},
 		commandPalette: {
 			back: "Späť",
-			close: "Zavrieť",
+			close: "Zatvoriť",
 			noData: "Žiadne dáta",
 			noMatch: "Žiadna zhoda",
 			placeholder: "Zadajte príkaz alebo vyhľadajte…",
@@ -8146,6 +8798,9 @@ var sk_default = /*@__PURE__*/ defineLocale({
 			open: "Otvoriť bočný panel"
 		},
 		drawer: { close: "Zatvoriť" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Zmienky" },
+		editorSuggestionMenu: { label: "Návrhy" },
 		error: { clear: "Späť na domovskú stránku" },
 		fileUpload: { removeFile: "Odobrať {filename}" },
 		header: {
@@ -8200,11 +8855,13 @@ var sk_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Zbaliť",
+				label: "{text} {name}",
 				name: "kód",
 				openText: "Rozbaliť"
 			},
 			collapsible: {
 				closeText: "Skryť",
+				label: "{text} {name}",
 				name: "vlastnosti",
 				openText: "Zobraziť"
 			},
@@ -8241,8 +8898,7 @@ var sk_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sl.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sl.js
 var sl_default = /*@__PURE__*/ defineLocale({
 	name: "Slovenščina",
 	code: "sl",
@@ -8266,14 +8922,24 @@ var sl_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Izberite diapozitiv za prikaz",
-			goto: "Pojdi na {slide}",
+			goto: "Pojdi na diapozitiv {slide}",
 			next: "Naprej",
 			prev: "Nazaj",
 			roledescription: "vrtiljak",
 			slide: "diapozitiv"
 		},
+		chatAttachment: {
+			uploading: "Nalaganje",
+			error: "Nalaganje ni uspelo"
+		},
 		chatMessages: { autoScroll: "Pomakni na dno" },
-		chatPrompt: { placeholder: "Tukaj napišite svoje sporočilo…" },
+		chatPrompt: {
+			placeholder: "Tukaj napišite svoje sporočilo…",
+			queue: "Sporočila v čakalni vrsti",
+			sendNow: "Pošlji zdaj",
+			edit: "Uredi",
+			remove: "Odstrani"
+		},
 		chatPromptSubmit: {
 			label: "Pošlji sporočilo",
 			reload: "Poskusi znova",
@@ -8321,6 +8987,9 @@ var sl_default = /*@__PURE__*/ defineLocale({
 			open: "Odpri stransko vrstico"
 		},
 		drawer: { close: "Zapri" },
+		editorEmojiMenu: { label: "Čustvenčki" },
+		editorMentionMenu: { label: "Omembe" },
+		editorSuggestionMenu: { label: "Predlogi" },
 		error: { clear: "Nazaj na domačo stran" },
 		fileUpload: { removeFile: "Odstrani {filename}" },
 		header: {
@@ -8375,11 +9044,13 @@ var sl_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Strni",
-				name: "koda",
+				label: "{text} {name}",
+				name: "kodo",
 				openText: "Razširi"
 			},
 			collapsible: {
 				closeText: "Skrij",
+				label: "{text} {name}",
 				name: "lastnosti",
 				openText: "Prikaži"
 			},
@@ -8416,8 +9087,7 @@ var sl_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sq.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sq.js
 var sq_default = /*@__PURE__*/ defineLocale({
 	name: "Shqip",
 	code: "sq",
@@ -8435,20 +9105,30 @@ var sq_default = /*@__PURE__*/ defineLocale({
 			monthPicker: "Zgjedhësi i muajit",
 			nextMonth: "Muaji tjetër",
 			nextYear: "Viti tjetër",
-			prevMonth: "Muaji i kaluar",
-			prevYear: "Viti i kaluar",
+			prevMonth: "Muaji i mëparshëm",
+			prevYear: "Viti i mëparshëm",
 			yearPicker: "Zgjedhësi i vitit"
 		},
 		carousel: {
 			dots: "Zgjidh slajdin për të shfaqur",
 			goto: "Shko te slajdi {slide}",
 			next: "Tjetri",
-			prev: "Para",
+			prev: "I mëparshmi",
 			roledescription: "karusel",
 			slide: "slajd"
 		},
+		chatAttachment: {
+			uploading: "Po ngarkohet",
+			error: "Ngarkimi dështoi"
+		},
 		chatMessages: { autoScroll: "Lëviz poshtë" },
-		chatPrompt: { placeholder: "Shkruaj mesazhin tënd këtu…" },
+		chatPrompt: {
+			placeholder: "Shkruaj mesazhin tënd këtu…",
+			queue: "Mesazhe në radhë",
+			sendNow: "Dërgo tani",
+			edit: "Ndrysho",
+			remove: "Hiq"
+		},
 		chatPromptSubmit: {
 			label: "Dërgo mesazhin",
 			reload: "Provo përsëri",
@@ -8460,14 +9140,14 @@ var sq_default = /*@__PURE__*/ defineLocale({
 			thoughtFor: "Mendoi për {duration}"
 		},
 		colorMode: {
-			dark: "Errët",
-			light: "Ndritshëm",
+			dark: "I errët",
+			light: "I ndritshëm",
 			switchToDark: "Kalo në modalitetin e errët",
 			switchToLight: "Kalo në modalitetin e ndritshëm",
 			system: "Sistem"
 		},
 		commandPalette: {
-			back: "Pas",
+			back: "Prapa",
 			close: "Mbyll",
 			noData: "Nuk ka të dhëna",
 			noMatch: "Nuk ka të dhëna që përputhen",
@@ -8496,6 +9176,9 @@ var sq_default = /*@__PURE__*/ defineLocale({
 			open: "Hap panelin anësor"
 		},
 		drawer: { close: "Mbyll" },
+		editorEmojiMenu: { label: "Emoji" },
+		editorMentionMenu: { label: "Përmendje" },
+		editorSuggestionMenu: { label: "Sugjerime" },
 		error: { clear: "Kthehu në kryefaqe" },
 		fileUpload: { removeFile: "Hiq {filename}" },
 		header: {
@@ -8550,11 +9233,13 @@ var sq_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Palos",
-				name: "kodi",
+				label: "{text} {name}",
+				name: "kodin",
 				openText: "Zgjero"
 			},
 			collapsible: {
 				closeText: "Fshih",
+				label: "{text} {name}",
 				name: "vetitë",
 				openText: "Shfaq"
 			},
@@ -8591,8 +9276,385 @@ var sq_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sv.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sr.js
+var sr_default = /*@__PURE__*/ defineLocale({
+	name: "Српски",
+	code: "sr",
+	messages: {
+		alert: { close: "Затвори" },
+		authForm: {
+			hidePassword: "Сакриј лозинку",
+			showPassword: "Прикажи лозинку",
+			submit: "Настави"
+		},
+		banner: { close: "Затвори" },
+		breadcrumb: { label: "навигациона путања" },
+		calendar: {
+			label: "Датум догађаја",
+			monthPicker: "Избор месеца",
+			nextMonth: "Следећи месец",
+			nextYear: "Следећа година",
+			prevMonth: "Претходни месец",
+			prevYear: "Претходна година",
+			yearPicker: "Избор године"
+		},
+		carousel: {
+			dots: "Изабери слајд за приказ",
+			goto: "Иди на слајд {slide}",
+			next: "Следећи",
+			prev: "Претходни",
+			roledescription: "карусел",
+			slide: "слајд"
+		},
+		chatAttachment: {
+			uploading: "Отпремање",
+			error: "Отпремање није успело"
+		},
+		chatMessages: { autoScroll: "Помери на дно" },
+		chatPrompt: {
+			placeholder: "Унеси поруку овде…",
+			queue: "Поруке на чекању",
+			sendNow: "Пошаљи одмах",
+			edit: "Измени",
+			remove: "Уклони"
+		},
+		chatPromptSubmit: {
+			label: "Пошаљи упит",
+			reload: "Покушај поново",
+			stop: "Заустави генерисање"
+		},
+		colorMode: {
+			dark: "Тамно",
+			light: "Светло",
+			switchToDark: "Пребаци на тамни режим",
+			switchToLight: "Пребаци на светли режим",
+			system: "Систем"
+		},
+		commandPalette: {
+			back: "Назад",
+			close: "Затвори",
+			noData: "Нема података",
+			noMatch: "Нема одговарајућих података",
+			placeholder: "Унеси команду или претражи…",
+			results: "Резултати"
+		},
+		contentSearch: {
+			links: "Линкови",
+			search: "Резултати",
+			theme: "Тема"
+		},
+		contentSearchButton: { label: "Претражи…" },
+		contentToc: { title: "На овој страници" },
+		dropdownMenu: {
+			noMatch: "Нема одговарајућих података",
+			search: "Претражи…"
+		},
+		dashboardSearch: { theme: "Тема" },
+		dashboardSearchButton: { label: "Претражи…" },
+		dashboardSidebarCollapse: {
+			collapse: "Скупи бочну траку",
+			expand: "Прошири бочну траку"
+		},
+		dashboardSidebarToggle: {
+			close: "Затвори бочну траку",
+			open: "Отвори бочну траку"
+		},
+		drawer: { close: "Затвори" },
+		editorEmojiMenu: { label: "Емоџији" },
+		editorMentionMenu: { label: "Помињања" },
+		editorSuggestionMenu: { label: "Предлози" },
+		error: { clear: "Назад на почетну" },
+		fileUpload: { removeFile: "Уклони {filename}" },
+		header: {
+			close: "Затвори мени",
+			open: "Отвори мени"
+		},
+		inputDate: {
+			day: "дан",
+			dayPeriod: "пре подне/по подне",
+			era: "ера",
+			hour: "сат",
+			minute: "минут",
+			month: "месец",
+			second: "секунд",
+			timeZoneName: "временска зона",
+			year: "година"
+		},
+		inputMenu: {
+			create: "Креирај \"{label}\"",
+			noData: "Нема података",
+			noMatch: "Нема одговарајућих података",
+			trigger: "Прикажи опције"
+		},
+		inputNumber: {
+			decrement: "Смањи",
+			increment: "Повећај",
+			roledescription: "нумеричко поље"
+		},
+		inputRating: { rate: "Оцени {value} од {length}" },
+		inputTime: {
+			dayPeriod: "пре подне/по подне",
+			hour: "сат",
+			minute: "минут",
+			second: "секунд",
+			timeZoneName: "временска зона"
+		},
+		listbox: {
+			noData: "Нема података",
+			noMatch: "Нема одговарајућих података",
+			search: "Претражи…"
+		},
+		modal: { close: "Затвори" },
+		pagination: {
+			first: "Прва страница",
+			last: "Последња страница",
+			next: "Следећа страница",
+			page: "Страница {page}",
+			prev: "Претходна страница"
+		},
+		pinInput: { input: "ПИН поље {index} од {length}" },
+		pricingTable: { caption: "Поређење ценовних планова" },
+		prose: {
+			codeCollapse: {
+				closeText: "Скупи",
+				label: "{text} {name}",
+				name: "код",
+				openText: "Прошири"
+			},
+			collapsible: {
+				closeText: "Сакриј",
+				label: "{text} {name}",
+				name: "својства",
+				openText: "Прикажи"
+			},
+			pre: { copy: "Копирај код у привремену меморију" },
+			prompt: {
+				copy: "Копирај упит",
+				openIn: "Отвори у {name}"
+			}
+		},
+		chatReasoning: {
+			thinking: "Размишљам…",
+			thought: "Размишљање",
+			thoughtFor: "Размишљање: {duration}"
+		},
+		sidebar: {
+			close: "Затвори",
+			toggle: "Прикажи/сакриј"
+		},
+		selectMenu: {
+			create: "Креирај \"{label}\"",
+			noData: "Нема података",
+			noMatch: "Нема одговарајућих података",
+			search: "Претражи…"
+		},
+		skeleton: { label: "учитавање" },
+		slideover: { close: "Затвори" },
+		slider: {
+			max: "Максимум",
+			min: "Минимум",
+			thumb: "Клизач",
+			value: "Вредност {index} од {total}"
+		},
+		stepper: { label: "напредак" },
+		table: { noData: "Нема података" },
+		toast: { close: "Затвори" },
+		toaster: {
+			label: "Обавештење",
+			viewport: "Обавештења ({hotkey})"
+		}
+	}
+});
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sr_latn.js
+var sr_latn_default = /*@__PURE__*/ defineLocale({
+	name: "Srpski (latinica)",
+	code: "sr-Latn",
+	messages: {
+		alert: { close: "Zatvori" },
+		authForm: {
+			hidePassword: "Sakrij lozinku",
+			showPassword: "Prikaži lozinku",
+			submit: "Nastavi"
+		},
+		banner: { close: "Zatvori" },
+		breadcrumb: { label: "navigaciona putanja" },
+		calendar: {
+			label: "Datum događaja",
+			monthPicker: "Izbor meseca",
+			nextMonth: "Sledeći mesec",
+			nextYear: "Sledeća godina",
+			prevMonth: "Prethodni mesec",
+			prevYear: "Prethodna godina",
+			yearPicker: "Izbor godine"
+		},
+		carousel: {
+			dots: "Izaberi slajd za prikaz",
+			goto: "Idi na slajd {slide}",
+			next: "Sledeći",
+			prev: "Prethodni",
+			roledescription: "karusel",
+			slide: "slajd"
+		},
+		chatAttachment: {
+			uploading: "Otpremanje",
+			error: "Otpremanje nije uspelo"
+		},
+		chatMessages: { autoScroll: "Pomeri na dno" },
+		chatPrompt: {
+			placeholder: "Unesi poruku ovde…",
+			queue: "Poruke na čekanju",
+			sendNow: "Pošalji odmah",
+			edit: "Izmeni",
+			remove: "Ukloni"
+		},
+		chatPromptSubmit: {
+			label: "Pošalji upit",
+			reload: "Pokušaj ponovo",
+			stop: "Zaustavi generisanje"
+		},
+		colorMode: {
+			dark: "Tamno",
+			light: "Svetlo",
+			switchToDark: "Prebaci na tamni režim",
+			switchToLight: "Prebaci na svetli režim",
+			system: "Sistem"
+		},
+		commandPalette: {
+			back: "Nazad",
+			close: "Zatvori",
+			noData: "Nema podataka",
+			noMatch: "Nema odgovarajućih podataka",
+			placeholder: "Unesi komandu ili pretraži…",
+			results: "Rezultati"
+		},
+		contentSearch: {
+			links: "Linkovi",
+			search: "Rezultati",
+			theme: "Tema"
+		},
+		contentSearchButton: { label: "Pretraži…" },
+		contentToc: { title: "Na ovoj stranici" },
+		dropdownMenu: {
+			noMatch: "Nema odgovarajućih podataka",
+			search: "Pretraži…"
+		},
+		dashboardSearch: { theme: "Tema" },
+		dashboardSearchButton: { label: "Pretraži…" },
+		dashboardSidebarCollapse: {
+			collapse: "Skupi bočnu traku",
+			expand: "Proširi bočnu traku"
+		},
+		dashboardSidebarToggle: {
+			close: "Zatvori bočnu traku",
+			open: "Otvori bočnu traku"
+		},
+		drawer: { close: "Zatvori" },
+		editorEmojiMenu: { label: "Emodžiji" },
+		editorMentionMenu: { label: "Pominjanja" },
+		editorSuggestionMenu: { label: "Predlozi" },
+		error: { clear: "Nazad na početnu" },
+		fileUpload: { removeFile: "Ukloni {filename}" },
+		header: {
+			close: "Zatvori meni",
+			open: "Otvori meni"
+		},
+		inputDate: {
+			day: "dan",
+			dayPeriod: "pre podne/po podne",
+			era: "era",
+			hour: "sat",
+			minute: "minut",
+			month: "mesec",
+			second: "sekund",
+			timeZoneName: "vremenska zona",
+			year: "godina"
+		},
+		inputMenu: {
+			create: "Kreiraj \"{label}\"",
+			noData: "Nema podataka",
+			noMatch: "Nema odgovarajućih podataka",
+			trigger: "Prikaži opcije"
+		},
+		inputNumber: {
+			decrement: "Smanji",
+			increment: "Povećaj",
+			roledescription: "numeričko polje"
+		},
+		inputRating: { rate: "Oceni {value} od {length}" },
+		inputTime: {
+			dayPeriod: "pre podne/po podne",
+			hour: "sat",
+			minute: "minut",
+			second: "sekund",
+			timeZoneName: "vremenska zona"
+		},
+		listbox: {
+			noData: "Nema podataka",
+			noMatch: "Nema odgovarajućih podataka",
+			search: "Pretraži…"
+		},
+		modal: { close: "Zatvori" },
+		pagination: {
+			first: "Prva stranica",
+			last: "Poslednja stranica",
+			next: "Sledeća stranica",
+			page: "Stranica {page}",
+			prev: "Prethodna stranica"
+		},
+		pinInput: { input: "PIN polje {index} od {length}" },
+		pricingTable: { caption: "Poređenje cenovnih planova" },
+		prose: {
+			codeCollapse: {
+				closeText: "Skupi",
+				label: "{text} {name}",
+				name: "kod",
+				openText: "Proširi"
+			},
+			collapsible: {
+				closeText: "Sakrij",
+				label: "{text} {name}",
+				name: "svojstva",
+				openText: "Prikaži"
+			},
+			pre: { copy: "Kopiraj kod u privremenu memoriju" },
+			prompt: {
+				copy: "Kopiraj upit",
+				openIn: "Otvori u {name}"
+			}
+		},
+		chatReasoning: {
+			thinking: "Razmišljam…",
+			thought: "Razmišljanje",
+			thoughtFor: "Razmišljanje: {duration}"
+		},
+		sidebar: {
+			close: "Zatvori",
+			toggle: "Prikaži/sakrij"
+		},
+		selectMenu: {
+			create: "Kreiraj \"{label}\"",
+			noData: "Nema podataka",
+			noMatch: "Nema odgovarajućih podataka",
+			search: "Pretraži…"
+		},
+		skeleton: { label: "učitavanje" },
+		slideover: { close: "Zatvori" },
+		slider: {
+			max: "Maksimum",
+			min: "Minimum",
+			thumb: "Klizač",
+			value: "Vrednost {index} od {total}"
+		},
+		stepper: { label: "napredak" },
+		table: { noData: "Nema podataka" },
+		toast: { close: "Zatvori" },
+		toaster: {
+			label: "Obaveštenje",
+			viewport: "Obaveštenja ({hotkey})"
+		}
+	}
+});
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/sv.js
 var sv_default = /*@__PURE__*/ defineLocale({
 	name: "Svenska",
 	code: "sv",
@@ -8616,14 +9678,24 @@ var sv_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Välj bild att visa",
-			goto: "Gå till {slide}",
+			goto: "Gå till bild {slide}",
 			next: "Nästa",
 			prev: "Föregående",
 			roledescription: "karusell",
 			slide: "bild"
 		},
+		chatAttachment: {
+			uploading: "Laddar upp",
+			error: "Uppladdningen misslyckades"
+		},
 		chatMessages: { autoScroll: "Scrolla längst ned" },
-		chatPrompt: { placeholder: "Skriv ditt meddelande här…" },
+		chatPrompt: {
+			placeholder: "Skriv ditt meddelande här…",
+			queue: "Meddelanden i kö",
+			sendNow: "Skicka nu",
+			edit: "Redigera",
+			remove: "Ta bort"
+		},
 		chatPromptSubmit: {
 			label: "Skicka",
 			reload: "Försök igen",
@@ -8671,6 +9743,9 @@ var sv_default = /*@__PURE__*/ defineLocale({
 			open: "Öppna sidofältet"
 		},
 		drawer: { close: "Stäng" },
+		editorEmojiMenu: { label: "Emojier" },
+		editorMentionMenu: { label: "Omnämnanden" },
+		editorSuggestionMenu: { label: "Förslag" },
 		error: { clear: "Tillbaka till startsidan" },
 		fileUpload: { removeFile: "Ta bort {filename}" },
 		header: {
@@ -8721,15 +9796,17 @@ var sv_default = /*@__PURE__*/ defineLocale({
 			prev: "Föregående sida"
 		},
 		pinInput: { input: "PIN-kod, tecken {index} av {length}" },
-		pricingTable: { caption: "Prisplanering" },
+		pricingTable: { caption: "Jämförelse av prisplaner" },
 		prose: {
 			codeCollapse: {
 				closeText: "Minimera",
+				label: "{text} {name}",
 				name: "kod",
 				openText: "Expandera"
 			},
 			collapsible: {
 				closeText: "Dölj",
+				label: "{text} {name}",
 				name: "egenskaper",
 				openText: "Visa"
 			},
@@ -8766,8 +9843,7 @@ var sv_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/tg.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/tg.js
 var tg_default = /*@__PURE__*/ defineLocale({
 	name: "Тоҷикӣ",
 	code: "tg",
@@ -8778,7 +9854,7 @@ var tg_default = /*@__PURE__*/ defineLocale({
 			showPassword: "Намоиши парол",
 			submit: "Идома додан"
 		},
-		banner: { close: "Пӯшидан" },
+		banner: { close: "Бастан" },
 		breadcrumb: { label: "занҷираи навигатсия" },
 		calendar: {
 			label: "Санаи чорабинӣ",
@@ -8791,14 +9867,24 @@ var tg_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Слайдро барои намоиш интихоб кунед",
-			goto: "Ба слайди {slide} гузаред",
+			goto: "Гузаштан ба слайди {slide}",
 			next: "Баъдӣ",
 			prev: "Қаблӣ",
 			roledescription: "карусел",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Боргузорӣ",
+			error: "Боргузорӣ ноком шуд"
+		},
 		chatMessages: { autoScroll: "Ба поён ҳаракат додан" },
-		chatPrompt: { placeholder: "Пайём ворид кунед…" },
+		chatPrompt: {
+			placeholder: "Паём ворид кунед…",
+			queue: "Паёмҳо дар навбат",
+			sendNow: "Ҳозир фиристодан",
+			edit: "Таҳрир",
+			remove: "Хориҷ кардан"
+		},
 		chatPromptSubmit: {
 			label: "Фиристодан",
 			reload: "Аз нав кӯшиш кардан",
@@ -8829,14 +9915,14 @@ var tg_default = /*@__PURE__*/ defineLocale({
 			search: "Натиҷаҳо",
 			theme: "Мавзӯъ"
 		},
-		contentSearchButton: { label: "Ҷустуҷӯ" },
+		contentSearchButton: { label: "Ҷустуҷӯ…" },
 		contentToc: { title: "Мундариҷа" },
 		dropdownMenu: {
 			noMatch: "Маълумоти мувофиқ ёфт нашуд",
 			search: "Ҷустуҷӯ…"
 		},
 		dashboardSearch: { theme: "Мавзӯъ" },
-		dashboardSearchButton: { label: "Ҷустуҷӯ" },
+		dashboardSearchButton: { label: "Ҷустуҷӯ…" },
 		dashboardSidebarCollapse: {
 			collapse: "Кам кардан",
 			expand: "Васеъ кардан"
@@ -8846,8 +9932,11 @@ var tg_default = /*@__PURE__*/ defineLocale({
 			open: "Кушодан"
 		},
 		drawer: { close: "Бастан" },
-		error: { clear: "Тоза кардан" },
-		fileUpload: { removeFile: "{filename}-ро хориҷ кунед" },
+		editorEmojiMenu: { label: "Эмодзиҳо" },
+		editorMentionMenu: { label: "Зикрҳо" },
+		editorSuggestionMenu: { label: "Пешниҳодҳо" },
+		error: { clear: "Бозгашт ба саҳифаи асосӣ" },
+		fileUpload: { removeFile: "Хориҷ кардани {filename}" },
 		header: {
 			close: "Пӯшидан",
 			open: "Кушодан"
@@ -8864,7 +9953,7 @@ var tg_default = /*@__PURE__*/ defineLocale({
 			year: "сол"
 		},
 		inputMenu: {
-			create: "\"{label}\" созед",
+			create: "Сохтани \"{label}\"",
 			noData: "Маълумот нест",
 			noMatch: "Маълумоти мувофиқ ёфт нашуд",
 			trigger: "Нишон додани имконот"
@@ -8899,14 +9988,16 @@ var tg_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Ҷадвали нархҳо" },
 		prose: {
 			codeCollapse: {
-				closeText: "Кам кардан",
-				name: "код",
-				openText: "Васеъ кардан"
+				closeText: "кам кардан",
+				label: "{name} {text}",
+				name: "Кодро",
+				openText: "васеъ кардан"
 			},
 			collapsible: {
-				closeText: "Пинҳон кардан",
-				name: "хусусиятҳо",
-				openText: "Намоиш додан"
+				closeText: "пинҳон кардан",
+				label: "{name} {text}",
+				name: "Хусусиятҳоро",
+				openText: "намоиш додан"
 			},
 			pre: { copy: "Нусха бардоштан" },
 			prompt: {
@@ -8916,10 +10007,10 @@ var tg_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Бастан",
-			toggle: "Иваз кардан"
+			toggle: "Кушодан/бастан"
 		},
 		selectMenu: {
-			create: "\"{label}\" созед",
+			create: "Сохтани \"{label}\"",
 			noData: "Маълумот нест",
 			noMatch: "Маълумоти мувофиқ ёфт нашуд",
 			search: "Ҷустуҷӯ…"
@@ -8941,8 +10032,7 @@ var tg_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/th.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/th.js
 var th_default = /*@__PURE__*/ defineLocale({
 	name: "ไทย",
 	code: "th",
@@ -8966,14 +10056,24 @@ var th_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "เลือกสไลด์ที่จะแสดง",
-			goto: "ไปที่ {slide}",
+			goto: "ไปที่สไลด์ {slide}",
 			next: "ถัดไป",
 			prev: "ย้อนกลับ",
 			roledescription: "ภาพหมุนเวียน",
 			slide: "สไลด์"
 		},
+		chatAttachment: {
+			uploading: "กำลังอัปโหลด",
+			error: "อัปโหลดไม่สำเร็จ"
+		},
 		chatMessages: { autoScroll: "เลื่อนลงล่างสุด" },
-		chatPrompt: { placeholder: "กรุณาป้อนข้อความของคุณที่นี่…" },
+		chatPrompt: {
+			placeholder: "กรุณาป้อนข้อความของคุณที่นี่…",
+			queue: "ข้อความที่รอคิว",
+			sendNow: "ส่งเลย",
+			edit: "แก้ไข",
+			remove: "ลบ"
+		},
 		chatPromptSubmit: {
 			label: "ส่ง",
 			reload: "ลองอีกครั้ง",
@@ -9016,6 +10116,9 @@ var th_default = /*@__PURE__*/ defineLocale({
 			open: "เปิดแถบด้านข้าง"
 		},
 		drawer: { close: "ปิด" },
+		editorEmojiMenu: { label: "อีโมจิ" },
+		editorMentionMenu: { label: "การกล่าวถึง" },
+		editorSuggestionMenu: { label: "คำแนะนำ" },
 		error: { clear: "กลับไปยังหน้าหลัก" },
 		fileUpload: { removeFile: "ลบ {filename}" },
 		header: {
@@ -9070,11 +10173,13 @@ var th_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "ย่อ",
+				label: "{text} {name}",
 				name: "โค้ด",
 				openText: "ขยาย"
 			},
 			collapsible: {
 				closeText: "ซ่อน",
+				label: "{text} {name}",
 				name: "คุณสมบัติ",
 				openText: "แสดง"
 			},
@@ -9116,8 +10221,7 @@ var th_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/tr.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/tr.js
 var tr_default = /*@__PURE__*/ defineLocale({
 	name: "Türkçe",
 	code: "tr",
@@ -9147,8 +10251,18 @@ var tr_default = /*@__PURE__*/ defineLocale({
 			roledescription: "karusel",
 			slide: "slayt"
 		},
+		chatAttachment: {
+			uploading: "Yükleniyor",
+			error: "Yükleme başarısız"
+		},
 		chatMessages: { autoScroll: "Aşağı kaydır" },
-		chatPrompt: { placeholder: "Buraya mesajınızı yazın…" },
+		chatPrompt: {
+			placeholder: "Buraya mesajınızı yazın…",
+			queue: "Sıradaki mesajlar",
+			sendNow: "Şimdi gönder",
+			edit: "Düzenle",
+			remove: "Kaldır"
+		},
 		chatPromptSubmit: {
 			label: "Gönder",
 			reload: "Tekrar dene",
@@ -9196,6 +10310,9 @@ var tr_default = /*@__PURE__*/ defineLocale({
 			open: "Kenar çubuğunu aç"
 		},
 		drawer: { close: "Kapat" },
+		editorEmojiMenu: { label: "Emojiler" },
+		editorMentionMenu: { label: "Bahsetmeler" },
+		editorSuggestionMenu: { label: "Öneriler" },
 		error: { clear: "Ana sayfaya dön" },
 		fileUpload: { removeFile: "{filename} kaldır" },
 		header: {
@@ -9249,14 +10366,16 @@ var tr_default = /*@__PURE__*/ defineLocale({
 		pricingTable: { caption: "Fiyat planlarını karşılaştır" },
 		prose: {
 			codeCollapse: {
-				closeText: "Daralt",
-				name: "kod",
-				openText: "Genişlet"
+				closeText: "daralt",
+				label: "{name} {text}",
+				name: "Kodu",
+				openText: "genişlet"
 			},
 			collapsible: {
-				closeText: "Gizle",
-				name: "özellikler",
-				openText: "Göster"
+				closeText: "gizle",
+				label: "{name} {text}",
+				name: "Özellikleri",
+				openText: "göster"
 			},
 			pre: { copy: "Kodu panoya kopyala" },
 			prompt: {
@@ -9266,7 +10385,7 @@ var tr_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Kapat",
-			toggle: "Değiştir"
+			toggle: "Aç/kapat"
 		},
 		selectMenu: {
 			create: "\"{label}\" oluştur",
@@ -9291,8 +10410,7 @@ var tr_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ug_cn.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ug_cn.js
 var ug_cn_default = /*@__PURE__*/ defineLocale({
 	name: "ئۇيغۇرچە",
 	code: "ug-CN",
@@ -9317,14 +10435,24 @@ var ug_cn_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "كۆرسىتىدىغان سلايدنى تاللاڭ",
-			goto: "{slide}-بەتكە ئاتلاش",
-			next: "كېيىنكى بەت",
-			prev: "ئالدىنقى بەت",
+			goto: "{slide}-سلايدقا ئاتلاش",
+			next: "كېيىنكى",
+			prev: "ئالدىنقى",
 			roledescription: "ئايلانما كۆرسەتكۈچ",
 			slide: "سلايد"
 		},
+		chatAttachment: {
+			uploading: "يۈكلەۋاتىدۇ",
+			error: "يۈكلەش مەغلۇپ بولدى"
+		},
 		chatMessages: { autoScroll: "ئاستىغا سۈرۈش" },
-		chatPrompt: { placeholder: "خەت كىرگۈزۈڭ…" },
+		chatPrompt: {
+			placeholder: "خەت كىرگۈزۈڭ…",
+			queue: "ئۆچىرەتتىكى ئۇچۇرلار",
+			sendNow: "ھازىرلا يوللاش",
+			edit: "تەھرىرلەش",
+			remove: "چىقىرىۋېتىش"
+		},
 		chatPromptSubmit: {
 			label: "يوللاش",
 			reload: "قايتا سىناش",
@@ -9355,14 +10483,14 @@ var ug_cn_default = /*@__PURE__*/ defineLocale({
 			search: "نەتىجىلەر",
 			theme: "تېما"
 		},
-		contentSearchButton: { label: "ئىزدەش" },
+		contentSearchButton: { label: "ئىزدەش…" },
 		contentToc: { title: "مەزمۇن" },
 		dropdownMenu: {
 			noMatch: "ماس كېلىدىغان سانلىق مەلۇمات يوق",
 			search: "ئىزدەش…"
 		},
 		dashboardSearch: { theme: "تېما" },
-		dashboardSearchButton: { label: "ئىزدەش" },
+		dashboardSearchButton: { label: "ئىزدەش…" },
 		dashboardSidebarCollapse: {
 			collapse: "تارايتىش",
 			expand: "كېڭەيتىش"
@@ -9372,8 +10500,11 @@ var ug_cn_default = /*@__PURE__*/ defineLocale({
 			open: "ئېچىش"
 		},
 		drawer: { close: "تاقاش" },
-		error: { clear: "تازىلاش" },
-		fileUpload: { removeFile: "{filename} ئۆچۈرۈش" },
+		editorEmojiMenu: { label: "ئىموجىلار" },
+		editorMentionMenu: { label: "تىلغا ئېلىشلار" },
+		editorSuggestionMenu: { label: "تەكلىپلەر" },
+		error: { clear: "باش بەتكە قايتىش" },
+		fileUpload: { removeFile: "{filename} نى ئۆچۈرۈش" },
 		header: {
 			close: "تاقاش",
 			open: "ئېچىش"
@@ -9426,12 +10557,14 @@ var ug_cn_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "تارايتىش",
-				name: "كود",
+				label: "{name} {text}",
+				name: "كودنى",
 				openText: "كېڭەيتىش"
 			},
 			collapsible: {
 				closeText: "يوشۇرۇش",
-				name: "خاسلىقلار",
+				label: "{name} {text}",
+				name: "خاسلىقلارنى",
 				openText: "كۆرسىتىش"
 			},
 			pre: { copy: "كۆچۈرۈش" },
@@ -9467,8 +10600,7 @@ var ug_cn_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/uk.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/uk.js
 var uk_default = /*@__PURE__*/ defineLocale({
 	name: "Українська",
 	code: "uk",
@@ -9492,14 +10624,24 @@ var uk_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Виберіть слайд для відображення",
-			goto: "Перейти до {slide}",
+			goto: "Перейти до слайда {slide}",
 			next: "Далі",
 			prev: "Назад",
 			roledescription: "карусель",
 			slide: "слайд"
 		},
+		chatAttachment: {
+			uploading: "Завантаження",
+			error: "Не вдалося завантажити"
+		},
 		chatMessages: { autoScroll: "Прокрутити вниз" },
-		chatPrompt: { placeholder: "Введіть ваше повідомлення тут…" },
+		chatPrompt: {
+			placeholder: "Введіть ваше повідомлення тут…",
+			queue: "Повідомлення в черзі",
+			sendNow: "Надіслати зараз",
+			edit: "Редагувати",
+			remove: "Видалити"
+		},
 		chatPromptSubmit: {
 			label: "Відправити",
 			reload: "Повторити",
@@ -9547,6 +10689,9 @@ var uk_default = /*@__PURE__*/ defineLocale({
 			open: "Відкрити бічну панель"
 		},
 		drawer: { close: "Закрити" },
+		editorEmojiMenu: { label: "Емодзі" },
+		editorMentionMenu: { label: "Згадки" },
+		editorSuggestionMenu: { label: "Пропозиції" },
 		error: { clear: "Повернутися на головну" },
 		fileUpload: { removeFile: "Видалити {filename}" },
 		header: {
@@ -9597,15 +10742,17 @@ var uk_default = /*@__PURE__*/ defineLocale({
 			prev: "Попередня сторінка"
 		},
 		pinInput: { input: "PIN-код, символ {index} з {length}" },
-		pricingTable: { caption: "Порівняння планів цін" },
+		pricingTable: { caption: "Порівняння тарифних планів" },
 		prose: {
 			codeCollapse: {
 				closeText: "Згорнути",
+				label: "{text} {name}",
 				name: "код",
 				openText: "Розгорнути"
 			},
 			collapsible: {
 				closeText: "Сховати",
+				label: "{text} {name}",
 				name: "властивості",
 				openText: "Показати"
 			},
@@ -9617,7 +10764,7 @@ var uk_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Закрити",
-			toggle: "Перемикнути"
+			toggle: "Перемкнути"
 		},
 		selectMenu: {
 			create: "Створити \"{label}\"",
@@ -9642,8 +10789,7 @@ var uk_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ur.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/ur.js
 var ur_default = /*@__PURE__*/ defineLocale({
 	name: "اردو",
 	code: "ur",
@@ -9674,8 +10820,18 @@ var ur_default = /*@__PURE__*/ defineLocale({
 			roledescription: "کیروسل",
 			slide: "سلائیڈ"
 		},
+		chatAttachment: {
+			uploading: "اپ لوڈ ہو رہا ہے",
+			error: "اپ لوڈ ناکام ہو گیا"
+		},
 		chatMessages: { autoScroll: "نیچے سکرول کریں" },
-		chatPrompt: { placeholder: "یہاں اپنا پیغام لکھیں" },
+		chatPrompt: {
+			placeholder: "یہاں اپنا پیغام لکھیں…",
+			queue: "قطار میں پیغامات",
+			sendNow: "ابھی بھیجیں",
+			edit: "ترمیم کریں",
+			remove: "ہٹائیں"
+		},
 		chatPromptSubmit: {
 			label: "پیغام بھیجیں",
 			reload: "دوبارہ کوشش کریں",
@@ -9723,6 +10879,9 @@ var ur_default = /*@__PURE__*/ defineLocale({
 			open: "سائیڈ بار کھولیں"
 		},
 		drawer: { close: "بند کریں" },
+		editorEmojiMenu: { label: "ایموجیز" },
+		editorMentionMenu: { label: "تذکرے" },
+		editorSuggestionMenu: { label: "تجاویز" },
 		error: { clear: "ہوم پیج پر واپس جائیں" },
 		fileUpload: { removeFile: "{filename} ہٹائیں" },
 		header: {
@@ -9773,15 +10932,17 @@ var ur_default = /*@__PURE__*/ defineLocale({
 			prev: "پچھلا صفحہ"
 		},
 		pinInput: { input: "PIN کوڈ، {length} میں سے حرف {index}" },
-		pricingTable: { caption: "قیمت پلنز کی مقایسہ" },
+		pricingTable: { caption: "قیمت کے پلانز کا موازنہ" },
 		prose: {
 			codeCollapse: {
 				closeText: "سکیڑیں",
+				label: "{name} {text}",
 				name: "کوڈ",
 				openText: "پھیلائیں"
 			},
 			collapsible: {
 				closeText: "چھپائیں",
+				label: "{name} {text}",
 				name: "خصوصیات",
 				openText: "دکھائیں"
 			},
@@ -9818,8 +10979,7 @@ var ur_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/uz.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/uz.js
 var uz_default = /*@__PURE__*/ defineLocale({
 	name: "Oʻzbek",
 	code: "uz",
@@ -9827,7 +10987,7 @@ var uz_default = /*@__PURE__*/ defineLocale({
 		alert: { close: "Yopish" },
 		authForm: {
 			hidePassword: "Parolni yashirish",
-			showPassword: "Parolni ko'rsatish",
+			showPassword: "Parolni koʻrsatish",
 			submit: "Davom etish"
 		},
 		banner: { close: "Yopish" },
@@ -9843,29 +11003,39 @@ var uz_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Koʻrsatish uchun slaydni tanlang",
-			goto: "{slide}-slaydga o'tish",
+			goto: "{slide}-slaydga oʻtish",
 			next: "Oldinga",
 			prev: "Ortga",
 			roledescription: "karusel",
 			slide: "slayd"
 		},
-		chatMessages: { autoScroll: "Pastga aylantirish" },
-		chatPrompt: { placeholder: "Bu yerda savolingizni yozing…" },
+		chatAttachment: {
+			uploading: "Yuklanmoqda",
+			error: "Yuklab boʻlmadi"
+		},
+		chatMessages: { autoScroll: "Pastga oʻtish" },
+		chatPrompt: {
+			placeholder: "Bu yerda savolingizni yozing…",
+			queue: "Navbatdagi xabarlar",
+			sendNow: "Hozir yuborish",
+			edit: "Tahrirlash",
+			remove: "Oʻchirish"
+		},
 		chatPromptSubmit: {
-			label: "Jo'natish",
+			label: "Joʻnatish",
 			reload: "Qayta urinish",
-			stop: "Generatsiyani to'xtatish"
+			stop: "Generatsiyani toʻxtatish"
 		},
 		chatReasoning: {
-			thinking: "O'ylayapti…",
-			thought: "O'yladi",
-			thoughtFor: "{duration} o'yladi"
+			thinking: "Oʻylayapti…",
+			thought: "Oʻyladi",
+			thoughtFor: "{duration} davomida oʻyladi"
 		},
 		colorMode: {
-			dark: "Qorong'i",
-			light: "Yorug'",
-			switchToDark: "Qorong'i rejimga o'tish",
-			switchToLight: "Yorug' rejimga o'tish",
+			dark: "Qorongʻi",
+			light: "Yorugʻ",
+			switchToDark: "Qorongʻi rejimga oʻtish",
+			switchToLight: "Yorugʻ rejimga oʻtish",
 			system: "Tizim"
 		},
 		commandPalette: {
@@ -9890,7 +11060,7 @@ var uz_default = /*@__PURE__*/ defineLocale({
 		dashboardSearch: { theme: "Mavzu" },
 		dashboardSearchButton: { label: "Qidirish…" },
 		dashboardSidebarCollapse: {
-			collapse: "Yon panelni yig'ish",
+			collapse: "Yon panelni yigʻish",
 			expand: "Yon panelni kengaytirish"
 		},
 		dashboardSidebarToggle: {
@@ -9898,6 +11068,9 @@ var uz_default = /*@__PURE__*/ defineLocale({
 			open: "Yon panelni ochish"
 		},
 		drawer: { close: "Yopish" },
+		editorEmojiMenu: { label: "Emojilar" },
+		editorMentionMenu: { label: "Tilga olishlar" },
+		editorSuggestionMenu: { label: "Takliflar" },
 		error: { clear: "Bosh sahifaga qaytish" },
 		fileUpload: { removeFile: "{filename}ni oʻchirish" },
 		header: {
@@ -9922,11 +11095,11 @@ var uz_default = /*@__PURE__*/ defineLocale({
 			trigger: "Variantlarni koʻrsatish"
 		},
 		inputNumber: {
-			decrement: "Ayirish",
-			increment: "Qoʻshish",
+			decrement: "Kamaytirish",
+			increment: "Oshirish",
 			roledescription: "raqamli maydon"
 		},
-		inputRating: { rate: "{length} dan {value} baho qoʻyish" },
+		inputRating: { rate: "{length} balldan {value} baho qoʻyish" },
 		inputTime: {
 			dayPeriod: "AM/PM",
 			hour: "soat",
@@ -9948,21 +11121,23 @@ var uz_default = /*@__PURE__*/ defineLocale({
 			prev: "Oldingi sahifa"
 		},
 		pinInput: { input: "PIN-kod, {index}-belgi, jami {length}" },
-		pricingTable: { caption: "Narx planlarini taqqoslash" },
+		pricingTable: { caption: "Tarif rejalarini taqqoslash" },
 		prose: {
 			codeCollapse: {
-				closeText: "Yig'ish",
-				name: "kod",
-				openText: "Kengaytirish"
+				closeText: "yigʻish",
+				label: "{name} {text}",
+				name: "Kodni",
+				openText: "kengaytirish"
 			},
 			collapsible: {
-				closeText: "Yashirish",
-				name: "xususiyatlar",
-				openText: "Ko'rsatish"
+				closeText: "yashirish",
+				label: "{name} {text}",
+				name: "Xususiyatlarni",
+				openText: "koʻrsatish"
 			},
-			pre: { copy: "Koddan buferga nusxa olish" },
+			pre: { copy: "Kodni buferga nusxalash" },
 			prompt: {
-				copy: "So'rovni nusxalash",
+				copy: "Soʻrovni nusxalash",
 				openIn: "{name}da ochish"
 			}
 		},
@@ -9993,8 +11168,7 @@ var uz_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/vi.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/vi.js
 var vi_default = /*@__PURE__*/ defineLocale({
 	name: "Tiếng Việt",
 	code: "vi",
@@ -10018,14 +11192,24 @@ var vi_default = /*@__PURE__*/ defineLocale({
 		},
 		carousel: {
 			dots: "Chọn slide để hiển thị",
-			goto: "Đi tới ô {slide}",
+			goto: "Đi tới slide {slide}",
 			next: "Sau",
 			prev: "Trước",
 			roledescription: "băng chuyền",
 			slide: "slide"
 		},
+		chatAttachment: {
+			uploading: "Đang tải lên",
+			error: "Tải lên thất bại"
+		},
 		chatMessages: { autoScroll: "Cuộn xuống dưới" },
-		chatPrompt: { placeholder: "Nhập tin nhắn của bạn ở đây…" },
+		chatPrompt: {
+			placeholder: "Nhập tin nhắn của bạn ở đây…",
+			queue: "Tin nhắn trong hàng đợi",
+			sendNow: "Gửi ngay",
+			edit: "Chỉnh sửa",
+			remove: "Xóa"
+		},
 		chatPromptSubmit: {
 			label: "Gửi",
 			reload: "Thử lại",
@@ -10073,6 +11257,9 @@ var vi_default = /*@__PURE__*/ defineLocale({
 			open: "Mở thanh bên"
 		},
 		drawer: { close: "Đóng" },
+		editorEmojiMenu: { label: "Biểu tượng cảm xúc" },
+		editorMentionMenu: { label: "Đề cập" },
+		editorSuggestionMenu: { label: "Gợi ý" },
 		error: { clear: "Quay lại trang chủ" },
 		fileUpload: { removeFile: "Xóa {filename}" },
 		header: {
@@ -10123,15 +11310,17 @@ var vi_default = /*@__PURE__*/ defineLocale({
 			prev: "Trang trước"
 		},
 		pinInput: { input: "mã PIN, ký tự {index} trên {length}" },
-		pricingTable: { caption: "So sánh các kế hoạch giá" },
+		pricingTable: { caption: "So sánh các gói giá" },
 		prose: {
 			codeCollapse: {
 				closeText: "Thu gọn",
+				label: "{text} {name}",
 				name: "mã",
 				openText: "Mở rộng"
 			},
 			collapsible: {
 				closeText: "Ẩn",
+				label: "{text} {name}",
 				name: "thuộc tính",
 				openText: "Hiển thị"
 			},
@@ -10143,7 +11332,7 @@ var vi_default = /*@__PURE__*/ defineLocale({
 		},
 		sidebar: {
 			close: "Đóng",
-			toggle: "Chuyển đổi"
+			toggle: "Mở/đóng"
 		},
 		selectMenu: {
 			create: "Tạo \"{label}\"",
@@ -10168,8 +11357,7 @@ var vi_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/zh_cn.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/zh_cn.js
 var zh_cn_default = /*@__PURE__*/ defineLocale({
 	name: "简体中文",
 	code: "zh-CN",
@@ -10186,21 +11374,31 @@ var zh_cn_default = /*@__PURE__*/ defineLocale({
 			label: "事件日期",
 			monthPicker: "月份选择器",
 			nextMonth: "下个月",
-			nextYear: "明年",
+			nextYear: "下一年",
 			prevMonth: "上个月",
-			prevYear: "去年",
+			prevYear: "上一年",
 			yearPicker: "年份选择器"
 		},
 		carousel: {
 			dots: "选择要显示的幻灯片",
-			goto: "跳转到第 {slide} 页",
-			next: "下一页",
-			prev: "上一页",
+			goto: "跳转到第 {slide} 张幻灯片",
+			next: "下一张",
+			prev: "上一张",
 			roledescription: "轮播",
 			slide: "幻灯片"
 		},
+		chatAttachment: {
+			uploading: "正在上传",
+			error: "上传失败"
+		},
 		chatMessages: { autoScroll: "滚动到底部" },
-		chatPrompt: { placeholder: "在这里输入你的消息…" },
+		chatPrompt: {
+			placeholder: "在这里输入你的消息…",
+			queue: "排队中的消息",
+			sendNow: "立即发送",
+			edit: "编辑",
+			remove: "移除"
+		},
 		chatPromptSubmit: {
 			label: "发送",
 			reload: "重试",
@@ -10248,6 +11446,9 @@ var zh_cn_default = /*@__PURE__*/ defineLocale({
 			open: "打开侧边栏"
 		},
 		drawer: { close: "关闭" },
+		editorEmojiMenu: { label: "表情符号" },
+		editorMentionMenu: { label: "提及" },
+		editorSuggestionMenu: { label: "建议" },
 		error: { clear: "返回首页" },
 		fileUpload: { removeFile: "删除 {filename}" },
 		header: {
@@ -10298,15 +11499,17 @@ var zh_cn_default = /*@__PURE__*/ defineLocale({
 			prev: "上一页"
 		},
 		pinInput: { input: "PIN 码，第 {index} 位，共 {length} 位" },
-		pricingTable: { caption: "价格计划比较" },
+		pricingTable: { caption: "价格方案比较" },
 		prose: {
 			codeCollapse: {
 				closeText: "收起",
+				label: "{text}{name}",
 				name: "代码",
 				openText: "展开"
 			},
 			collapsible: {
 				closeText: "隐藏",
+				label: "{text}{name}",
 				name: "属性",
 				openText: "显示"
 			},
@@ -10343,8 +11546,7 @@ var zh_cn_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/zh_tw.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/zh_tw.js
 var zh_tw_default = /*@__PURE__*/ defineLocale({
 	name: "繁體中文",
 	code: "zh-TW",
@@ -10361,23 +11563,33 @@ var zh_tw_default = /*@__PURE__*/ defineLocale({
 			label: "事件日期",
 			monthPicker: "月份選擇器",
 			nextMonth: "下個月",
-			nextYear: "明年",
+			nextYear: "下一年",
 			prevMonth: "上個月",
-			prevYear: "去年",
+			prevYear: "上一年",
 			yearPicker: "年份選擇器"
 		},
 		carousel: {
 			dots: "選擇要顯示的投影片",
-			goto: "跳轉到第 {slide} 頁",
-			next: "下一頁",
-			prev: "上一頁",
+			goto: "跳到第 {slide} 張投影片",
+			next: "下一張",
+			prev: "上一張",
 			roledescription: "輪播",
 			slide: "投影片"
 		},
+		chatAttachment: {
+			uploading: "正在上傳",
+			error: "上傳失敗"
+		},
 		chatMessages: { autoScroll: "捲動到底部" },
-		chatPrompt: { placeholder: "在這裡輸入你的消息…" },
+		chatPrompt: {
+			placeholder: "在這裡輸入你的訊息…",
+			queue: "排隊中的訊息",
+			sendNow: "立即傳送",
+			edit: "編輯",
+			remove: "移除"
+		},
 		chatPromptSubmit: {
-			label: "發送",
+			label: "傳送",
 			reload: "重試",
 			stop: "停止生成"
 		},
@@ -10423,6 +11635,9 @@ var zh_tw_default = /*@__PURE__*/ defineLocale({
 			open: "開啟側邊欄"
 		},
 		drawer: { close: "關閉" },
+		editorEmojiMenu: { label: "表情符號" },
+		editorMentionMenu: { label: "提及" },
+		editorSuggestionMenu: { label: "建議" },
 		error: { clear: "返回首頁" },
 		fileUpload: { removeFile: "移除 {filename}" },
 		header: {
@@ -10473,15 +11688,17 @@ var zh_tw_default = /*@__PURE__*/ defineLocale({
 			prev: "上一頁"
 		},
 		pinInput: { input: "PIN 碼，第 {index} 位，共 {length} 位" },
-		pricingTable: { caption: "價格計畫比較" },
+		pricingTable: { caption: "價格方案比較" },
 		prose: {
 			codeCollapse: {
 				closeText: "收起",
+				label: "{text}{name}",
 				name: "程式碼",
 				openText: "展開"
 			},
 			collapsible: {
 				closeText: "隱藏",
+				label: "{text}{name}",
 				name: "屬性",
 				openText: "顯示"
 			},
@@ -10518,7 +11735,6 @@ var zh_tw_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
-export { ar_default as ar, az_default as az, be_default as be, bg_default as bg, bn_default as bn, ca_default as ca, ckb_default as ckb, cs_default as cs, da_default as da, de_default as de, de_at_default as de_at, de_ch_default as de_ch, el_default as el, en_default as en, en_gb_default as en_gb, es_default as es, et_default as et, eu_default as eu, fa_ir_default as fa_ir, fi_default as fi, fr_default as fr, gl_default as gl, he_default as he, hi_default as hi, hr_default as hr, hu_default as hu, hy_default as hy, id_default as id, is_default as is, it_default as it, ja_default as ja, ka_default as ka, kk_default as kk, km_default as km, ko_default as ko, ky_default as ky, lb_default as lb, lo_default as lo, lt_default as lt, lv_default as lv, mn_default as mn, ms_default as ms, nb_no_default as nb_no, nl_default as nl, pl_default as pl, pt_default as pt, pt_br_default as pt_br, ro_default as ro, ru_default as ru, sk_default as sk, sl_default as sl, sq_default as sq, sv_default as sv, tg_default as tg, th_default as th, tr_default as tr, ug_cn_default as ug_cn, uk_default as uk, ur_default as ur, uz_default as uz, vi_default as vi, zh_cn_default as zh_cn, zh_tw_default as zh_tw };
+export { ar_default as ar, az_default as az, be_default as be, bg_default as bg, bn_default as bn, ca_default as ca, ckb_default as ckb, cs_default as cs, da_default as da, de_default as de, de_at_default as de_at, de_ch_default as de_ch, el_default as el, en_default as en, en_gb_default as en_gb, es_default as es, et_default as et, eu_default as eu, fa_ir_default as fa_ir, fi_default as fi, fr_default as fr, gl_default as gl, he_default as he, hi_default as hi, hr_default as hr, hu_default as hu, hy_default as hy, id_default as id, is_default as is, it_default as it, ja_default as ja, ka_default as ka, kk_default as kk, km_default as km, ko_default as ko, ky_default as ky, lb_default as lb, lo_default as lo, lt_default as lt, lv_default as lv, mn_default as mn, ms_default as ms, nb_no_default as nb_no, nl_default as nl, pl_default as pl, pt_default as pt, pt_br_default as pt_br, ro_default as ro, ru_default as ru, sk_default as sk, sl_default as sl, sq_default as sq, sr_default as sr, sr_latn_default as sr_latn, sv_default as sv, tg_default as tg, th_default as th, tr_default as tr, ug_cn_default as ug_cn, uk_default as uk, ur_default as ur, uz_default as uz, vi_default as vi, zh_cn_default as zh_cn, zh_tw_default as zh_tw };
 
 //# sourceMappingURL=locale.js.map

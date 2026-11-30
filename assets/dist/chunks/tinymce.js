@@ -1,9 +1,6 @@
+import { selectOne, useHttpClient, useScriptImport, useStack } from "../unicorn.js";
 import { t as mergeDeep } from "./arr.js";
-import { d as selectOne } from "./dom.js";
-import { a as useScriptImport } from "./loader.js";
-import { n as useStack } from "./useStack.js";
-import { useHttpClient } from "../unicorn.js";
-//#region src/module/tinymce.ts
+// src/module/tinymce.ts
 var instances = {};
 var hooks = [];
 var imported;
@@ -164,7 +161,6 @@ function registerDragPlugin(tinymce) {
 	});
 	return Promise.resolve();
 }
-//#endregion
 export { TinymceController, addHook, clearHooks, create, destroy, get };
 
 //# sourceMappingURL=tinymce.js.map

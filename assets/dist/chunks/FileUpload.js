@@ -1,10 +1,10 @@
+import { Fragment, computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, effectScope, mergeModels, mergeProps, normalizeClass, onMounted, openBlock, reactive, ref, renderList, renderSlot, resolveDynamicComponent, toDisplayString, toRef, toRefs, unref, useModel, useSlots, watch, withCtx, withKeys, withModifiers } from "vue";
 import { a as useComponentProps, i as tv, o as Primitive, r as Icon_default, t as Avatar_default } from "./Avatar.js";
+import { c as useFormField, d as VisuallyHidden_default, t as Button_default, u as useLocale } from "./Button.js";
 import { c as useFileDialog, o as useDropZone, t as createReusableTemplate } from "./dist.js";
-import { d as useLocale, f as VisuallyHidden_default, l as useFormField, t as Button_default } from "./Button.js";
 import { i as useAppConfig } from "./iconify.js";
 import { t as _plugin_vue_export_helper_default } from "./_plugin-vue_export-helper.js";
-import { Fragment, computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, effectScope, mergeModels, mergeProps, normalizeClass, onMounted, openBlock, reactive, ref, renderList, renderSlot, resolveDynamicComponent, toDisplayString, toRef, toRefs, unref, useModel, useSlots, watch, withCtx, withKeys, withModifiers } from "vue";
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useFileUpload.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/composables/useFileUpload.js
 function isFileAccepted(file, accept) {
 	const types = accept.split(",").map((type) => type.trim().toLowerCase()).filter(Boolean);
 	if (!types.length) return true;
@@ -54,7 +54,10 @@ function useFileUpload(options) {
 			if (!enabled) return;
 			const scope = effectScope();
 			scope.run(() => {
-				const { isOverDropZone } = useDropZone(dropzoneRef, { onDrop: (files) => onDrop(files, true) });
+				const { isOverDropZone } = useDropZone(dropzoneRef, {
+					checkValidity: (items) => Array.from(items).some((item) => item.kind === "file"),
+					onDrop: (files) => onDrop(files, true)
+				});
 				watch(isOverDropZone, (value) => {
 					isDragging.value = value;
 				});
@@ -80,8 +83,23 @@ function useFileUpload(options) {
 		dropzoneRef
 	};
 }
-//#endregion
-//#region virtual:nuxt-ui-templates/ui/file-upload.ts
+// ../../../../node_modules/@nuxt/ui/dist/runtime/utils/file.js
+function formatFileSize(bytes) {
+	if (bytes === void 0) return void 0;
+	if (bytes === 0) return "0B";
+	const k = 1024;
+	const sizes = [
+		"B",
+		"KB",
+		"MB",
+		"GB",
+		"TB"
+	];
+	const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
+	const value = bytes / Math.pow(k, i);
+	return `${i === 0 ? value.toString() : value.toFixed(0)}${sizes[i]}`;
+}
+// virtual:nuxt-ui-templates/ui/file-upload.ts
 var file_upload_default = {
 	"slots": {
 		"root": "relative flex flex-col",
@@ -309,8 +327,7 @@ var file_upload_default = {
 		"size": "md"
 	}
 };
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/components/FileUpload.vue
+// ../../../../node_modules/@nuxt/ui/dist/runtime/components/FileUpload.vue
 var _sfc_main = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 	__name: "FileUpload",
 	props: /*@__PURE__*/ mergeModels({
@@ -492,20 +509,6 @@ var _sfc_main = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 			if (!(file instanceof File)) return void 0;
 			return URL.createObjectURL(file);
 		}
-		function formatFileSize(bytes) {
-			if (bytes === void 0) return void 0;
-			if (bytes === 0) return "0B";
-			const k = 1024;
-			const sizes = [
-				"B",
-				"KB",
-				"MB",
-				"GB"
-			];
-			const i = Math.floor(Math.log(bytes) / Math.log(k));
-			const value = bytes / Math.pow(k, i);
-			return `${i === 0 ? value.toString() : value.toFixed(0)}${sizes[i]}`;
-		}
 		function setModelValue(value) {
 			modelValue.value = value;
 		}
@@ -577,7 +580,6 @@ var _sfc_main = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 			ui,
 			getFileAvatar,
 			getFilePreview,
-			formatFileSize,
 			setModelValue,
 			onUpdate,
 			onReject,
@@ -612,6 +614,9 @@ var _sfc_main = /*@__PURE__*/ Object.assign({ inheritAttrs: false }, {
 			},
 			get useFileUpload() {
 				return useFileUpload;
+			},
+			get formatFileSize() {
+				return formatFileSize;
 			},
 			get tv() {
 				return tv;
@@ -828,7 +833,6 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 	])], 64);
 }
 var FileUpload_default = /*@__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render], ["__file", "FileUpload.vue"]]);
-//#endregion
 export { FileUpload_default as default };
 
 //# sourceMappingURL=FileUpload.js.map

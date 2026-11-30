@@ -1,4 +1,4 @@
-//#region ../../../../node_modules/ts-mixer/dist/esm/index.js
+// ../../../../node_modules/ts-mixer/dist/esm/index.js
 /**
 * Utility function that works like `Object.apply`, but copies getters and setters properly as well.  Additionally gives
 * the option to exclude properties by name.
@@ -226,8 +226,7 @@ var applyPropAndMethodDecorators = (propAndMethodDecorators, target) => {
 	if (propDecorators) for (let key in propDecorators) for (let decorator of propDecorators[key]) decorator(target, key);
 	if (methodDecorators) for (let key in methodDecorators) for (let decorator of methodDecorators[key]) decorator(target, key, Object.getOwnPropertyDescriptor(target, key));
 };
-//#endregion
-//#region src/events.ts
+// src/events.ts
 var EventMixin = class {
 	_listeners = {};
 	on(event, handler) {
@@ -267,7 +266,6 @@ var EventMixin = class {
 		return this._listeners[event] === void 0 ? [] : this._listeners[event];
 	}
 };
-//#endregion
 export { Mixin as n, EventMixin as t };
 
 //# sourceMappingURL=events.js.map

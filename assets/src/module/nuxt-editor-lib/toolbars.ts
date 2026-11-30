@@ -28,9 +28,17 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
     { slot: 'colors', colorKind: 'text', icon: 'i-lucide-baseline', tooltip: { text: trans('unicorn.nuxt.editor.action.text.colors') }, colors: opts.tableColors },
     { slot: 'colors', colorKind: 'background', icon: 'i-lucide-paint-bucket', tooltip: { text: trans('unicorn.nuxt.editor.action.background.colors') }, colors: opts.tableColors },
   ];
-  const imageButton = () => opts.imageUploadUrl
-    ? [{ kind: 'uploadImage', icon: 'i-lucide-image', tooltip: { text: trans('unicorn.nuxt.editor.action.image') } }]
-    : [];
+  const imageButton = () => [
+    ...(opts.imageUploadUrl
+      ? [{ kind: 'uploadImage', icon: 'i-lucide-image', tooltip: { text: trans('unicorn.nuxt.editor.action.image') } }]
+      : []),
+    ...(opts.videoUploadUrl
+      ? [{ kind: 'uploadVideo', icon: 'i-lucide-video', tooltip: { text: trans('unicorn.nuxt.editor.action.upload.video') } }]
+      : []),
+    ...(opts.fileUploadUrl
+      ? [{ kind: 'uploadFile', icon: 'i-lucide-paperclip', tooltip: { text: trans('unicorn.nuxt.editor.action.upload.file') } }]
+      : []),
+  ];
   const alignButtons = [
     { kind: 'textAlign', align: 'left', icon: 'i-lucide-align-left', tooltip: { text: trans('unicorn.nuxt.editor.action.align.left') } },
     { kind: 'textAlign', align: 'center', icon: 'i-lucide-align-center', tooltip: { text: trans('unicorn.nuxt.editor.action.align.center') } },
@@ -177,6 +185,12 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
     ...(opts.imageUploadUrl
       ? [{ kind: 'uploadImage', label: trans('unicorn.nuxt.editor.action.image'), icon: 'i-lucide-image' }]
       : []),
+    ...(opts.videoUploadUrl
+      ? [{ kind: 'uploadVideo', label: trans('unicorn.nuxt.editor.action.upload.video'), icon: 'i-lucide-video' }]
+      : []),
+    ...(opts.fileUploadUrl
+      ? [{ kind: 'uploadFile', label: trans('unicorn.nuxt.editor.action.upload.file'), icon: 'i-lucide-paperclip' }]
+      : []),
     { kind: 'insertTable', label: trans('unicorn.nuxt.editor.action.table'), icon: 'i-lucide-table' },
 
     { kind: 'horizontalRule', label: trans('unicorn.nuxt.editor.action.horizontal.rule'), icon: 'i-lucide-separator-horizontal' },
@@ -209,14 +223,14 @@ export function createToolbars(opts: NuxtEditorOptions, uploadImage: UploadImage
         label: trans('unicorn.nuxt.editor.action.turn.into'),
         icon: 'i-lucide-repeat-2',
         children: [
-          { kind: 'paragraph', label: trans('unicorn.nuxt.editor.action.paragraph'), icon: 'i-lucide-type' },
+          { kind: 'blockTurnInto', pos, to: 'paragraph', label: trans('unicorn.nuxt.editor.action.paragraph'), icon: 'i-lucide-type' },
           ...[1, 2, 3, 4].map((level) => ({
-            kind: 'heading', level, label: headingLabel(level), icon: headingIcons[level],
+            kind: 'blockTurnInto', pos, to: 'heading', level, label: headingLabel(level), icon: headingIcons[level],
           })),
-          { kind: 'bulletList', label: trans('unicorn.nuxt.editor.action.bullet.list'), icon: 'i-lucide-list' },
-          { kind: 'orderedList', label: trans('unicorn.nuxt.editor.action.ordered.list'), icon: 'i-lucide-list-ordered' },
-          { kind: 'blockquote', label: trans('unicorn.nuxt.editor.action.blockquote'), icon: 'i-lucide-text-quote' },
-          { kind: 'codeBlock', label: trans('unicorn.nuxt.editor.action.code.block'), icon: 'i-lucide-square-code' },
+          { kind: 'blockTurnInto', pos, to: 'bulletList', label: trans('unicorn.nuxt.editor.action.bullet.list'), icon: 'i-lucide-list' },
+          { kind: 'blockTurnInto', pos, to: 'orderedList', label: trans('unicorn.nuxt.editor.action.ordered.list'), icon: 'i-lucide-list-ordered' },
+          { kind: 'blockTurnInto', pos, to: 'blockquote', label: trans('unicorn.nuxt.editor.action.blockquote'), icon: 'i-lucide-text-quote' },
+          { kind: 'blockTurnInto', pos, to: 'codeBlock', label: trans('unicorn.nuxt.editor.action.code.block'), icon: 'i-lucide-square-code' },
         ],
       },
       { kind: 'clearFormatting', pos, label: trans('unicorn.nuxt.editor.action.clear.formatting'), icon: 'i-lucide-remove-formatting' },

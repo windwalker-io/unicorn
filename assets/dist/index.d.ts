@@ -618,6 +618,24 @@ declare interface NuxtEditorController {
     destroy(): void;
 }
 
+/** Shared TipTap classes, so external extensions don't bundle a second copy of TipTap. */
+declare interface NuxtEditorExtensionContext {
+    tiptap: {
+        Node: any;
+        Extension: any;
+        Mark?: any;
+        mergeAttributes: any;
+        Plugin: any;
+        PluginKey: any;
+        Decoration: any;
+        DecorationSet: any;
+    };
+    options: NuxtEditorOptions;
+    uploadImage: UploadImage;
+    uploadVideo?: UploadImage;
+    uploadFile?: UploadImage;
+}
+
 declare interface NuxtEditorModule {
     get(selector: string | HTMLElement, options?: NuxtEditorOptions): Promise<NuxtEditorController>;
     create(selector: string | HTMLElement, options?: NuxtEditorOptions): Promise<NuxtEditorController>;
@@ -631,6 +649,18 @@ declare interface NuxtEditorOptions {
     locale?: string;
     readonly?: boolean;
     imageUploadUrl?: string;
+    /** Upload endpoint of videos. Enables the "Upload video" toolbar/slash items and video paste/drop. */
+    videoUploadUrl?: string;
+    /** Upload endpoint of other files. Enables the "Upload file" items; dropped files become links. */
+    fileUploadUrl?: string;
+    /**
+     * JS only. Append TipTap extensions (array), or return the final list from the defaults (function).
+     */
+    extensions?: any[] | ((defaults: any[], context: NuxtEditorExtensionContext) => any[]);
+    /**
+     * JS only. Custom Nuxt UI editor handlers (`kind` => handler), merged over the built-in ones.
+     */
+    handlers?: Record<string, any> | ((defaults: Record<string, any>, context: NuxtEditorExtensionContext) => Record<string, any>);
     /** Endpoint of the AI completion API. Enables ghost text, "Improve" bubble menu and "Continue writing" slash item. */
     aiCompleteUrl?: string;
     /** Extra CSS texts injected into the editor's shadow root (e.g. an icon font). `@font-face` is hoisted to the document. */
@@ -653,6 +683,8 @@ declare interface NuxtEditorOptions {
     codeBlockAliases?: Record<string, string>;
     /** Palette of the table Colors menu (label => CSS color). Replaces the built-in palette. */
     tableColors?: Record<string, string>;
+    /** Class(es) set on every table. Default `table table-bordered`; empty string: none. */
+    tableClass?: string;
     unicorn?: {
         stack_name?: string;
     };
@@ -845,7 +877,7 @@ declare class S3Uploader extends S3Uploader_base implements EventAwareInterface 
     http?: UnicornHttpClient;
     constructor(name: string, options?: Partial<S3UploaderGlobalOptions>);
     getHttpClient(): Promise<{
-        AxiosError: AxiosError;
+        AxiosError: typeof AxiosError;
         isCancel: AxiosStatic["isCancel"];
         isAxiosError: AxiosStatic["isAxiosError"];
         axios: AxiosInstance;
@@ -1022,7 +1054,7 @@ declare class SingleImageDragElement extends HTMLElement {
     saveImage(file: File): Promise<void>;
     uploadImage(file: File): Promise< AxiosResponse<ApiReturn<{
         url: string;
-    }>, any, {}>>;
+    }>, any, {}, any>>;
     storeValue(url: string, preview: string): void;
 }
 
@@ -1495,6 +1527,8 @@ export declare class UnicornUI {
 
 declare type UploadHandlerParams = Parameters<NonNullable<EditorOptions['images_upload_handler']>>;
 
+declare type UploadImage = (file: File) => Promise<string>;
+
 declare type UploadProgressEventHandler = (e: AxiosProgressEvent) => void;
 
 declare type UriTypes = 'full' | 'path' | 'root' | 'current' | 'route' | 'script';
@@ -1768,8 +1802,15 @@ declare global {
     var Mark: any;
 }
 
-declare global {
-    var S: any;
+
+declare module 'axios' {
+    interface AxiosRequestConfig {
+        vars?: Record<string, any>;
+        methodSimulate?: string;
+        methodSimulateByHeader?: boolean;
+    }
+    interface CreateAxiosDefaults {
+    }
 }
 
 
@@ -1784,13 +1825,6 @@ declare global {
     }
 }
 
-
-declare module 'axios' {
-    interface AxiosRequestConfig {
-        vars?: Record<string, any>;
-        methodSimulate?: string;
-        methodSimulateByHeader?: boolean;
-    }
-    interface CreateAxiosDefaults {
-    }
+declare global {
+    var S: any;
 }

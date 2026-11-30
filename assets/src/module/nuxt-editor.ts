@@ -7,12 +7,13 @@ import { useEditorSync } from '../composable/nuxt-editor/useEditorSync';
 import { createImageUpload } from './nuxt-editor-lib/image-upload';
 import { createShadowHost } from './nuxt-editor-lib/shadow';
 import { createItemsResolver, createToolbars } from './nuxt-editor-lib/toolbars';
-import type { NuxtEditorOptions, NuxtEditorToolbars } from './nuxt-editor-lib/types';
+import type { NuxtEditorExtensionContext, NuxtEditorOptions, NuxtEditorToolbars } from './nuxt-editor-lib/types';
 import type { DragHandleNode, Editor } from '../vue/components/NuxtEditor/types';
 import { createCodeBlock } from './nuxt-editor-lib/code-block';
 import { createTable } from './nuxt-editor-lib/table';
+import { createMediaHandlers } from './nuxt-editor-lib/media-upload';
 import { createVideoEmbed } from './nuxt-editor-lib/video-embed';
-import { createFetchImage, createImagePasteDrop, createUploadImage } from './nuxt-editor-lib/upload';
+import { createFetchImage, createImagePasteDrop, createUploader, createUploadImage } from './nuxt-editor-lib/upload';
 import { createEditorCompletion, insertContent, type InsertOptions } from './nuxt-editor-lib/completion';
 import { data as uniData } from '../data';
 // Resolved by the host Vite (@nuxt/ui/vite + Tailwind). Do not bundle here.
@@ -20,7 +21,7 @@ import { data as uniData } from '../data';
 import css from '../css/nuxt-editor.css?inline';
 
 export type { InsertOptions } from './nuxt-editor-lib/completion';
-export type { NuxtEditorOptions, NuxtEditorToolbars, NuxtEditorToolbarOverride } from './nuxt-editor-lib/types';
+export type { NuxtEditorExtensionContext, NuxtEditorOptions, NuxtEditorToolbars, NuxtEditorToolbarOverride } from './nuxt-editor-lib/types';
 
 export interface NuxtEditorController {
   element: HTMLTextAreaElement;
@@ -180,6 +181,8 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   const resolveItems = createItemsResolver({ ...globalToolbars, ...options.toolbars }, opts);
 
   const uploadImage = createUploadImage(element, opts);
+  const uploadVideo = opts.videoUploadUrl ? createUploader(element, opts, 'videoUploadUrl') : undefined;
+  const uploadFile = opts.fileUploadUrl ? createUploader(element, opts, 'fileUploadUrl') : undefined;
   const aiLoading = ref(false);
   const { toolbarItems, textBubbleItems, videoBubbleItems, imageBubbleItems, suggestionItems, blockMenuItems: defaultBlockMenu } = createToolbars(opts, uploadImage, aiLoading);
   const CaptionImage = createCaptionImage(TiptapImage, mergeAttributes, opts);
@@ -188,7 +191,7 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
     Node, mergeAttributes, VueNodeViewRenderer, NodeViewWrapper, nodeViewProps, UFileUpload, UAvatar, uploadImage,
   });
 
-  const table = createTable(tableExt, pmTables, pmModel, { colors: opts.tableColors });
+  const table = createTable(tableExt, pmTables, pmModel, { colors: opts.tableColors, tableClass: opts.tableClass });
   const ai = opts.aiCompleteUrl
     ? createEditorCompletion(
       { Extension, Plugin, PluginKey, Decoration, DecorationSet },
@@ -251,7 +254,39 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
       aiLoading,
     )
     : undefined;
-  const handlers = { ...customHandlers, ...table.handlers, ...ai?.handlers };
+  // The built-in turn-into handlers act on the current selection, but the drag handle's block may not be selected.
+  const blockTurnInto = {
+    canExecute: (ed: any, cmd: any) => cmd?.pos != null && !!ed.state.doc.nodeAt(cmd.pos),
+    execute: (ed: any, cmd: any) => {
+      const node = ed.state.doc.nodeAt(cmd.pos);
+      const chain = ed.chain().focus()
+        .setTextSelection({ from: cmd.pos + 1, to: cmd.pos + node.nodeSize - 1 })
+        .clearNodes();
+
+      switch (cmd.to) {
+        case 'heading':
+          return chain.setHeading({ level: cmd.level });
+        case 'bulletList':
+          return chain.toggleBulletList();
+        case 'orderedList':
+          return chain.toggleOrderedList();
+        case 'blockquote':
+          return chain.toggleBlockquote();
+        case 'codeBlock':
+          return chain.setCodeBlock();
+        default:
+          return chain.setParagraph();
+      }
+    },
+    isActive: () => false,
+  };
+  const defaultHandlers = {
+    ...customHandlers,
+    ...createMediaHandlers({ video: uploadVideo, file: uploadFile }),
+    ...table.handlers,
+    ...ai?.handlers,
+    blockTurnInto,
+  };
 
   const { selectedNode, items: blockMenuItems } = useBlockMenu(resolveItems, defaultBlockMenu, mapEditorItems);
 
@@ -259,7 +294,7 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   const localeKey = (opts.locale || '').replace('-', '_');
   const locale = locales[localeKey] ?? locales.en;
 
-  const extensions = [
+  const defaultExtensions = [
     CaptionImage,
     CodeBlock,
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
@@ -270,13 +305,30 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
     createVideoEmbed({ Node, mergeAttributes, Plugin, PluginKey }),
     ...table.extensions,
     ...(ai ? [ai.extension] : []),
-    ...(opts.imageUploadUrl ? [ImageUpload, createImagePasteDrop(
+    ...(opts.imageUploadUrl ? [ImageUpload] : []),
+    ...(opts.imageUploadUrl || uploadVideo || uploadFile ? [createImagePasteDrop(
       { Extension, Plugin, PluginKey, Decoration, DecorationSet },
-      uploadImage,
+      opts.imageUploadUrl ? uploadImage : undefined,
       opts,
-      opts.imageFetchUrl ? createFetchImage(element, opts) : undefined,
+      opts.imageUploadUrl && opts.imageFetchUrl ? createFetchImage(element, opts) : undefined,
+      { video: uploadVideo, file: uploadFile },
     )] : []),
   ];
+
+  // External customization (JS-only): append extensions / handlers, or rewrite the defaults with a function.
+  const extContext: NuxtEditorExtensionContext = {
+    tiptap: { Node, Extension, mergeAttributes, Plugin, PluginKey, Decoration, DecorationSet },
+    options: opts,
+    uploadImage,
+    uploadVideo,
+    uploadFile,
+  };
+  const extensions = typeof opts.extensions === 'function'
+    ? opts.extensions(defaultExtensions, extContext)
+    : [...defaultExtensions, ...(opts.extensions ?? [])];
+  const handlers = typeof opts.handlers === 'function'
+    ? opts.handlers(defaultHandlers, extContext)
+    : { ...defaultHandlers, ...opts.handlers };
 
   const items = {
     fixed: (ed: any) => resolveItems('fixed', [...toolbarItems(), table.toolbarGroup()], ed),

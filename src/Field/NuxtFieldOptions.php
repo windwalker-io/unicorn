@@ -89,6 +89,8 @@ class NuxtFieldOptions implements \JsonSerializable
         public ?string $locale = null,
         public ?bool $readonly = null,
         public ?string $imageUploadUrl = null,
+        public ?string $videoUploadUrl = null,
+        public ?string $fileUploadUrl = null,
         /**
          * Extra props passed to Nuxt UI `UEditor`.
          *
@@ -173,6 +175,10 @@ class NuxtFieldOptions implements \JsonSerializable
          * @var  array<string, string>|null
          */
         public ?array $tableColors = null,
+        /**
+         * Class(es) set on every table. Null: `table table-bordered`; empty string: no class.
+         */
+        public ?string $tableClass = null,
     ) {}
 
     public function merge(mixed $values, bool $recursive = false, bool $ignoreNulls = false): static
@@ -226,6 +232,8 @@ class NuxtFieldOptions implements \JsonSerializable
      *           locale?: string,
      *           readonly?: bool,
      *           imageUploadUrl?: string,
+     *           videoUploadUrl?: string,
+     *           fileUploadUrl?: string,
      *           props?: array<string, mixed>,
      *           unicorn?: array{stack_name?: string},
      *           captionSyncAttrs?: string[],
@@ -240,6 +248,7 @@ class NuxtFieldOptions implements \JsonSerializable
      *           codeBlockLanguages?: array<string, string>,
      *           codeBlockAliases?: array<string, string>,
      *           tableColors?: array<string, string>,
+     *           tableClass?: string,
      *           ...
      *           }
      */

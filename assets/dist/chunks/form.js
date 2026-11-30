@@ -1,7 +1,6 @@
 import { t as data } from "./data.js";
-import { l as loadAlpine } from "./ui.js";
-import { useSystemUri } from "../unicorn.js";
-//#region src/module/form.ts
+import { loadAlpine, useSystemUri } from "../unicorn.js";
+// src/module/form.ts
 var UnicornFormElement = class UnicornFormElement {
 	element;
 	options;
@@ -147,7 +146,6 @@ var UnicornFormElement = class UnicornFormElement {
 		return names.shift() + names.map((name) => `[${name}]`).join("");
 	}
 };
-//#endregion
 export { UnicornFormElement };
 
 //# sourceMappingURL=form.js.map

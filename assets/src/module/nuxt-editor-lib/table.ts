@@ -19,8 +19,9 @@ const commands = {
 
 type Scope = 'cell' | 'row' | 'column';
 
-export function createTable(tableExt: any, pmTables: any, pmModel: any, tableOptions: { colors?: Record<string, string> } = {}) {
+export function createTable(tableExt: any, pmTables: any, pmModel: any, tableOptions: { colors?: Record<string, string>; tableClass?: string } = {}) {
   const colors = resolveColors(tableOptions.colors);
+  const tableClass = (tableOptions.tableClass ?? 'table table-bordered').trim();
 
   const { TableKit, TableCell, TableHeader } = tableExt;
   const { selectedRect } = pmTables;
@@ -292,7 +293,7 @@ export function createTable(tableExt: any, pmTables: any, pmModel: any, tableOpt
 
   return {
     extensions: [
-      TableKit.configure({ table: { resizable: true }, tableCell: false, tableHeader: false }),
+      TableKit.configure({ table: { resizable: true, HTMLAttributes: tableClass ? { class: tableClass } : {} }, tableCell: false, tableHeader: false }),
       withCellAttrs(TableCell),
       withCellAttrs(TableHeader),
     ],

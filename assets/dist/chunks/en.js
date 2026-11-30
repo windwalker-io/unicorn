@@ -1,11 +1,10 @@
 import { t as defu } from "./defu.js";
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/composables/defineLocale.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/composables/defineLocale.js
 // @__NO_SIDE_EFFECTS__
 function defineLocale(options) {
 	return defu(options, { dir: "ltr" });
 }
-//#endregion
-//#region ../../../../node_modules/@nuxt/ui/dist/runtime/locale/en.js
+// ../../../../node_modules/@nuxt/ui/dist/runtime/locale/en.js
 var en_default = /*@__PURE__*/ defineLocale({
 	name: "English",
 	code: "en",
@@ -35,8 +34,18 @@ var en_default = /*@__PURE__*/ defineLocale({
 			roledescription: "carousel",
 			slide: "slide"
 		},
+		chatAttachment: {
+			uploading: "Uploading",
+			error: "Upload failed"
+		},
 		chatMessages: { autoScroll: "Scroll to bottom" },
-		chatPrompt: { placeholder: "Type your message here…" },
+		chatPrompt: {
+			placeholder: "Type your message here…",
+			queue: "Queued messages",
+			sendNow: "Send now",
+			edit: "Edit",
+			remove: "Remove"
+		},
 		chatPromptSubmit: {
 			label: "Send prompt",
 			reload: "Retry",
@@ -79,6 +88,9 @@ var en_default = /*@__PURE__*/ defineLocale({
 			open: "Open sidebar"
 		},
 		drawer: { close: "Close" },
+		editorEmojiMenu: { label: "Emojis" },
+		editorMentionMenu: { label: "Mentions" },
+		editorSuggestionMenu: { label: "Suggestions" },
 		error: { clear: "Back to home" },
 		fileUpload: { removeFile: "Remove {filename}" },
 		header: {
@@ -133,11 +145,13 @@ var en_default = /*@__PURE__*/ defineLocale({
 		prose: {
 			codeCollapse: {
 				closeText: "Collapse",
+				label: "{text} {name}",
 				name: "code",
 				openText: "Expand"
 			},
 			collapsible: {
 				closeText: "Hide",
+				label: "{text} {name}",
 				name: "properties",
 				openText: "Show"
 			},
@@ -179,7 +193,6 @@ var en_default = /*@__PURE__*/ defineLocale({
 		}
 	}
 });
-//#endregion
 export { defineLocale as n, en_default as t };
 
 //# sourceMappingURL=en.js.map

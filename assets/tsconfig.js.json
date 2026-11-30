@@ -21,5 +21,6 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
   }
 }

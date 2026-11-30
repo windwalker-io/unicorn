@@ -73,7 +73,7 @@ export default defineConfig(({ mode }) => {
           /^cropperjs(\/.*)?$/,
           'tinymce',
           /^@windwalker-io\/unicorn-next\/.*/,
-          /^@tiptap\/.*/,
+          // /^@tiptap\/.*/,
           'bootstrap',
           'vue',
           'vue-draggable-plus',

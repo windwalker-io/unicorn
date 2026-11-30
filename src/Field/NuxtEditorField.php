@@ -15,6 +15,10 @@ use Windwalker\DOM\HTMLElement;
  * @method  $this  enableImageUpload(bool|string $value = null)
  * @method  mixed  getEnableImageUpload()
  * @method  $this  imageUploadUrl(string $value = null)
+ * @method  $this  enableVideoUpload(bool|string $value = null)  true: `default` profile, string: profile name
+ * @method  $this  videoUploadUrl(string $value = null)
+ * @method  $this  enableFileUpload(bool|string $value = null)   true: `default` profile, string: profile name
+ * @method  $this  fileUploadUrl(string $value = null)
  * @method  $this  aiComplete(bool|string $value = null)         true: default endpoint, string: custom URL
  * @method  $this  stackName(string $value)
  * @method  mixed  getStackName()
@@ -80,6 +84,19 @@ class NuxtEditorField extends AbstractEditorField
         if ($this->getEnableImageUpload() ?? true) {
             $profile = is_string($profile = $this->getEnableImageUpload()) ? $profile : null;
             $options->imageUploadUrl = $this->getImageUploadUrl($profile);
+        }
+
+        foreach (['video', 'file'] as $kind) {
+            $enable = $this->get('enable' . ucfirst($kind) . 'Upload');
+            $url = $this->get($kind . 'UploadUrl');
+
+            if ($url) {
+                $options->{$kind . 'UploadUrl'} = (string) $url;
+            } elseif ($enable) {
+                $options->{$kind . 'UploadUrl'} = (string) $this->getBuiltInUploadUrl(
+                    is_string($enable) ? $enable : 'default'
+                );
+            }
         }
 
         $aiComplete = env('UNICORN_AI_COMPLETE_ENABLED') === '1' ? $this->get('aiComplete') : null;
@@ -168,6 +185,10 @@ class NuxtEditorField extends AbstractEditorField
             [
                 'enableImageUpload',
                 'imageUploadUrl',
+                'enableVideoUpload',
+                'videoUploadUrl',
+                'enableFileUpload',
+                'fileUploadUrl',
                 'aiComplete',
                 'stackName',
                 'format',

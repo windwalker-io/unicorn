@@ -68,6 +68,17 @@
     "@nuxt/ui": "^4.12.0",
     "@rubenbimmel/alpine-class-component": "^0.0.4",
     "@social-embed/lib": "^0.1.0-next.11",
+    "@tiptap/core": "^3.33.1",
+    "@tiptap/extension-code-block": "^3.33.1",
+    "@tiptap/extension-highlight": "^3.33.1",
+    "@tiptap/extension-image": "^3.33.1",
+    "@tiptap/extension-table": "^3.33.1",
+    "@tiptap/extension-text-align": "^3.33.1",
+    "@tiptap/extension-text-style": "^3.33.1",
+    "@tiptap/markdown": "^3.33.1",
+    "@tiptap/pm": "^3.33.1",
+    "@tiptap/vue-3": "^3.33.1",
+    "@tiptap/y-tiptap": "^3.3.0",
     "@types/alpinejs": "^3",
     "@types/bootstrap": "^5",
     "@types/lodash-es": "^4.17.12",
@@ -89,7 +100,9 @@
     "url-template": "^3.1.1",
     "vite": "^8.0",
     "vite-plugin-dts": "^4.5.4",
-    "vue3-slide-up-down": "^2.1.0"
+    "vue3-slide-up-down": "^2.1.0",
+    "y-protocols": "^1.0.6",
+    "yjs": "^13.6.13"
   },
   "peerDependencies": {
     "bootstrap": "^5"
@@ -101,17 +114,6 @@
   },
   "dependencies": {
     "@lyrasoft/ts-toolkit": "^0.2.4",
-    "@tiptap/core": "^3.33.1",
-    "@tiptap/extension-code-block": "^3.33.1",
-    "@tiptap/extension-highlight": "^3.33.1",
-    "@tiptap/extension-image": "^3.33.1",
-    "@tiptap/extension-table": "^3.33.1",
-    "@tiptap/extension-text-align": "^3.33.1",
-    "@tiptap/extension-text-style": "^3.33.1",
-    "@tiptap/markdown": "^3.33.1",
-    "@tiptap/pm": "^3.33.1",
-    "@tiptap/vue-3": "^3.33.1",
-    "@tiptap/y-tiptap": "^3.3.0",
     "alpinejs": "^3.15.0",
     "axios": "^1.12.2",
     "bigint-toolkit": "^0.2.0",
@@ -124,8 +126,6 @@
     "vue": "^3.5.22",
     "vue-draggable-plus": "^0.6.0",
     "vue-multi-uploader": "^0.1.14",
-    "web-directive": "^0.2.0",
-    "y-protocols": "^1.0.6",
-    "yjs": "^13.6.13"
+    "web-directive": "^0.2.0"
   }
 }
