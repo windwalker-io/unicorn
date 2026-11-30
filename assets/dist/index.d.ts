@@ -1802,6 +1802,10 @@ declare global {
     var Mark: any;
 }
 
+declare global {
+    var S: any;
+}
+
 
 declare module 'axios' {
     interface AxiosRequestConfig {
@@ -1823,8 +1827,4 @@ declare global {
     export interface Window {
         bootstrap: typeof bootstrap;
     }
-}
-
-declare global {
-    var S: any;
 }

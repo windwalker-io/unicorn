@@ -31,6 +31,8 @@ The default driver, `OpenAICompletion`, reads these environment variables:
 | `UNICORN_AI_COMPLETE_API_BASE`          | `https://api.openai.com/v1` | Base URL of any OpenAI compatible API.                                     |
 | `UNICORN_AI_COMPLETE_MODEL`             | `gpt-6-luna`                | Model name.                                                                |
 | `UNICORN_AI_COMPLETE_REASONING_EFFORT`  | `none`                      | Keep `none` for reasoning models, or they may spend the small token budget thinking and return an empty string. |
+| `UNICORN_AI_COMPLETE_CACHE_TTL`         | `3600`                      | Seconds to cache identical results (same model, mode, language and prompt) in the default `CachePool`. `0` disables it. |
+| `UNICORN_AI_COMPLETE_CACHE_PROFILE`     | _(default profile)_         | Cache profile name from `etc/packages/cache.config.php` (e.g. `global`, `db`). Empty uses the default `CachePool`. |
 
 API errors and empty results are written to the `unicorn/ai` log channel.
 

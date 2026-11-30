@@ -25325,6 +25325,7 @@ var Markdown = /*@__PURE__*/ Extension.create({
 });
 // src/module/nuxt-editor-lib/completion.ts
 var MAX_CONTEXT = 2e3;
+var SUGGEST_CONTEXT = 500;
 var TRANSFORM_MODES = [
 	"fix",
 	"extend",
@@ -25337,7 +25338,7 @@ function createCompletion(deps, options) {
 	const { Extension, Plugin, PluginKey, Decoration, DecorationSet } = deps;
 	const key = new PluginKey("aiCompletion");
 	const opts = {
-		debounce: 800,
+		debounce: 400,
 		triggerCharacters: [
 			"/",
 			":",
@@ -25419,7 +25420,8 @@ function createCompletion(deps, options) {
 function createEditorCompletion(deps, request, isLoading) {
 	let seq = 0;
 	let current = null;
-	const run = async (ed, prompt, mode, language, onUpdate) => {
+	let suggestAbort = null;
+	const run = async (ed, prompt, mode, language, onUpdate, signal) => {
 		const id = ++seq;
 		current = {
 			mode,
@@ -25435,7 +25437,7 @@ function createEditorCompletion(deps, request, isLoading) {
 			}, (delta) => {
 				acc += delta;
 				onUpdate?.(acc, id);
-			});
+			}, signal);
 			return {
 				id,
 				text: acc.trim()
@@ -25448,12 +25450,14 @@ function createEditorCompletion(deps, request, isLoading) {
 		}
 	};
 	const extension = createCompletion(deps, { onTrigger: async (ed) => {
-		if (isLoading.value) return;
+		if (isLoading.value && !suggestAbort) return;
 		const { selection, doc } = ed.state;
-		const prompt = doc.textBetween(Math.max(0, selection.from - MAX_CONTEXT), selection.from, "\n");
+		const prompt = doc.textBetween(Math.max(0, selection.from - SUGGEST_CONTEXT), selection.from, "\n");
 		const pos = selection.from;
 		if (!selection.empty || !prompt.trim()) return;
 		if (!prompt.trim()) return;
+		suggestAbort?.abort();
+		const controller = suggestAbort = new AbortController();
 		try {
 			const storage = ed.storage.completion;
 			const show = (text) => {
@@ -25463,10 +25467,12 @@ function createEditorCompletion(deps, request, isLoading) {
 				storage.position = pos;
 				ed.view.dispatch(ed.state.tr);
 			};
-			const { text } = await run(ed, prompt, "continue", void 0, (acc) => show(acc));
-			show(text);
+			const { id, text } = await run(ed, prompt, "continue", void 0, void 0, controller.signal);
+			if (id === seq) show(text);
 		} catch (e) {
-			console.error(e);
+			if (e.name !== "AbortError") console.error(e);
+		} finally {
+			if (suggestAbort === controller) suggestAbort = null;
 		}
 	} });
 	const transform = (mode) => ({
@@ -25728,9 +25734,10 @@ async function mount(element, options) {
 		PluginKey,
 		Decoration,
 		DecorationSet
-	}, async (data$1, onDelta) => {
+	}, async (data$1, onDelta, signal) => {
 		const res = await fetch(opts.aiCompleteUrl, {
 			method: "POST",
+			signal,
 			headers: {
 				"Content-Type": "application/json",
 				"Accept": "application/x-ndjson",

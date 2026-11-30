@@ -15,13 +15,15 @@ interface CompletionOptions {
 }
 
 const MAX_CONTEXT = 2000;
+// Ghost-text only needs the tail of the text; a shorter prompt means a faster first token.
+const SUGGEST_CONTEXT = 500;
 const TRANSFORM_MODES: AiMode[] = ['fix', 'extend', 'reduce', 'simplify', 'summarize', 'translate'];
 
 // Inline "ghost text" completion (Tab to accept, Escape to dismiss), ported from the Nuxt UI "AI completion" example.
 export function createCompletion(deps: Deps, options: Partial<CompletionOptions> & Pick<CompletionOptions, 'onTrigger'>) {
   const { Extension, Plugin, PluginKey, Decoration, DecorationSet } = deps;
   const key = new PluginKey('aiCompletion');
-  const opts: CompletionOptions = { debounce: 800, triggerCharacters: ['/', ':', '@'], onDismiss: () => {}, ...options };
+  const opts: CompletionOptions = { debounce: 400, triggerCharacters: ['/', ':', '@'], onDismiss: () => {}, ...options };
 
   return Extension.create({
     name: 'completion',
@@ -134,11 +136,12 @@ export interface CompletionController {
 // Calls the backend completion endpoint and wires results to the editor (ghost text or in-place replacement).
 export function createEditorCompletion(
   deps: Deps,
-  request: (data: { prompt: string, mode: AiMode, language?: string }, onDelta: (delta: string) => void) => Promise<void>,
+  request: (data: { prompt: string, mode: AiMode, language?: string }, onDelta: (delta: string) => void, signal?: AbortSignal) => Promise<void>,
   isLoading: { value: boolean },
 ): CompletionController {
   let seq = 0;
   let current: { mode: AiMode, language?: string } | null = null;
+  let suggestAbort: AbortController | null = null;
 
   // Streams the reply; `onUpdate` receives the whole text received so far.
   const run = async (
@@ -147,6 +150,7 @@ export function createEditorCompletion(
     mode: AiMode,
     language?: string,
     onUpdate?: (text: string, id: number) => void,
+    signal?: AbortSignal,
   ) => {
     const id = ++seq;
     current = { mode, language };
@@ -158,7 +162,7 @@ export function createEditorCompletion(
       await request({ prompt, mode, language }, (delta) => {
         acc += delta;
         onUpdate?.(acc, id);
-      });
+      }, signal);
 
       return { id, text: acc.trim() };
     } finally {
@@ -171,12 +175,13 @@ export function createEditorCompletion(
 
   const extension = createCompletion(deps, {
     onTrigger: async (ed) => {
-      if (isLoading.value) {
+      // A transform in progress owns the loading state; an older suggestion request is simply superseded.
+      if (isLoading.value && !suggestAbort) {
         return;
       }
 
       const { selection, doc } = ed.state;
-      const prompt = doc.textBetween(Math.max(0, selection.from - MAX_CONTEXT), selection.from, '\n');
+      const prompt = doc.textBetween(Math.max(0, selection.from - SUGGEST_CONTEXT), selection.from, '\n');
       const pos = selection.from;
 
       if (!selection.empty || !prompt.trim()) {
@@ -186,6 +191,9 @@ export function createEditorCompletion(
       if (!prompt.trim()) {
         return;
       }
+
+      suggestAbort?.abort();
+      const controller = suggestAbort = new AbortController();
 
       try {
         const storage = (ed.storage as any).completion;
@@ -201,11 +209,20 @@ export function createEditorCompletion(
           ed.view.dispatch(ed.state.tr);
         };
 
-        const { text } = await run(ed, prompt, 'continue', undefined, (acc) => show(acc));
+        // No progressive update: show the suggestion once, when the full reply has arrived.
+        const { id, text } = await run(ed, prompt, 'continue', undefined, undefined, controller.signal);
 
-        show(text);
+        if (id === seq) {
+          show(text);
+        }
       } catch (e) {
-        console.error(e);
+        if ((e as Error).name !== 'AbortError') {
+          console.error(e);
+        }
+      } finally {
+        if (suggestAbort === controller) {
+          suggestAbort = null;
+        }
       }
     },
   });

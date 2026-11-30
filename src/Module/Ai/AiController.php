@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Unicorn\Module\Ai;
 
+use Windwalker\Cache\CachePool;
+use Windwalker\Core\Application\AppContext;
 use Windwalker\Core\Attributes\Controller;
 use Windwalker\Core\Attributes\Request\Input;
 use Windwalker\Core\Auth\UserAuthAdapterInterface;
-use Windwalker\Core\Http\AppRequest;
 use Windwalker\Core\Manager\Logger;
 use Windwalker\Core\Router\Exception\RouteNotFoundException;
 use Windwalker\Http\Output\Output;
@@ -24,7 +25,7 @@ class AiController
     private const int MAX_PROMPT_LENGTH = 10000;
 
     public function complete(
-        AppRequest $appRequest,
+        AppContext $app,
         UserAuthAdapterInterface $userAuth,
         AiCompletionDriverInterface $driver,
         #[Input]
@@ -38,7 +39,7 @@ class AiController
             throw new RouteNotFoundException();
         }
 
-        $allowGuest = $appRequest->getMatchedRoute()?->getExtraValue('allow_guest');
+        $allowGuest = $app->getMatchedRoute()?->getExtraValue('allow_guest');
 
         if (!$allowGuest && !$userAuth->isLogin()) {
             throw new RouteNotFoundException();
@@ -58,8 +59,14 @@ class AiController
         // Fail fast (before the stream starts) on unknown or disabled modes.
         $driver->validateMode($mode);
 
+        $cache = $app->retrieve(CachePool::class, tag: env('UNICORN_AI_COMPLETE_CACHE_PROFILE') ?: null);
+        $ttl = (int) (env('UNICORN_AI_COMPLETE_CACHE_TTL') ?: 600);
+        $cacheKey = 'unicorn.ai.complete.' . sha1(
+            json_encode([$driver::class, $mode, $language, $prompt])
+        );
+
         return new CallbackResponse(
-            function (Output $output) use ($driver, $prompt, $mode, $language) {
+            function (Output $output) use ($driver, $prompt, $mode, $language, $cache, $ttl, $cacheKey) {
                 while (ob_get_level() > 0) {
                     ob_end_flush();
                 }
@@ -70,7 +77,31 @@ class AiController
                 };
 
                 try {
-                    $driver->stream($prompt, static fn(string $text) => $emit(['text' => $text]), $mode, $language);
+                    if ($ttl > 0) {
+                        $cached = $cache->get($cacheKey);
+
+                        if (is_string($cached) && $cached !== '') {
+                            $emit(['text' => $cached]);
+
+                            return;
+                        }
+                    }
+
+                    $full = '';
+
+                    $driver->stream(
+                        $prompt,
+                        static function (string $text) use ($emit, &$full) {
+                            $full .= $text;
+                            $emit(['text' => $text]);
+                        },
+                        $mode,
+                        $language
+                    );
+
+                    if ($ttl > 0 && trim($full) !== '') {
+                        $cache->set($cacheKey, $full, $ttl);
+                    }
                 } catch (\Throwable $e) {
                     Logger::error('unicorn/ai', $e, ['mode' => $mode]);
 

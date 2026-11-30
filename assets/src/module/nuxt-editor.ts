@@ -195,9 +195,10 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
   const ai = opts.aiCompleteUrl
     ? createEditorCompletion(
       { Extension, Plugin, PluginKey, Decoration, DecorationSet },
-      async (data: any, onDelta: (delta: string) => void) => {
+      async (data: any, onDelta: (delta: string) => void, signal?: AbortSignal) => {
         const res = await fetch(opts.aiCompleteUrl!, {
           method: 'POST',
+          signal,
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/x-ndjson',
