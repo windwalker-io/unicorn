@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuxt Editor E2E fixture</title>
+</head>
+<body>
+<textarea id="editor"></textarea>
+<script type="module">
+  import { create } from '/src/module/nuxt-editor.ts';
+
+  window.editorFixture = await create('#editor');
+</script>
+</body>
+</html>

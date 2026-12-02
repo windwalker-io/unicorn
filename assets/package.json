@@ -12,6 +12,7 @@
     "dev:assets": "vite build --watch --mode development --config vite.assets.config.ts",
     "build:assets": "vite build --config vite.assets.config.ts",
     "build:prod": "yarn build && yarn build:assets",
+    "test": "jest --runInBand",
     "upgrade": "yarn up '**' -R"
   },
   "sideEffects": false,
@@ -87,7 +88,9 @@
     "@types/sprintf-js": "^1",
     "@vitejs/plugin-vue": "^6.0.1",
     "bootstrap": "^5.3.8",
+    "jest": "^30.5.2",
     "lodash-es": "^4.17.21",
+    "playwright-core": "^1.65.0",
     "punycode": "^2.3.1",
     "qss": "^3.0.0",
     "rimraf": "^6.0.1",

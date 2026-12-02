@@ -10,6 +10,11 @@ export default defineConfig(({ mode }) => {
   const src = resolve('./src').replace(/\\/g, '/');
 
   return {
+    optimizeDeps: {
+      // Nuxt UI loads some editor extensions lazily. Keep their ProseMirror imports
+      // on the same module instances as those already bundled by Vite.
+      include: ['prosemirror-model', 'prosemirror-state', 'prosemirror-view'],
+    },
     resolve: {
       alias: {
         // '@': resolve('./src'),
@@ -124,4 +129,3 @@ export default defineConfig(({ mode }) => {
     ]
   };
 });
-
