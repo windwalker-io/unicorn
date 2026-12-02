@@ -65,7 +65,10 @@ u.nuxtEditor('#editor', {
 
 `context.tiptap` exposes `Node`, `Extension`, `mergeAttributes`, `Plugin`, `PluginKey`, `Decoration` and
 `DecorationSet`, so external code does not need to bundle a second copy of TipTap (which would break schema
-identity). Reference a handler from toolbar/slash items by its `kind`.
+identity). Reference a handler from toolbar, slash, or block-menu items by its `kind`.
+In block-menu items, `to` is a navigation link. The built-in `blockTurnInto` handler uses `blockType` for the
+target node type and `pos` for the block to convert. When the handle points to a list or quote, the command
+converts the text inside that block, not the paragraph after it.
 
 The editor element also fires a `nuxt-editor:create` `CustomEvent` whose `detail` is the TipTap editor instance.
 

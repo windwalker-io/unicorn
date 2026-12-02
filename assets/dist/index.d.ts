@@ -1780,17 +1780,17 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare global {
-    interface Node {
-        __unicorn?: any;
-    }
-}
-
-
 declare module '@windwalker-io/unicorn-next' {
     interface UnicornApp {
         /** @deprecated Only for code generator use. */
         $ui: typeof methods;
+    }
+}
+
+
+declare global {
+    interface Node {
+        __unicorn?: any;
     }
 }
 
@@ -1802,10 +1802,6 @@ declare global {
     var Mark: any;
 }
 
-declare global {
-    var S: any;
-}
-
 
 declare module 'axios' {
     interface AxiosRequestConfig {
@@ -1815,6 +1811,10 @@ declare module 'axios' {
     }
     interface CreateAxiosDefaults {
     }
+}
+
+declare global {
+    var S: any;
 }
 
 

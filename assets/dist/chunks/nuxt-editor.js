@@ -20860,7 +20860,7 @@ function createToolbars(opts, uploadImage, aiLoading = { value: false }) {
 					{
 						kind: "blockTurnInto",
 						pos,
-						to: "paragraph",
+						blockType: "paragraph",
 						label: trans("unicorn.nuxt.editor.action.paragraph"),
 						icon: "i-lucide-type"
 					},
@@ -20872,7 +20872,7 @@ function createToolbars(opts, uploadImage, aiLoading = { value: false }) {
 					].map((level) => ({
 						kind: "blockTurnInto",
 						pos,
-						to: "heading",
+						blockType: "heading",
 						level,
 						label: headingLabel(level),
 						icon: headingIcons[level]
@@ -20880,28 +20880,28 @@ function createToolbars(opts, uploadImage, aiLoading = { value: false }) {
 					{
 						kind: "blockTurnInto",
 						pos,
-						to: "bulletList",
+						blockType: "bulletList",
 						label: trans("unicorn.nuxt.editor.action.bullet.list"),
 						icon: "i-lucide-list"
 					},
 					{
 						kind: "blockTurnInto",
 						pos,
-						to: "orderedList",
+						blockType: "orderedList",
 						label: trans("unicorn.nuxt.editor.action.ordered.list"),
 						icon: "i-lucide-list-ordered"
 					},
 					{
 						kind: "blockTurnInto",
 						pos,
-						to: "blockquote",
+						blockType: "blockquote",
 						label: trans("unicorn.nuxt.editor.action.blockquote"),
 						icon: "i-lucide-text-quote"
 					},
 					{
 						kind: "blockTurnInto",
 						pos,
-						to: "codeBlock",
+						blockType: "codeBlock",
 						label: trans("unicorn.nuxt.editor.action.code.block"),
 						icon: "i-lucide-square-code"
 					}
@@ -25664,7 +25664,7 @@ async function mount(element, options) {
 	loader.style.cssText = "display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:8rem;border:1px solid var(--bs-border-color,#dee2e6);border-radius:.375rem;color:var(--bs-secondary-color,#6c757d);font-size:.875rem;";
 	loader.innerHTML = "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M21 12a9 9 0 1 1-6.2-8.55\"><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 12 12\" to=\"360 12 12\" dur=\"1s\" repeatCount=\"indefinite\"/></path></svg><span>Loading editor...</span>";
 	element.after(loader);
-	const [{ default: UFileUpload }, { default: UAvatar }, { Node, Extension, mergeAttributes }, { Plugin, PluginKey }, { Decoration, DecorationSet }, { TextAlign }, { default: TiptapHighlight }, { TextStyle, Color, BackgroundColor }, { default: TiptapImage }, { default: TiptapCodeBlock }, tableExt, pmTables, pmModel, { VueNodeViewRenderer, NodeViewWrapper, nodeViewProps }, { mapEditorItems }, { default: ui }, locales] = await Promise.all([
+	const [{ default: UFileUpload }, { default: UAvatar }, { Node, Extension, mergeAttributes }, { Plugin, PluginKey, Selection }, { Decoration, DecorationSet }, { TextAlign }, { default: TiptapHighlight }, { TextStyle, Color, BackgroundColor }, { default: TiptapImage }, { default: TiptapCodeBlock }, tableExt, pmTables, pmModel, { VueNodeViewRenderer, NodeViewWrapper, nodeViewProps }, { mapEditorItems }, { default: ui }, locales] = await Promise.all([
 		import("./FileUpload.js"),
 		import("./Avatar.js").then((n) => n.n),
 		import("./dist2.js"),
@@ -25773,16 +25773,26 @@ async function mount(element, options) {
 			}
 		}
 	}, aiLoading) : void 0;
+	function getBlockTextRange(ed, pos) {
+		const { doc } = ed.state;
+		const node = pos == null || pos < 0 || pos >= doc.content.size ? null : doc.nodeAt(pos);
+		if (!node || pos == null || node.isLeaf) return null;
+		const end = pos + node.nodeSize;
+		const from = Selection.findFrom(doc.resolve(pos + 1), 1, true)?.from;
+		const to = Selection.findFrom(doc.resolve(end - 1), -1, true)?.to;
+		return from != null && to != null && from > pos && to < end && from <= to ? {
+			from,
+			to
+		} : null;
+	}
 	const blockTurnInto = {
-		canExecute: (ed, cmd) => cmd?.pos != null && !!ed.state.doc.nodeAt(cmd.pos),
+		canExecute: (ed, cmd) => !!getBlockTextRange(ed, cmd?.pos),
 		execute: (ed, cmd) => {
-			const node = ed.state.doc.nodeAt(cmd.pos);
-			const chain = ed.chain().focus().setTextSelection({
-				from: cmd.pos + 1,
-				to: cmd.pos + node.nodeSize - 1
-			}).clearNodes();
-			switch (cmd.to) {
-				case "heading": return chain.setHeading({ level: cmd.level });
+			const range = getBlockTextRange(ed, cmd?.pos);
+			if (!range) return ed.chain();
+			const chain = ed.chain().focus().setTextSelection(range).clearNodes();
+			switch (cmd.blockType) {
+				case "heading": return chain.setHeading({ level: cmd.level ?? 1 });
 				case "bulletList": return chain.toggleBulletList();
 				case "orderedList": return chain.toggleOrderedList();
 				case "blockquote": return chain.toggleBlockquote();
@@ -25802,7 +25812,7 @@ async function mount(element, options) {
 		...ai?.handlers,
 		blockTurnInto
 	};
-	const { selectedNode, items: blockMenuItems } = useBlockMenu(resolveItems, defaultBlockMenu, mapEditorItems);
+	const { selectedNode, items: blockMenuItems } = useBlockMenu(resolveItems, defaultBlockMenu, (ed, menuItems) => mapEditorItems(ed, menuItems, handlers));
 	const locale = locales[(opts.locale || "").replace("-", "_")] ?? locales.en;
 	const defaultExtensions = [
 		CaptionImage,

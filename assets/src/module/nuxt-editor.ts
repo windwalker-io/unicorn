@@ -108,7 +108,7 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
     { default: UFileUpload },
     { default: UAvatar },
     { Node, Extension, mergeAttributes },
-    { Plugin, PluginKey },
+    { Plugin, PluginKey, Selection },
     { Decoration, DecorationSet },
     { TextAlign },
     { default: TiptapHighlight },
@@ -255,18 +255,38 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
       aiLoading,
     )
     : undefined;
-  // The built-in turn-into handlers act on the current selection, but the drag handle's block may not be selected.
+  function getBlockTextRange(ed: Editor, pos?: number) {
+    const { doc } = ed.state;
+    const node = pos == null || pos < 0 || pos >= doc.content.size ? null : doc.nodeAt(pos);
+
+    if (!node || pos == null || node.isLeaf) {
+      return null;
+    }
+
+    // Inside a list or quote, the wrapper boundaries are not valid text positions.
+    const end = pos + node.nodeSize;
+    const from = Selection.findFrom(doc.resolve(pos + 1), 1, true)?.from;
+    const to = Selection.findFrom(doc.resolve(end - 1), -1, true)?.to;
+
+    return from != null && to != null && from > pos && to < end && from <= to ? { from, to } : null;
+  }
+
   const blockTurnInto = {
-    canExecute: (ed: any, cmd: any) => cmd?.pos != null && !!ed.state.doc.nodeAt(cmd.pos),
-    execute: (ed: any, cmd: any) => {
-      const node = ed.state.doc.nodeAt(cmd.pos);
+    canExecute: (ed: Editor, cmd: { pos?: number }) => !!getBlockTextRange(ed, cmd?.pos),
+    execute: (ed: Editor, cmd: { pos?: number; blockType: string; level?: 1 | 2 | 3 | 4 }) => {
+      const range = getBlockTextRange(ed, cmd?.pos);
+
+      if (!range) {
+        return ed.chain();
+      }
+
       const chain = ed.chain().focus()
-        .setTextSelection({ from: cmd.pos + 1, to: cmd.pos + node.nodeSize - 1 })
+        .setTextSelection(range)
         .clearNodes();
 
-      switch (cmd.to) {
+      switch (cmd.blockType) {
         case 'heading':
-          return chain.setHeading({ level: cmd.level });
+          return chain.setHeading({ level: cmd.level ?? 1 });
         case 'bulletList':
           return chain.toggleBulletList();
         case 'orderedList':
@@ -289,7 +309,11 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
     blockTurnInto,
   };
 
-  const { selectedNode, items: blockMenuItems } = useBlockMenu(resolveItems, defaultBlockMenu, mapEditorItems);
+  const { selectedNode, items: blockMenuItems } = useBlockMenu(
+    resolveItems,
+    defaultBlockMenu,
+    (ed, menuItems) => mapEditorItems(ed, menuItems, handlers),
+  );
 
   // Pick the Nuxt UI locale from options, fallback to English.
   const localeKey = (opts.locale || '').replace('-', '_');
