@@ -1237,8 +1237,8 @@ var UnicornApp = class extends (/*@__PURE__*/ Mixin(EventMixin)) {
 		this.waits = [];
 		return promise;
 	}
-	macro(name, prop) {
-		if (this[name]) throw new Error(`Macro: ${name} already exists.`);
+	macro(name, prop, options = {}) {
+		if (!options.override && this[name]) throw new Error(`Macro: ${name} already exists.`);
 		this[name] = prop;
 		return this;
 	}
@@ -1335,10 +1335,13 @@ var useInject = (id, def) => {
 function pushUnicornToGlobal(app) {
 	window.u = app ?? useUnicorn();
 }
-function useMacro(name, prop) {
+function useMacro(name, prop, options) {
 	const app = useUnicorn();
-	if (typeof name === "string") app.macro(name, prop);
-	else for (const k in name) app.macro(k, name[k]);
+	if (typeof name === "string") app.macro(name, prop, options);
+	else {
+		options = prop;
+		for (const k in name) app.macro(k, name[k], options);
+	}
 	return app;
 }
 async function useLegacy(app) {

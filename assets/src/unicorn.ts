@@ -1,4 +1,4 @@
-import { InjectionKey, UnicornApp } from './app';
+import { InjectionKey, MacroOptions, UnicornApp } from './app';
 import { polyfill } from './polyfill';
 import { Dictionary } from './types';
 import { removeCloak } from './utilities';
@@ -47,19 +47,22 @@ export function pushUnicornToGlobal(app?: UnicornApp) {
   window.u = app ?? useUnicorn();
 }
 
-export function useMacro<T extends Dictionary>(name: T): T;
+export function useMacro<T extends Dictionary>(name: T, options?: MacroOptions): T;
 export function useMacro<N extends string, T extends any>(
   name: N,
-  prop: T
+  prop: T,
+  options?: MacroOptions
 ): { [K in N]: T };
-export function useMacro(name: string | Dictionary, prop?: any): any {
+export function useMacro(name: string | Dictionary, prop?: any, options?: MacroOptions): any {
   const app = useUnicorn();
 
   if (typeof name === 'string') {
-    app.macro(name, prop!);
+    app.macro(name, prop!, options);
   } else {
+    options = prop;
+
     for (const k in name) {
-      app.macro(k, name[k]!);
+      app.macro(k, name[k]!, options);
     }
   }
 

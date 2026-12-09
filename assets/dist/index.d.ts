@@ -554,6 +554,10 @@ declare type ListItems = Record<string, any>[];
 
 export declare function loadAlpine(callback?: Nullable<AlpinePrepareCallback>): Promise<Alpine_2>;
 
+declare interface MacroOptions {
+    override?: boolean;
+}
+
 export declare function mark(selector?: string | HTMLElement, keyword?: string, options?: Record<string, any>): Promise<any>;
 
 declare type MaybeGroupedListItems = Record<string, ListItems> | ListItems;
@@ -1175,7 +1179,7 @@ export declare class UnicornApp extends UnicornApp_base implements EventAwareInt
     provide<T>(id: InjectionKey<T>, value: any): this;
     wait(callback: Function): Promise<any>;
     completed(): Promise<any[]>;
-    macro(name: string, prop: any): this;
+    macro(name: string, prop: any, options?: MacroOptions): this;
 }
 
 declare const UnicornApp_base: Class<any[], EventMixin, typeof EventMixin>;
@@ -1649,9 +1653,9 @@ export declare function useListDependent(): Promise<ListDependentModule>;
 
 export declare function useListDependent(element: string | HTMLSelectElement, dependent?: Nullable<string | HTMLSelectElement>, options?: Partial<ListDependentOptions>): Promise<ListDependent>;
 
-export declare function useMacro<T extends Dictionary>(name: T): T;
+export declare function useMacro<T extends Dictionary>(name: T, options?: MacroOptions): T;
 
-export declare function useMacro<N extends string, T extends any>(name: N, prop: T): {
+export declare function useMacro<N extends string, T extends any>(name: N, prop: T, options?: MacroOptions): {
     [K in N]: T;
 };
 
@@ -1786,10 +1790,9 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare module '@windwalker-io/unicorn-next' {
-    interface UnicornApp {
-        /** @deprecated Only for code generator use. */
-        $ui: typeof methods;
+declare global {
+    interface Node {
+        __unicorn?: any;
     }
 }
 
@@ -1802,14 +1805,16 @@ declare global {
 }
 
 
-declare global {
-    interface Node {
-        __unicorn?: any;
+declare module '@windwalker-io/unicorn-next' {
+    interface UnicornApp {
+        /** @deprecated Only for code generator use. */
+        $ui: typeof methods;
     }
 }
 
+
 declare global {
-    var S: any;
+    var tinymce: TinyMCE;
 }
 
 
@@ -1823,9 +1828,8 @@ declare module 'axios' {
     }
 }
 
-
 declare global {
-    var tinymce: TinyMCE;
+    var S: any;
 }
 
 

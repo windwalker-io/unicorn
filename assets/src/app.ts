@@ -7,6 +7,10 @@ import { Constructor, UnicornPlugin } from './types';
 
 export type InjectionKey<T = any> = string | symbol | Constructor<T>;
 
+export interface MacroOptions {
+  override?: boolean;
+}
+
 export interface UnicornApp extends EventAwareInterface {}
 
 export class UnicornApp extends Mixin(EventMixin) implements EventAwareInterface {
@@ -116,8 +120,8 @@ export class UnicornApp extends Mixin(EventMixin) implements EventAwareInterface
     return promise;
   }
 
-  macro(name: string, prop: any) {
-    if ((this as any)[name]) {
+  macro(name: string, prop: any, options: MacroOptions = {}) {
+    if (!options.override && (this as any)[name]) {
       throw new Error(`Macro: ${name} already exists.`);
     }
 
