@@ -1843,11 +1843,11 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare module '@windwalker-io/unicorn-next' {
-    interface UnicornApp {
-        /** @deprecated Only for code generator use. */
-        $ui: typeof methods;
-    }
+declare global {
+    var Alpine: AlpineGlobal;
+    var TomSelect: typeof TomSelectGlobal;
+    var Spectrum: typeof SpectrumGlobal;
+    var Mark: any;
 }
 
 
@@ -1858,11 +1858,20 @@ declare global {
 }
 
 
+declare module '@windwalker-io/unicorn-next' {
+    interface UnicornApp {
+        /** @deprecated Only for code generator use. */
+        $ui: typeof methods;
+    }
+}
+
 declare global {
-    var Alpine: AlpineGlobal;
-    var TomSelect: typeof TomSelectGlobal;
-    var Spectrum: typeof SpectrumGlobal;
-    var Mark: any;
+    var S: any;
+}
+
+
+declare global {
+    var tinymce: TinyMCE;
 }
 
 
@@ -1876,10 +1885,6 @@ declare module 'axios' {
     }
 }
 
-declare global {
-    var S: any;
-}
-
 
 declare global {
     export interface Window {
@@ -1892,9 +1897,4 @@ declare global {
     export interface Window {
         bootstrap: typeof bootstrap;
     }
-}
-
-
-declare global {
-    var tinymce: TinyMCE;
 }

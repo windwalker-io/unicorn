@@ -1,6 +1,6 @@
 {
   "name": "@windwalker-io/unicorn-next",
-  "version": "0.1.24",
+  "version": "0.1.25",
   "description": "Unicorn framework js library",
   "type": "module",
   "typings": "dist/index.d.ts",
@@ -89,6 +89,7 @@
     "@types/sprintf-js": "^1",
     "@vitejs/plugin-vue": "^6.0.1",
     "bootstrap": "^5.3.8",
+    "bootstrap6": "npm:bootstrap@^6.0.0-alpha.2",
     "jest": "^30.5.2",
     "lodash-es": "^4.17.21",
     "playwright-core": "^1.65.0",
@@ -112,13 +113,13 @@
     "bootstrap": "^5||^6"
   },
   "peerDependenciesMeta": {
+    "@floating-ui/dom": {
+      "optional": true
+    },
     "bootstrap": {
       "optional": true
     },
     "vanilla-calendar-pro": {
-      "optional": true
-    },
-    "@floating-ui/dom": {
       "optional": true
     }
   },

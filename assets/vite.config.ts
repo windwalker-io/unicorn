@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => {
         formats: ['es'],
       },
       rollupOptions: {
+        // Do not use `build.watch` for this: any non-null value turns a plain build into watch mode.
+        // dts / clear-files write into dist during a build; watching it causes endless rebuilds.
+        watch: { exclude: ['dist/**', '**/dist/**'] },
         // preserveEntrySignatures: 'strict',
         // input: {
         //   unicorn: 'src/unicorn/unicorn.ts',
@@ -89,10 +92,6 @@ export default defineConfig(({ mode }) => {
         ]
       },
       outDir: 'dist',
-      watch: {
-        // dts / clear-files write into dist during a build; watching it causes endless rebuilds.
-        exclude: ['dist/**', '**/dist/**'],
-      },
       emptyOutDir: false,
       sourcemap: true,
       minify: false,
