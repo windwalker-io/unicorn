@@ -179,3 +179,14 @@ u.nuxtEditor('#editor', {
 ```
 
 `context.tiptap` shares `Node, Extension, mergeAttributes, Plugin, PluginKey, Decoration, DecorationSet` so external code needn't bundle a second TipTap. Use a handler's `kind` in `toolbars` items to trigger it.
+
+## Height and scrolling
+
+```php
+$field->options(new NuxtFieldOptions(height: 500));                          // fixed 500px, content scrolls inside
+$field->options(new NuxtFieldOptions(height: '60vh'));                       // any CSS length
+$field->options(new NuxtFieldOptions(autoHeight: true, height: 200));        // grows with content, min 200px
+$field->options(new NuxtFieldOptions(autoHeight: true, maxHeight: '70vh'));  // grows, scrolls after 70vh
+```
+
+`height` defaults to `400px`. The fixed toolbar stays outside the scroll area. `maxHeight` only applies with `autoHeight`.

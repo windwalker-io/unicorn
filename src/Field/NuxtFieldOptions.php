@@ -179,6 +179,19 @@ class NuxtFieldOptions implements \JsonSerializable
          * Class(es) set on every table. Null: `table table-bordered`; empty string: no class.
          */
         public ?string $tableClass = null,
+        /**
+         * Height of the content area (int = px, or any CSS length like `50vh`). Content scrolls inside it.
+         * Null: `400px`.
+         */
+        public int|string|null $height = null,
+        /**
+         * Grow with the content instead of scrolling. `height` then acts as the minimum height.
+         */
+        public ?bool $autoHeight = null,
+        /**
+         * Only with `autoHeight`: the height at which the content starts to scroll. Null: unlimited.
+         */
+        public int|string|null $maxHeight = null,
     ) {}
 
     public function merge(mixed $values, bool $recursive = false, bool $ignoreNulls = false): static
@@ -249,6 +262,9 @@ class NuxtFieldOptions implements \JsonSerializable
      *           codeBlockAliases?: array<string, string>,
      *           tableColors?: array<string, string>,
      *           tableClass?: string,
+     *           height?: int|string,
+     *           autoHeight?: bool,
+     *           maxHeight?: int|string,
      *           ...
      *           }
      */

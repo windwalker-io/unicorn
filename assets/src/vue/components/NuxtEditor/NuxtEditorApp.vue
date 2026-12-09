@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 // @ts-ignore
 import UApp from '@nuxt/ui/components/App.vue';
 // @ts-ignore
@@ -14,7 +15,7 @@ import type { EditorCustomHandlers } from '@nuxt/ui';
 import type { DragHandleNode, Editor, Locale, NuxtEditorItems } from './types';
 
 // Root of the Nuxt editor: UApp > UEditor, with toolbars and the drag handle in the editor slot.
-defineProps<{
+const props = defineProps<{
   modelValue: Content;
   format: 'html' | 'markdown' | 'json';
   editable: boolean;
@@ -25,6 +26,9 @@ defineProps<{
   handlers: EditorCustomHandlers;
   editorProps?: Record<string, any>;
   items: NuxtEditorItems;
+  height?: string;
+  autoHeight?: boolean;
+  maxHeight?: string;
 }>();
 
 const emit = defineEmits<{
@@ -32,6 +36,17 @@ const emit = defineEmits<{
   'create': [editor: Editor];
   'node-change': [node: DragHandleNode];
 }>();
+
+// Fixed mode: the content area has `height` and scrolls inside it.
+// Auto mode: it grows with the content, `height` is the minimum and `maxHeight` (optional) is where it starts to scroll.
+const sizeStyle = computed(() => ({
+  '--nuxt-editor-height': props.height || '400px',
+  '--nuxt-editor-max-height': props.maxHeight || 'none',
+}));
+const contentClass = computed(() => [
+  'overflow-y-auto',
+  props.autoHeight ? 'min-h-(--nuxt-editor-height) max-h-(--nuxt-editor-max-height)' : 'h-(--nuxt-editor-height)',
+].join(' '));
 
 const linkAutoSelect = useLinkAutoSelect();
 
@@ -43,6 +58,7 @@ function onCreate(editor: Editor) {
 
 <template>
   <UApp :locale="locale" :portal="portal">
+   <div :style="sizeStyle" class="border border-default rounded-md overflow-hidden">
     <UEditor
       v-slot="{ editor, handlers: editorHandlers }"
       :model-value="modelValue"
@@ -54,7 +70,7 @@ function onCreate(editor: Editor) {
       :placeholder="trans('unicorn.nuxt.editor.field.editor.placeholder')"
       :editable="editable"
       class="w-full"
-      :ui="{ base: 'p-4 pl-16 sm:p-4 sm:pl-16 min-h-48 border border-default rounded-md' }"
+      :ui="{ content: contentClass, base: 'p-4 pl-16 sm:p-4 sm:pl-16 min-h-full bg-(--nuxt-editor-bg)' }"
       v-bind="editorProps"
       @update:model-value="emit('update:modelValue', $event)"
     >
@@ -77,5 +93,6 @@ function onCreate(editor: Editor) {
         />
       </template>
     </UEditor>
+   </div>
   </UApp>
 </template>

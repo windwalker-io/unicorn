@@ -78,6 +78,12 @@ export interface NuxtEditorOptions {
   tableColors?: Record<string, string>;
   /** Class(es) set on every table. Default `table table-bordered`; empty string: none. */
   tableClass?: string;
+  /** Height of the content area (number = px, or any CSS length). Content scrolls inside it. Default `400px`. */
+  height?: string | number;
+  /** Grow with the content instead of scrolling: `height` becomes the minimum height. */
+  autoHeight?: boolean;
+  /** Only with `autoHeight`: the height at which the content starts to scroll. */
+  maxHeight?: string | number;
   unicorn?: { stack_name?: string };
   [key: string]: any;
 }

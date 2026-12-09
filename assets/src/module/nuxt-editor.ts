@@ -378,6 +378,9 @@ async function mount(element: HTMLTextAreaElement, options: NuxtEditorOptions): 
         handlers,
         editorProps: opts.props,
         items,
+        height: cssSize(opts.height),
+        autoHeight: !!opts.autoHeight,
+        maxHeight: cssSize(opts.maxHeight),
         'onUpdate:modelValue': update,
         onNodeChange: (node: DragHandleNode) => {
           selectedNode.value = node;
@@ -445,4 +448,13 @@ function parseValue(value: string, format: string) {
   }
 
   return value;
+}
+
+/** A plain number (or numeric string) means px. */
+function cssSize(value?: string | number | null): string | undefined {
+  if (value == null || value === '') {
+    return undefined;
+  }
+
+  return /^\d+(\.\d+)?$/.test(String(value)) ? `${value}px` : String(value);
 }

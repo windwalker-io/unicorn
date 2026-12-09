@@ -53,7 +53,7 @@ const colorMenu = (item: any) => {
     v-if="fixedItems.length"
     :editor="editor"
     :items="fixedItems"
-    class="border-b border-default py-2 overflow-x-auto"
+    class="border-b border-default py-2 overflow-x-auto bg-(--nuxt-editor-bg)"
   >
     <template #link><LinkPopover :editor="editor" /></template>
     <template #video><VideoPopover :editor="editor" /></template>

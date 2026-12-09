@@ -57,6 +57,8 @@ export function createShadowHost(css: string, extra: ShadowExtraCss = {}) {
   }
 
   const portal = document.createElement('div');
+  // Keep menus/popovers above the editor's floating drag handle.
+  portal.style.cssText = 'position: relative; z-index: 100;';
   const root = document.createElement('div');
   root.className = 'nuxt-ui-root';
   shadow.append(root, portal);

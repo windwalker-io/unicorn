@@ -31985,7 +31985,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
 			key: 0,
 			editor: $props.editor,
 			items: $props.fixedItems,
-			class: "border-b border-default py-2 overflow-x-auto"
+			class: "border-b border-default py-2 overflow-x-auto bg-(--nuxt-editor-bg)"
 		}, {
 			link: withCtx(() => [createVNode($setup["LinkPopover"], { editor: $props.editor }, null, 8, ["editor"])]),
 			video: withCtx(() => [createVNode($setup["VideoPopover"], { editor: $props.editor }, null, 8, ["editor"])]),
@@ -32264,7 +32264,10 @@ var NuxtEditorApp_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ de
 		extensions: {},
 		handlers: {},
 		editorProps: {},
-		items: {}
+		items: {},
+		height: {},
+		autoHeight: { type: Boolean },
+		maxHeight: {}
 	},
 	emits: [
 		"update:modelValue",
@@ -32273,14 +32276,23 @@ var NuxtEditorApp_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ de
 	],
 	setup(__props, { expose: __expose, emit: __emit }) {
 		__expose();
+		const props = __props;
 		const emit = __emit;
+		const sizeStyle = computed(() => ({
+			"--nuxt-editor-height": props.height || "400px",
+			"--nuxt-editor-max-height": props.maxHeight || "none"
+		}));
+		const contentClass = computed(() => ["overflow-y-auto", props.autoHeight ? "min-h-(--nuxt-editor-height) max-h-(--nuxt-editor-max-height)" : "h-(--nuxt-editor-height)"].join(" "));
 		const linkAutoSelect = useLinkAutoSelect();
 		function onCreate(editor) {
 			linkAutoSelect.bind(editor);
 			emit("create", editor);
 		}
 		const __returned__ = {
+			props,
 			emit,
+			sizeStyle,
+			contentClass,
 			linkAutoSelect,
 			onCreate,
 			UApp: App_default,
@@ -32306,7 +32318,10 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		locale: $props.locale,
 		portal: $props.portal
 	}, {
-		default: withCtx(() => [createVNode($setup["UEditor"], mergeProps({
+		default: withCtx(() => [createElementVNode("div", {
+			style: normalizeStyle($setup.sizeStyle),
+			class: "border border-default rounded-md overflow-hidden"
+		}, [createVNode($setup["UEditor"], mergeProps({
 			"model-value": $props.modelValue,
 			"content-type": $props.format,
 			handlers: $props.handlers,
@@ -32316,7 +32331,10 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 			placeholder: $setup.trans("unicorn.nuxt.editor.field.editor.placeholder"),
 			editable: $props.editable,
 			class: "w-full",
-			ui: { base: "p-4 pl-16 sm:p-4 sm:pl-16 min-h-48 border border-default rounded-md" }
+			ui: {
+				content: $setup.contentClass,
+				base: "p-4 pl-16 sm:p-4 sm:pl-16 min-h-full bg-(--nuxt-editor-bg)"
+			}
 		}, $props.editorProps, { "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.emit("update:modelValue", $event)) }), {
 			default: withCtx(({ editor, handlers: editorHandlers }) => [createVNode($setup["EditorReady"], {
 				editor,
@@ -32359,8 +32377,9 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 			"handlers",
 			"extensions",
 			"placeholder",
-			"editable"
-		])]),
+			"editable",
+			"ui"
+		])], 4)]),
 		_: 1
 	}, 8, ["locale", "portal"]);
 }

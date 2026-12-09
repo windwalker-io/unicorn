@@ -35,6 +35,8 @@
   --ui-text-dimmed: var(--bs-tertiary-color, #adb5bd);
   --ui-text-inverted: var(--bs-body-bg, #fff);
   --ui-bg-inverted: var(--bs-emphasis-color, #212529);
+  /* Toolbar / content background. White by default; override with `--nuxt-editor-bg` on the host or a parent. */
+  --nuxt-editor-bg: #fff;
   font-family: var(--bs-body-font-family, inherit);
 }
 

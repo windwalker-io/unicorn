@@ -685,6 +685,12 @@ declare interface NuxtEditorOptions {
     tableColors?: Record<string, string>;
     /** Class(es) set on every table. Default `table table-bordered`; empty string: none. */
     tableClass?: string;
+    /** Height of the content area (number = px, or any CSS length). Content scrolls inside it. Default `400px`. */
+    height?: string | number;
+    /** Grow with the content instead of scrolling: `height` becomes the minimum height. */
+    autoHeight?: boolean;
+    /** Only with `autoHeight`: the height at which the content starts to scroll. */
+    maxHeight?: string | number;
     unicorn?: {
         stack_name?: string;
     };
@@ -1780,14 +1786,6 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare global {
-    var Alpine: AlpineGlobal;
-    var TomSelect: typeof TomSelectGlobal;
-    var Spectrum: typeof SpectrumGlobal;
-    var Mark: any;
-}
-
-
 declare module '@windwalker-io/unicorn-next' {
     interface UnicornApp {
         /** @deprecated Only for code generator use. */
@@ -1797,9 +1795,21 @@ declare module '@windwalker-io/unicorn-next' {
 
 
 declare global {
+    var Alpine: AlpineGlobal;
+    var TomSelect: typeof TomSelectGlobal;
+    var Spectrum: typeof SpectrumGlobal;
+    var Mark: any;
+}
+
+
+declare global {
     interface Node {
         __unicorn?: any;
     }
+}
+
+declare global {
+    var S: any;
 }
 
 
@@ -1813,8 +1823,9 @@ declare module 'axios' {
     }
 }
 
+
 declare global {
-    var S: any;
+    var tinymce: TinyMCE;
 }
 
 
@@ -1822,9 +1833,4 @@ declare global {
     export interface Window {
         bootstrap: typeof bootstrap;
     }
-}
-
-
-declare global {
-    var tinymce: TinyMCE;
 }
