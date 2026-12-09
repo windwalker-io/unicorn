@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import { Modal } from 'bootstrap';
 import { computed, getCurrentInstance, inject, onMounted, onUnmounted, provide, ref, useTemplateRef, watch } from 'vue';
 import { useHttpClient } from '../../../composable';
-import { forceArray } from '../../../service';
+import { forceArray, useUITheme } from '../../../service';
 import { MaybeArray, ModalTreeSource, SearchMatcher, TitleGetter, TreeNode, ValueGetter } from '../../../types';
 import { flattenChildren } from '../../../utilities';
 import TreeItem from './TreeItem.vue';
@@ -43,17 +42,20 @@ const loading = ref(false);
 const multiple = inject<boolean>('multiple', false);
 const modalElement = useTemplateRef<HTMLDivElement>('modal')
 
-let $modal: Modal;
+let $modal = useUITheme().modal;
 
 onMounted(() => {
-  $modal = Modal.getOrCreateInstance(modalElement.value!);
   modalElement.value!.addEventListener('show.bs.modal', onShow);
   modalElement.value!.addEventListener('hide.bs.modal', onHide);
+  modalElement.value!.addEventListener('show.bs.dialog', onShow);
+  modalElement.value!.addEventListener('hide.bs.dialog', onHide);
 });
 
 onUnmounted(() => {
   modalElement.value!.removeEventListener('show.bs.modal', onShow);
   modalElement.value!.removeEventListener('hide.bs.modal', onHide);
+  modalElement.value!.removeEventListener('show.bs.dialog', onShow);
+  modalElement.value!.removeEventListener('hide.bs.dialog', onHide);
 });
 
 // Items
@@ -145,9 +147,9 @@ async function loadItems() {
 // Modal Control
 watch(() => props.open, (v) => {
   if (v) {
-    $modal.show();
+    $modal.show(modalElement.value!);
   } else {
-    $modal.hide();
+    $modal.hide(modalElement.value!);
   }
 });
 

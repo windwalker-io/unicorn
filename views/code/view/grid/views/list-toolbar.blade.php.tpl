@@ -33,7 +33,7 @@ use Windwalker\Form\Form;
 
 <div x-title="toolbar" x-data="{ form: $store.grid.form, grid: $store.grid }" class="l-toolbar">
     {{-- Create --}}
-    <a class="btn btn-primary btn-sm uni-btn-new"
+    <a class="btn btn-primary btn-solid theme-primary btn-sm uni-btn-new"
         href="{{ $nav->to('{% snake($name) %}_edit')->var('new', 1) }}"
         style="min-width: 150px"
     >
@@ -42,7 +42,7 @@ use Windwalker\Form\Form;
     </a>
 
     {{-- Duplicate --}}
-    <button type="button" class="btn btn-info btn-sm uni-btn-duplicate"
+    <button type="button" class="btn btn-info btn-solid theme-info btn-sm uni-btn-duplicate"
         @click="grid.form.post()"
     >
         <i class="fa fa-clone"></i>
@@ -62,7 +62,7 @@ use Windwalker\Form\Form;
 
     @if ($form?->countFields(null, 'batch'))
         {{-- Batch --}}
-        <button type="button" class="btn btn-dark btn-sm uni-btn-batch"
+        <button type="button" class="btn btn-dark btn-solid theme-dark btn-sm uni-btn-batch"
             @click="grid.validateChecked(null, function () {
                 document.querySelector('#batch-modal').showModal();
             })"
@@ -73,7 +73,7 @@ use Windwalker\Form\Form;
     @endif
 
     {{-- Delete --}}
-    <button type="button" class="btn btn-outline-danger btn-sm uni-btn-delete"
+    <button type="button" class="btn btn-outline-danger btn-outline theme-danger btn-sm uni-btn-delete"
         @click="grid.deleteList()"
     >
         <i class="fa fa-trash"></i>

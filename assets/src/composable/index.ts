@@ -20,5 +20,6 @@ export * from './useTomSelect';
 export * from './useTinymce';
 export * from './useNuxtEditor';
 export * from './useUIBootstrap5';
+export * from './useUIBootstrap6';
 export * from './useUniDirective';
 export * from './useValidation';

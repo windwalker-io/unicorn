@@ -74,13 +74,6 @@ $legacy-buttons: (
 
 }
 
-// Custom elements inside the flex `.page` would otherwise take layout space.
-uni-iframe-modal {
-  position: absolute;
-  inline-size: 0;
-  block-size: 0;
-}
-
 // BS5 Alert has margin-bottoms
 .alert {
   margin-bottom: 1rem;
@@ -406,4 +399,19 @@ $legacy-alerts: (
       }
     }
   }
+}
+
+// Unicorn
+// ---------------------------
+
+// Custom elements inside the flex `.page` would otherwise take layout space.
+uni-iframe-modal {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.unicorn-switch .switch-slider::before {
+  left: 0;
+  bottom: 5px;
 }

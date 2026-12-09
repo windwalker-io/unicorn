@@ -1,8 +1,7 @@
-import { Modal } from "bootstrap";
 import { computed, createApp, defineComponent, getCurrentInstance, nextTick, onMounted, ref, useTemplateRef } from "vue";
 import { VueDraggable } from "vue-draggable-plus";
 import { ItemCard, ItemCardPlaceholder, MultiUploader, createItem } from "vue-multi-uploader";
-import { injectCssToDocument, useStack } from "../unicorn.js";
+import { injectCssToDocument, useStack, useUITheme } from "../unicorn.js";
 import { t as data } from "./data.js";
 import { n as forceArray } from "./helper.js";
 import { t as mergeDeep } from "./arr.js";
@@ -111,8 +110,9 @@ function createAppInstance(opt, tmpl, el) {
 					item,
 					i
 				});
+				const uiTheme = useUITheme();
 				nextTick().then(() => {
-					Modal.getOrCreateInstance(modal.value).show();
+					uiTheme.modal.show(modal.value);
 				});
 			}
 			function metaSave() {

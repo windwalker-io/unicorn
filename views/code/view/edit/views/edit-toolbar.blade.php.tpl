@@ -28,7 +28,7 @@ use Windwalker\Core\Router\SystemUri;
 
 <div x-title="toolbar" x-data="{ form: $store.form }" class="l-toolbar">
     {{-- Save --}}
-    <button type="button" class="btn btn-success btn-sm uni-btn-save"
+    <button type="button" class="btn btn-success btn-solid theme-success btn-sm uni-btn-save"
         data-task="save"
         @click="form.post();"
         style="width: 150px"
@@ -38,7 +38,7 @@ use Windwalker\Core\Router\SystemUri;
     </button>
 
     {{-- Save2Close --}}
-    <button type="button" class="btn btn-primary btn-sm uni-btn-save2close"
+    <button type="button" class="btn btn-primary btn-solid theme-primary btn-sm uni-btn-save2close"
         data-task="save"
         @click="form.post(null, { task: 'save2close' });">
         <span class="fa fa-check"></span>
@@ -46,7 +46,7 @@ use Windwalker\Core\Router\SystemUri;
     </button>
 
     {{-- Cancel --}}
-    <a class="btn btn-default btn-outline-secondary btn-sm uni-btn-cancel"
+    <a class="btn btn-outline-secondary btn-outline theme-secondary btn-sm uni-btn-cancel"
         href="{{ $nav->to('{% snake($name) %}_list') }}">
         <span class="fa fa-times"></span>
         @lang('unicorn.toolbar.cancel')

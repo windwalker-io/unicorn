@@ -30,6 +30,19 @@ var UIBootstrap5 = class {
 		const container = selectOne(".c-messages-container");
 		if (container) container.innerHTML = "";
 	}
+	modal = {
+		show: async (selector, options) => {
+			const modal = selectOne(selector);
+			if (!modal) throw new Error("Modal element not found");
+			this.bootstrap.Modal.getOrCreateInstance(modal, options).show();
+		},
+		hide: async (selector) => {
+			const modal = selectOne(selector);
+			if (!modal) throw new Error("Modal element not found");
+			const bsModal = this.bootstrap.Modal.getOrCreateInstance(modal);
+			if (bsModal) bsModal.hide();
+		}
+	};
 	async keepTab(selector, options = {}) {
 		const module = await import("./keep-tab.js");
 		await module.ready;

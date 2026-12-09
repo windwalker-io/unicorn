@@ -1,9 +1,8 @@
 import { t as data } from "./data.js";
-import { useCssImport, useHttpClient } from "../unicorn.js";
+import { useCssImport, useHttpClient, useUITheme } from "../unicorn.js";
 import { Fragment, Transition, TransitionGroup, computed, createApp, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, h, inject, mergeProps, nextTick, normalizeClass, normalizeStyle, onBeforeUpdate, onMounted, onUnmounted, openBlock, provide, ref, renderList, toDisplayString, unref, useTemplateRef, vModelDynamic, vModelText, vShow, watch, withCtx, withDirectives, withModifiers } from "vue";
 import { t as cloneDeep } from "./cloneDeep.js";
 import { n as forceArray } from "./helper.js";
-import { Modal } from "bootstrap";
 import { t as _plugin_vue_export_helper_default } from "./_plugin-vue_export-helper.js";
 // src/utilities/tree.ts
 function flattenChildren(children) {
@@ -437,15 +436,18 @@ var TreeModal_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ define
 		const loading = ref(false);
 		const multiple = inject("multiple", false);
 		const modalElement = useTemplateRef("modal");
-		let $modal;
+		let $modal = useUITheme().modal;
 		onMounted(() => {
-			$modal = Modal.getOrCreateInstance(modalElement.value);
 			modalElement.value.addEventListener("show.bs.modal", onShow);
 			modalElement.value.addEventListener("hide.bs.modal", onHide);
+			modalElement.value.addEventListener("show.bs.dialog", onShow);
+			modalElement.value.addEventListener("hide.bs.dialog", onHide);
 		});
 		onUnmounted(() => {
 			modalElement.value.removeEventListener("show.bs.modal", onShow);
 			modalElement.value.removeEventListener("hide.bs.modal", onHide);
+			modalElement.value.removeEventListener("show.bs.dialog", onShow);
+			modalElement.value.removeEventListener("hide.bs.dialog", onHide);
 		});
 		const nodes = ref([]);
 		const selectedNodes = ref([]);
@@ -492,8 +494,8 @@ var TreeModal_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ define
 			}
 		}
 		watch(() => props.open, (v) => {
-			if (v) $modal.show();
-			else $modal.hide();
+			if (v) $modal.show(modalElement.value);
+			else $modal.hide(modalElement.value);
 		});
 		async function onShow() {
 			await loadItems();

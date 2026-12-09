@@ -11,10 +11,9 @@ import { t as en_default } from "./en.js";
 import { t as defu } from "./defu.js";
 import { $n as Decoration, Dn as nodeInputRule, Er as NodeRange$1, Fn as renderNestedMarkdownContent, Gn as textblockTypeInputRule, Ht as isFirefox, Jn as history, Jt as isNodeEmpty, M as canInsertNode, N as combineTransactionSteps, Nn as posToDOMRect, Ot as getText, Q as findChildrenInRange, Qn as keydownHandler, Rt as isAtEndOfNode, Sr as Fragment$1, T as PasteRule, Tr as Node$1, Xn as redo$1, Y as escapeForRegEx, Yn as isHistoryTransaction, Yt as isNodeSelection, Zn as undo$1, _ as InputRule, _r as dropPoint, _t as getNodeAtPosition, a as createColorMenu, ar as joinTextblockForward, bn as markInputRule, bt as getPreviousBlockSibling, cr as NodeSelection, dr as Selection$1, dt as getExtensionField, er as DecorationSet, fr as SelectionRange, gn as isTextSelection, gt as getMarksBetween, hr as ReplaceStep, i as parseEmbedInput, ir as joinTextblockBackward, j as callOrReturn, jr as Slice, jt as getTextSerializersFromSchema, lr as Plugin, lt as getChangedRanges, m as Extension, n as Markdown, o as resolveColors, pr as TextSelection, qn as wrappingInputRule, qt as isNodeActive, r as attrsOf, s as toBackground, st as getAttributes, ur as PluginKey, wn as mergeAttributes, x as Node$2, xn as markPasteRule, y as Mark, yt as getNodeType, z as createInlineMarkdownSpec, zt as isAtStartOfNode } from "./nuxt-editor.js";
 import { n as src_default$7 } from "./dist5.js";
-import { a as flip, c as limitShift, d as size$2, f as getNodeName, i as computePosition, l as offset, n as autoPlacement, o as hide, p as isNode$1, r as autoUpdate, s as inline, t as arrow$3, u as shift } from "./floating-ui.dom.js";
+import { a as autoPlacement, c as flip, d as limitShift, f as offset, g as isNode$1, h as getNodeName, i as arrow$3, l as hide, m as size$2, n as createHandlers, o as autoUpdate, p as shift, s as computePosition, t as buildFloatingUIMiddleware, u as inline } from "./editor.js";
 import { t as CodeBlock } from "./dist3.js";
 import { i as useEditor, n as VueRenderer, t as EditorContent } from "./dist9.js";
-import { n as createHandlers, t as buildFloatingUIMiddleware } from "./editor.js";
 import { n as trans } from "./lang.js";
 import { n as CellSelection } from "./tables.js";
 // ../../../../node_modules/reka-ui/dist/shared/getActiveElement.js

@@ -1,4 +1,4 @@
-import { useUniDirective } from "../unicorn.js";
+import { useUITheme, useUniDirective } from "../unicorn.js";
 import { t as mergeDeep } from "./arr.js";
 // src/module/iframe-modal.ts
 var BS6_DIALOG_SIZES = [
@@ -122,12 +122,10 @@ function useBs5ModalHandler() {
 			const dialog = instance.modalElement.querySelector(".modal-dialog");
 			dialog.classList.remove("modal-xxl", "modal-xl", "modal-lg", "modal-sm", "modal-xs");
 			dialog.classList.add(sizeClassName);
-			const { Modal } = await import("bootstrap");
-			Modal.getOrCreateInstance(instance.modalElement).show();
+			await useUITheme().modal.show(instance.modalElement);
 		},
 		async close(instance) {
-			const { Modal } = await import("bootstrap");
-			Modal.getOrCreateInstance(instance.modalElement).hide();
+			await useUITheme().modal.hide(instance.modalElement);
 		},
 		listen(instance) {
 			instance.modalElement.addEventListener("hidden.bs.modal", () => {
@@ -158,19 +156,16 @@ function toBs6DialogSize(size = "xl") {
 function useBs6ModalHandler() {
 	return {
 		async open(instance, options) {
-			const { Dialog } = await import("./dist10.js");
-			const dialog = Dialog.getOrCreateInstance(instance.modalElement);
 			const sizeClassName = toBs6DialogSize(options.size);
 			instance.modalElement.classList.remove(...BS6_DIALOG_SIZES);
 			if (sizeClassName) instance.modalElement.classList.add(sizeClassName);
-			await dialog.show();
+			await useUITheme().modal.show(instance.modalElement);
 		},
 		async close(instance) {
-			const { Dialog } = await import("./dist10.js");
-			await Dialog.getOrCreateInstance(instance.modalElement).hide();
+			await useUITheme().modal.hide(instance.modalElement);
 		},
 		listen(instance) {
-			instance.modalElement.addEventListener("close", () => {
+			instance.modalElement.addEventListener("hidden.bs.dialog", () => {
 				instance.iframe.src = "";
 			});
 		},

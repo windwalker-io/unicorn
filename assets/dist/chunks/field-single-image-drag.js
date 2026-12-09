@@ -1,7 +1,6 @@
-import { injectCssToDocument, selectAll, simpleAlert, useHttpClient } from "../unicorn.js";
+import { injectCssToDocument, selectAll, simpleAlert, useHttpClient, useUITheme } from "../unicorn.js";
 import { t as __ } from "./lang.js";
 import { t as mergeDeep } from "./arr.js";
-import { Modal } from "bootstrap";
 // scss/field/single-image-drag.scss?inline
 var single_image_drag_default = ".c-sid-default__left-col {\n  width: 30%;\n  margin-right: 15px;\n  justify-content: center;\n}\n.c-sid-default__left-col img {\n  max-height: 250px;\n}\n.c-sid-default__right-col {\n  overflow: hidden;\n}\n.c-sid-default__dragarea {\n  font-weight: bold;\n  text-align: center;\n  padding: 9% 0;\n  color: #ccc;\n  border: 2px dashed #ccc;\n  border-radius: 7px;\n  cursor: default;\n}\n.c-sid-default__dragarea.hover {\n  color: #333;\n  border-color: #333;\n  background-color: #f9f9f9;\n}\n.c-sid-default__img-loader {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 180px;\n}\n.c-sid-default__size-info {\n  margin-top: 5px;\n  font-size: 13px;\n}\n.c-sid-default__remove {\n  margin-left: 5px;\n}\n.c-sid-default__modal .btn {\n  position: relative;\n}\n\n.c-sid-modal .modal-body {\n  position: relative;\n}\n.c-sid-modal__content {\n  position: relative;\n  z-index: 3;\n}\n.c-sid-modal__loading {\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 0;\n  bottom: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  z-index: 1;\n}\n.is-invalid[uni-field-validate] > uni-sid ~ [data-field-error] {\n  display: block;\n}";
 // src/module/field-single-image-drag.ts
@@ -33,7 +32,6 @@ var SingleImageDragElement = class extends HTMLElement {
 	removeCheckbox;
 	sizeNotice;
 	modalElement;
-	modal;
 	cropContainer;
 	savebutton;
 	modalToolbarButtons;
@@ -52,19 +50,20 @@ var SingleImageDragElement = class extends HTMLElement {
 		this.removeCheckbox = this.querySelector("[data-sid=remove]");
 		this.sizeNotice = this.querySelector("[data-sid=size-notice]");
 		this.modalElement = document.querySelector(this.options.modalTarget);
-		this.modal = Modal.getOrCreateInstance(this.modalElement);
 		this.cropContainer = this.modalElement.querySelector("[data-sid=\"crop-container\"]");
 		this.savebutton = this.modalElement.querySelector("[data-sid=save-button]");
 		this.modalToolbarButtons = this.modalElement.querySelectorAll("[data-sid-toolbar]");
+		const modal = useUITheme().modal;
 		const modalShown = async () => {
 			(await this.getCropper()).replace(this.currentImage);
 			this.cropContainer.style.visibility = "";
 			this.currentImage = "";
 		};
 		this.modalElement.addEventListener("shown.bs.modal", modalShown.bind(this));
+		this.modalElement.addEventListener("shown.bs.dialog", modalShown.bind(this));
 		this.savebutton.addEventListener("click", () => {
 			this.saveCropped();
-			this.modal.hide();
+			modal.hide(this.modalElement);
 		});
 		this.bindEvents();
 		this.renderSizeNotice();
@@ -169,21 +168,27 @@ var SingleImageDragElement = class extends HTMLElement {
 		return accept;
 	}
 	async handleFileSelect(file) {
-		if (!this.checkFile(file)) return;
-		if (!await this.checkImageSize(file)) return;
-		if (this.options.crop) {
-			const reader = new FileReader();
-			reader.addEventListener("load", (event) => {
-				this.cropContainer.style.visibility = "hidden";
-				this.currentImage = event.target.result;
-				this.currentFile = file;
-				this.modal.show();
-			});
-			reader.readAsDataURL(file);
-			return;
+		this.selectButton?.setAttribute("disabled", "disabled");
+		try {
+			if (!this.checkFile(file)) return;
+			if (!await this.checkImageSize(file)) return;
+			if (this.options.crop) {
+				const reader = new FileReader();
+				const modal = useUITheme().modal;
+				reader.addEventListener("load", (event) => {
+					this.cropContainer.style.visibility = "hidden";
+					this.currentImage = event.target.result;
+					this.currentFile = file;
+					modal.show(this.modalElement);
+				});
+				reader.readAsDataURL(file);
+				return;
+			}
+			if (!this.checkFileSize(file)) return;
+			await this.saveImage(file);
+		} finally {
+			this.selectButton?.removeAttribute("disabled");
 		}
-		if (!this.checkFileSize(file)) return;
-		this.saveImage(file);
 	}
 	checkFileSize(file) {
 		const maxSize = this.options.max_size;

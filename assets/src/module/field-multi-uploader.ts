@@ -1,4 +1,3 @@
-import { Modal } from 'bootstrap';
 import type { Options } from 'sortablejs';
 import {
   type ComponentPublicInstance,
@@ -25,7 +24,7 @@ import {
 import css from 'vue-multi-uploader/src/vue-multi-uploader.scss?inline';
 import { useStack } from '../composable';
 import { data } from '../data';
-import { forceArray, injectCssToDocument } from '../service';
+import { forceArray, injectCssToDocument, useUITheme } from '../service';
 import { mergeDeep } from '../utilities';
 
 export type UniMultiUploaderOptions = {
@@ -184,8 +183,10 @@ function createAppInstance(opt: UniMultiUploaderOptions, tmpl: string, el: Multi
 
         domEmit('item-click', { item, i });
 
+        const uiTheme = useUITheme();
+
         nextTick().then(() => {
-          Modal.getOrCreateInstance(modal.value!).show();
+          uiTheme.modal.show(modal.value!);
         });
         // this.$options.metaModal.modal('show');
       }

@@ -65,7 +65,7 @@ $minHeight = $field->getMinHeight() ?? 200;
                         @lang('unicorn.field.sid.button.select')
                     </button>
 
-                    <span class="me-auto text-muted px-3 py-2"
+                    <span class="me-auto text-muted fg-secondary px-3 py-2"
                         data-bs-toggle="tooltip"
                         title="
                     @if ($field->getMaxWidth() !== null && $field->getMaxHeight() !== null)

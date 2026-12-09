@@ -6,7 +6,7 @@ import { AxiosProgressEvent } from 'axios';
 import { AxiosRequestConfig } from 'axios';
 import { AxiosResponse } from 'axios';
 import { AxiosStatic } from 'axios';
-import * as bootstrap_2 from 'bootstrap';
+import * as bootstrap from 'bootstrap';
 import { Class } from 'ts-mixer/dist/types/types';
 import { clearNotifies } from '@lyrasoft/ts-toolkit/generic';
 import { ComponentPublicInstance } from 'vue';
@@ -1044,7 +1044,6 @@ declare class SingleImageDragElement extends HTMLElement {
     private removeCheckbox;
     private sizeNotice;
     private modalElement;
-    private modal;
     private cropContainer;
     private savebutton;
     private modalToolbarButtons;
@@ -1153,25 +1152,43 @@ export declare function trans(id: string, ...args: any[]): string;
 
 declare class UIBootstrap5 implements UIThemeInterface {
     static instance: UIBootstrap5 | null;
-    bootstrap: typeof bootstrap_2;
+    bootstrap: typeof bootstrap;
     static get(): UIBootstrap5;
     renderMessage(messages: string | string[], type?: string): () => void;
     clearMessages(): void;
+    modal: UIModalInterface;
     keepTab(): Promise<KeepTabModule>;
     keepTab(selector?: string | HTMLElement, options?: KeepTabOptions): Promise<KeepTab>;
     buttonRadio(): Promise<ButtonRadioModule>;
     buttonRadio(selector?: string | HTMLElement, options?: ButtonRadioOptions): Promise<ButtonRadio>;
-    tooltip(selector?: NodeListOf<Element> | Element | string, config?: Partial<Tooltip.Options>): Tooltip[];
+    tooltip(selector?: NodeListOf<Element> | Element | string, config?: NonNullable<Parameters<typeof Tooltip.getOrCreateInstance>[1]>): Tooltip[];
     protected selectAsArray(selector: NodeListOf<Element> | Element | string): Element[];
+    getMajorVersion(module: any): number;
+    pushBootstrapToGlobal(): void;
+}
+
+declare class UIBootstrap6 implements UIThemeInterface {
+    static instance: UIBootstrap6 | null;
+    bootstrap: typeof bootstrap;
+    static get(): UIBootstrap6;
+    renderMessage(messages: string | string[], type?: string): () => void;
+    clearMessages(): void;
+    modal: UIModalInterface;
     getMajorVersion(module: any): number;
     pushBootstrapToGlobal(): void;
 }
 
 export { uid }
 
+declare interface UIModalInterface {
+    show(selector: HTMLElement | string, options?: any): MaybePromise<any>;
+    hide(selector: HTMLElement | string): MaybePromise<any>;
+}
+
 declare interface UIThemeInterface {
     renderMessage(messages: string | string[], type?: string): () => any;
     clearMessages(): void;
+    modal: UIModalInterface;
 }
 
 export declare interface UnicornApp extends EventAwareInterface {
@@ -1570,7 +1587,7 @@ export declare const useBs5KeepTab: typeof UIBootstrap5.prototype.keepTab;
 
 declare function useBs5ModalHandler(): ModalAdapter;
 
-export declare function useBs5Tooltip(selector?: NodeListOf<Element> | Element | string, config?: Partial<Tooltip.Options>): Promise<Tooltip[]>;
+export declare function useBs5Tooltip(selector?: NodeListOf<Element> | Element | string, config?: Parameters<UIBootstrap5['tooltip']>[1]): Promise<ReturnType<UIBootstrap5['tooltip']>>;
 
 declare function useBs6ModalHandler(): ModalAdapter;
 
@@ -1729,6 +1746,8 @@ export declare function useUI(instance?: UnicornUI): UnicornUI;
 
 export declare function useUIBootstrap5(install?: boolean, pushToGlobal?: boolean): Promise<UIBootstrap5>;
 
+export declare function useUIBootstrap6(install?: boolean, pushToGlobal?: boolean): Promise<UIBootstrap6>;
+
 export declare function useUITheme<T extends UIThemeInterface>(theme?: T | Constructor<T>): UIThemeInterface;
 
 export declare function useUnicorn(instance?: UnicornApp): UnicornApp;
@@ -1810,10 +1829,9 @@ export { }
 
 
 declare global {
-    var Alpine: AlpineGlobal;
-    var TomSelect: typeof TomSelectGlobal;
-    var Spectrum: typeof SpectrumGlobal;
-    var Mark: any;
+    interface Node {
+        __unicorn?: any;
+    }
 }
 
 
@@ -1826,13 +1844,22 @@ declare module '@windwalker-io/unicorn-next' {
 
 
 declare global {
-    interface Node {
-        __unicorn?: any;
+    var Alpine: AlpineGlobal;
+    var TomSelect: typeof TomSelectGlobal;
+    var Spectrum: typeof SpectrumGlobal;
+    var Mark: any;
+}
+
+
+declare global {
+    export interface Window {
+        bootstrap: typeof bootstrap;
     }
 }
 
+
 declare global {
-    var S: any;
+    var tinymce: TinyMCE;
 }
 
 
@@ -1853,7 +1880,6 @@ declare module 'axios' {
     }
 }
 
-
 declare global {
-    var tinymce: TinyMCE;
+    var S: any;
 }

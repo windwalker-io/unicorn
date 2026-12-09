@@ -55,7 +55,7 @@ use Windwalker\Form\Form;
         <x-title-bar :form="$form" ns="item"></x-title-bar>
 
         <div class="row">
-            <div class="col-lg-7">
+            <div class="col-lg-7 lg:col-7">
                 <x-fieldset name="basic" :title="$lang('unicorn.fieldset.basic')"
                     :form="$form"
                     class="mb-4"
@@ -63,7 +63,7 @@ use Windwalker\Form\Form;
                 >
                 </x-fieldset>
             </div>
-            <div class="col-lg-5">
+            <div class="col-lg-5 lg:col-5">
                 <x-fieldset name="meta" :title="$lang('unicorn.fieldset.meta')"
                     :form="$form"
                     class="mb-4"

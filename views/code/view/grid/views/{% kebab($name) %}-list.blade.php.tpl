@@ -56,7 +56,7 @@ $workflow = $app->service(BasicStateWorkflow::class);
         <x-filter-bar :form="$form" :open="$showFilters"></x-filter-bar>
 
         {{-- RESPONSIVE TABLE DESC --}}
-        <div class="d-block d-lg-none mb-3">
+        <div class="d-block d-lg-none lg:d-none mb-3">
             @lang('unicorn.grid.responsive.table.desc')
         </div>
 
@@ -127,7 +127,7 @@ $workflow = $app->service(BasicStateWorkflow::class);
 
                         {{-- Delete --}}
                         <td class="text-center">
-                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                            <button type="button" class="btn btn-sm btn-outline-secondary btn-outline theme-secondary"
                                 @click="grid.deleteItem('{{ $item->id }}')"
                                 data-dos
                             >
@@ -144,7 +144,7 @@ $workflow = $app->service(BasicStateWorkflow::class);
                     <tr>
                         <td colspan="30">
                             <div class="c-grid-no-items text-center" style="padding: 125px 0;">
-                                <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                                <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                             </div>
                         </td>
                     </tr>
@@ -157,7 +157,7 @@ $workflow = $app->service(BasicStateWorkflow::class);
             <x-pagination :pagination="$pagination">
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

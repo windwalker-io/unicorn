@@ -50,7 +50,7 @@ $workflow = $app->service(BasicStateWorkflow::class);
         <x-filter-bar :form="$form" :open="$showFilters"></x-filter-bar>
 
         {{-- RESPONSIVE TABLE DESC --}}
-        <div class="d-block d-lg-none mb-3">
+        <div class="d-block d-lg-none lg:d-none mb-3">
             @lang('unicorn.grid.responsive.table.desc')
         </div>
 
@@ -116,7 +116,7 @@ $workflow = $app->service(BasicStateWorkflow::class);
             <x-pagination :pagination="$pagination" in-modal>
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

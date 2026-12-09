@@ -3,7 +3,7 @@ import { Tooltip } from 'bootstrap';
 import type { ButtonRadio, ButtonRadioModule, ButtonRadioOptions } from '../bootstrap/button-radio';
 import type { KeepTab, KeepTabModule, KeepTabOptions } from '../bootstrap/keep-tab';
 import { html, selectAll, selectOne, uid } from '../service';
-import type { UIThemeInterface } from '../types';
+import type { UIModalInterface, UIThemeInterface } from '../types';
 
 export class UIBootstrap5 implements UIThemeInterface {
   static instance: UIBootstrap5 | null = null;
@@ -43,7 +43,7 @@ export class UIBootstrap5 implements UIThemeInterface {
       if (ele) {
         ele.remove();
       }
-    }
+    };
   }
 
   clearMessages() {
@@ -53,6 +53,33 @@ export class UIBootstrap5 implements UIThemeInterface {
       container.innerHTML = '';
     }
   }
+
+  modal: UIModalInterface = {
+    show: async (selector: HTMLElement | string, options?: any) => {
+      const modal = selectOne<HTMLElement>(selector);
+
+      if (!modal) {
+        throw new Error('Modal element not found');
+      }
+
+      const bsModal = this.bootstrap.Modal.getOrCreateInstance(modal, options);
+
+      bsModal.show();
+    },
+    hide: async (selector: HTMLElement | string) => {
+      const modal = selectOne<HTMLElement>(selector);
+
+      if (!modal) {
+        throw new Error('Modal element not found');
+      }
+
+      const bsModal = this.bootstrap.Modal.getOrCreateInstance(modal);
+
+      if (bsModal) {
+        bsModal.hide();
+      }
+    }
+  };
 
   async keepTab(): Promise<KeepTabModule>;
   async keepTab(selector?: string | HTMLElement, options?: KeepTabOptions): Promise<KeepTab>;
@@ -84,7 +111,7 @@ export class UIBootstrap5 implements UIThemeInterface {
 
   tooltip(
     selector: NodeListOf<Element> | Element | string = '[data-bs-toggle="tooltip"]',
-    config: Partial<Tooltip.Options> = {}
+    config: NonNullable<Parameters<typeof Tooltip.getOrCreateInstance>[1]> = {}
   ): Tooltip[] {
     return this.selectAsArray(selector)
       .map((ele) => Tooltip.getOrCreateInstance(ele, config));

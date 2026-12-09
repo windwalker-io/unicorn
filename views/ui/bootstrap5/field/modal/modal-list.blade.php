@@ -72,7 +72,7 @@ $disabled = $field->isReadonly() || $field->isDisabled();
 
     <div class="card">
         <div class="card-body p-2 d-flex">
-            <div class="text-muted pl-2 align-self-center">
+            <div class="text-muted fg-secondary pl-2 align-self-center">
                 {!! $field->getPlaceholder() !!}
             </div>
 

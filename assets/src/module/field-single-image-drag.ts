@@ -1,9 +1,8 @@
 
 import { useHttpClient } from '../composable';
-import { __, injectCssToDocument, selectAll, simpleAlert } from '../service';
+import { __, injectCssToDocument, selectAll, simpleAlert, useUITheme } from '../service';
 import { mergeDeep } from '../utilities';
 import css from '../../scss/field/single-image-drag.scss?inline';
-import { Modal } from 'bootstrap';
 import type Cropper from 'cropperjs';
 import { ApiReturn } from './http-client';
 
@@ -53,7 +52,6 @@ export class SingleImageDragElement extends HTMLElement {
   private removeCheckbox!: HTMLInputElement;
   private sizeNotice!: HTMLDivElement;
   private modalElement!: HTMLDivElement;
-  private modal!: Modal;
   private cropContainer!: HTMLDivElement;
   private savebutton!: HTMLButtonElement;
   private modalToolbarButtons!: NodeListOf<HTMLButtonElement>;
@@ -80,10 +78,11 @@ export class SingleImageDragElement extends HTMLElement {
     this.sizeNotice = this.querySelector<HTMLDivElement>('[data-sid=size-notice]')!;
 
     this.modalElement = document.querySelector<HTMLDivElement>(this.options.modalTarget)!;
-    this.modal = Modal.getOrCreateInstance(this.modalElement);
     this.cropContainer = this.modalElement.querySelector<HTMLDivElement>('[data-sid="crop-container"]')!;
     this.savebutton = this.modalElement.querySelector<HTMLButtonElement>('[data-sid=save-button]')!;
     this.modalToolbarButtons = this.modalElement.querySelectorAll<HTMLButtonElement>('[data-sid-toolbar]');
+
+    const modal = useUITheme().modal;
 
     const modalShown = async () => {
       const cropper = await this.getCropper();
@@ -92,11 +91,15 @@ export class SingleImageDragElement extends HTMLElement {
       this.currentImage = '';
     };
 
+    // BS5
     this.modalElement.addEventListener('shown.bs.modal', modalShown.bind(this));
+
+    // BS6
+    this.modalElement.addEventListener('shown.bs.dialog', modalShown.bind(this));
 
     this.savebutton.addEventListener('click', () => {
       this.saveCropped();
-      this.modal.hide();
+      modal.hide(this.modalElement);
     });
 
     this.bindEvents();
@@ -250,36 +253,44 @@ export class SingleImageDragElement extends HTMLElement {
     return accept;
   }
 
+
   async handleFileSelect(file: File) {
-    if (!this.checkFile(file)) {
-      return;
+    this.selectButton?.setAttribute('disabled', 'disabled');
+
+    try {
+      if (!this.checkFile(file)) {
+        return;
+      }
+
+      if (!(await this.checkImageSize(file))) {
+        return;
+      }
+
+      if (this.options.crop) {
+        const reader = new FileReader();
+        const modal = useUITheme().modal;
+
+        reader.addEventListener('load', (event) => {
+          this.cropContainer.style.visibility = 'hidden';
+          this.currentImage = event.target!.result as string;
+          this.currentFile = file;
+
+          // After modal shown, cropper will auto load.
+          modal.show(this.modalElement);
+        });
+
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (!this.checkFileSize(file)) {
+        return;
+      }
+
+      await this.saveImage(file);
+    } finally {
+      this.selectButton?.removeAttribute('disabled');
     }
-
-    if (!(await this.checkImageSize(file))) {
-      return;
-    }
-
-    if (this.options.crop) {
-      const reader = new FileReader();
-
-      reader.addEventListener('load', (event) => {
-        this.cropContainer.style.visibility = 'hidden';
-        this.currentImage = event.target!.result as string;
-        this.currentFile = file;
-
-        // After modal shown, cropper will auto load.
-        this.modal.show();
-      });
-
-      reader.readAsDataURL(file);
-      return;
-    }
-
-    if (!this.checkFileSize(file)) {
-      return;
-    }
-
-    this.saveImage(file);
   }
 
   checkFileSize(file: File): boolean {

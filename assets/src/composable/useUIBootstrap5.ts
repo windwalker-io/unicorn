@@ -1,4 +1,3 @@
-import type { Tooltip } from 'bootstrap';
 import { ButtonRadioOptions } from '../bootstrap/button-radio';
 import type { KeepTabOptions } from '../bootstrap/keep-tab';
 import type { UIBootstrap5 } from '../module/ui-bootstrap5';
@@ -22,8 +21,8 @@ export async function useUIBootstrap5(install = false, pushToGlobal = false): Pr
 
 export async function useBs5Tooltip(
   selector: NodeListOf<Element> | Element | string = '[data-bs-toggle="tooltip"]',
-  config: Partial<Tooltip.Options> = {}
-): Promise<Tooltip[]> {
+  config: Parameters<UIBootstrap5['tooltip']>[1] = {}
+): Promise<ReturnType<UIBootstrap5['tooltip']>> {
   const bs5 = await useUIBootstrap5();
 
   return bs5.tooltip(selector, config);

@@ -1,4 +1,5 @@
 import { useUniDirective } from '../composable';
+import { useUITheme } from '../service';
 import { mergeDeep } from '../utilities';
 
 interface IFrameModalOptions {
@@ -214,16 +215,14 @@ export function useBs5ModalHandler(): ModalAdapter {
       dialog.classList.remove('modal-xxl', 'modal-xl', 'modal-lg', 'modal-sm', 'modal-xs');
       dialog.classList.add(sizeClassName);
 
-      const { Modal } = await import('bootstrap');
+      const uiTheme = useUITheme();
 
-      const modal = Modal.getOrCreateInstance(instance.modalElement);
-      modal.show();
+      await uiTheme.modal.show(instance.modalElement);
     },
     async close(instance: IFrameModalElement) {
-      const { Modal } = await import('bootstrap');
+      const uiTheme = useUITheme();
 
-      const modal = Modal.getOrCreateInstance(instance.modalElement);
-      modal.hide();
+      await uiTheme.modal.hide(instance.modalElement);
     },
     listen(instance: IFrameModalElement) {
       instance.modalElement.addEventListener('hidden.bs.modal', () => {
@@ -263,10 +262,6 @@ function toBs6DialogSize(size: string = 'xl'): string {
 export function useBs6ModalHandler(): ModalAdapter {
   return {
     async open(instance: IFrameModalElement, options: IFrameModalOptions) {
-      const { Dialog } = await import('bootstrap6');
-
-      const dialog = Dialog.getOrCreateInstance(instance.modalElement);
-
       const sizeClassName = toBs6DialogSize(options.size);
 
       instance.modalElement.classList.remove(...BS6_DIALOG_SIZES);
@@ -275,17 +270,17 @@ export function useBs6ModalHandler(): ModalAdapter {
         instance.modalElement.classList.add(sizeClassName);
       }
 
-      await dialog.show();
+      const uiTheme = useUITheme();
+
+      await uiTheme.modal.show(instance.modalElement);
     },
     async close(instance: IFrameModalElement) {
-      const { Dialog } = await import('bootstrap6');
+      const uiTheme = useUITheme();
 
-      const dialog = Dialog.getOrCreateInstance(instance.modalElement);
-
-      await dialog.hide();
+      await uiTheme.modal.hide(instance.modalElement);
     },
     listen(instance: IFrameModalElement) {
-      instance.modalElement.addEventListener('close', () => {
+      instance.modalElement.addEventListener('hidden.bs.dialog', () => {
         instance.iframe.src = '';
       });
     },
