@@ -1238,7 +1238,10 @@ var UnicornApp = class extends (/*@__PURE__*/ Mixin(EventMixin)) {
 		return promise;
 	}
 	macro(name, prop, options = {}) {
-		if (!options.override && this[name]) throw new Error(`Macro: ${name} already exists.`);
+		if (!options.override && this[name]) {
+			if (options.skipExisting) return this;
+			throw new Error(`Macro: ${name} already exists.`);
+		}
 		this[name] = prop;
 		return this;
 	}

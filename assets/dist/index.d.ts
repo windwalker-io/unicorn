@@ -555,7 +555,10 @@ declare type ListItems = Record<string, any>[];
 export declare function loadAlpine(callback?: Nullable<AlpinePrepareCallback>): Promise<Alpine_2>;
 
 declare interface MacroOptions {
+    /** Replace the existing macro. Takes precedence over `skipExisting`. */
     override?: boolean;
+    /** Silently keep the existing macro instead of throwing. */
+    skipExisting?: boolean;
 }
 
 export declare function mark(selector?: string | HTMLElement, keyword?: string, options?: Record<string, any>): Promise<any>;
