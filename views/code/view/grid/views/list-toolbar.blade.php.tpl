@@ -64,7 +64,7 @@ use Windwalker\Form\Form;
         {{-- Batch --}}
         <button type="button" class="btn btn-dark btn-sm uni-btn-batch"
             @click="grid.validateChecked(null, function () {
-                (new bootstrap.Modal('#batch-modal')).show();
+                document.querySelector('#batch-modal').showModal();
             })"
         >
             <i class="fa fa-sliders"></i>

@@ -401,11 +401,14 @@ export declare class IFrameModalElement extends HTMLElement {
     static is: string;
     options: IFrameModalOptions;
     modalElement: HTMLDivElement;
-    modal: Modal;
     iframe: HTMLIFrameElement;
-    template(): string;
+    static modalHandler: () => ModalAdapter;
+    static get observedAttributes(): string[];
+    attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
+    protected parseOptions(value: string | null): IFrameModalOptions;
     get selector(): string;
-    getBootstrapModal(): Promise<Modal>;
+    get bootstrap(): string | null;
+    useModalHandler(): ModalAdapter;
     connectedCallback(): void;
     bindEvents(): void;
     open(href: string, options?: IFrameModalOptions): Promise<void>;
@@ -417,11 +420,13 @@ export declare class IFrameModalElement extends HTMLElement {
 declare interface IFrameModalModule {
     IFrameModalElement: typeof IFrameModalElement;
     ready: typeof ready_5;
+    useBs5ModalHandler: typeof useBs5ModalHandler;
+    useBs6ModalHandler: typeof useBs6ModalHandler;
 }
 
 declare interface IFrameModalOptions {
     id?: string;
-    size?: string;
+    size?: string | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
     resize?: boolean;
     height?: string;
     minHeight?: number;
@@ -566,6 +571,13 @@ export declare function mark(selector?: string | HTMLElement, keyword?: string, 
 declare type MaybeGroupedListItems = Record<string, ListItems> | ListItems;
 
 declare type MaybePromise<T> = T | Promise<T>;
+
+declare type ModalAdapter = {
+    open: (instance: IFrameModalElement, options: IFrameModalOptions) => Promise<void> | void;
+    close: (instance: IFrameModalElement) => Promise<void> | void;
+    listen: (instance: IFrameModalElement) => void;
+    template: (instance: IFrameModalElement) => string;
+};
 
 declare interface ModalListenMessagesOptions {
     origin: string;
@@ -1556,7 +1568,11 @@ export declare const useBs5ButtonRadio: typeof UIBootstrap5.prototype.buttonRadi
 
 export declare const useBs5KeepTab: typeof UIBootstrap5.prototype.keepTab;
 
+declare function useBs5ModalHandler(): ModalAdapter;
+
 export declare function useBs5Tooltip(selector?: NodeListOf<Element> | Element | string, config?: Partial<Tooltip.Options>): Promise<Tooltip[]>;
+
+declare function useBs6ModalHandler(): ModalAdapter;
 
 export declare function useBsModalAlert(options: Partial<Modal.Options>): Promise<BsModalAlertInstance>;
 
@@ -1794,13 +1810,6 @@ export { }
 
 
 declare global {
-    interface Node {
-        __unicorn?: any;
-    }
-}
-
-
-declare global {
     var Alpine: AlpineGlobal;
     var TomSelect: typeof TomSelectGlobal;
     var Spectrum: typeof SpectrumGlobal;
@@ -1817,7 +1826,20 @@ declare module '@windwalker-io/unicorn-next' {
 
 
 declare global {
-    var tinymce: TinyMCE;
+    interface Node {
+        __unicorn?: any;
+    }
+}
+
+declare global {
+    var S: any;
+}
+
+
+declare global {
+    export interface Window {
+        bootstrap: typeof bootstrap;
+    }
 }
 
 
@@ -1831,13 +1853,7 @@ declare module 'axios' {
     }
 }
 
-declare global {
-    var S: any;
-}
-
 
 declare global {
-    export interface Window {
-        bootstrap: typeof bootstrap;
-    }
+    var tinymce: TinyMCE;
 }

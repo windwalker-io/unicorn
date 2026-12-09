@@ -755,11 +755,11 @@ var ModalListSelectElement = class extends HTMLElement {
 		const max = this.options.max;
 		const target = event.target;
 		if (!max) {
-			this.modal?.open(target.href, { size: "modal-xl" });
+			this.modal?.open(target.href, { size: "xl" });
 			return;
 		}
 		if (this.count >= max) throw new Error(__("unicorn.field.modal.max.selected", max));
-		this.modal?.open(target.href, { size: "modal-xl" });
+		this.modal?.open(target.href, { size: "xl" });
 	}
 	enableMultiCheck(enable = true) {
 		this.isMultiCheck = enable;

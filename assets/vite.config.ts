@@ -89,6 +89,10 @@ export default defineConfig(({ mode }) => {
         ]
       },
       outDir: 'dist',
+      watch: {
+        // dts / clear-files write into dist during a build; watching it causes endless rebuilds.
+        exclude: ['dist/**', '**/dist/**'],
+      },
       emptyOutDir: false,
       sourcemap: true,
       minify: false,

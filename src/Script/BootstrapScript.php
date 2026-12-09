@@ -149,4 +149,13 @@ class BootstrapScript extends AbstractScript
 
         return $this;
     }
+
+    public function bs6Adapter(): static
+    {
+        if ($this->available()) {
+            $this->css('@unicorn/bs6-adapter.css');
+        }
+
+        return $this;
+    }
 }

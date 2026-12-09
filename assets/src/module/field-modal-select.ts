@@ -264,7 +264,7 @@ class ModalListSelectElement extends HTMLElement {
     const target = event.target as HTMLAnchorElement;
 
     if (!max) {
-      this.modal?.open(target.href, { size: 'modal-xl' });
+      this.modal?.open(target.href, { size: 'xl' });
       return;
     }
 
@@ -272,7 +272,7 @@ class ModalListSelectElement extends HTMLElement {
       throw new Error(__('unicorn.field.modal.max.selected', max));
     }
 
-    this.modal?.open(target.href, { size: 'modal-xl' });
+    this.modal?.open(target.href, { size: 'xl' });
   }
 
   enableMultiCheck(enable = true) {

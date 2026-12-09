@@ -151,11 +151,12 @@ class UnicornPackage extends AbstractPackage implements
         $container->prepareSharedObject(GridController::class);
 
         if ($container->has(RendererService::class)) {
+            $theme = env('UNICORN_UI_THEME') ?: 'bootstrap5';
             $container->extend(
                 RendererService::class,
-                function (RendererService $renderer) {
+                function (RendererService $renderer) use ($theme) {
                     $renderer->addPath(dirname(__DIR__) . '/views');
-                    $renderer->addPath(dirname(__DIR__) . '/views/ui/bootstrap5', null, '@theme');
+                    $renderer->addPath(dirname(__DIR__) . "/views/ui/$theme", null, '@theme');
 
                     return $renderer;
                 }

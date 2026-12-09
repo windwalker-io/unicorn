@@ -1,53 +1,61 @@
 import { useUniDirective } from "../unicorn.js";
 import { t as mergeDeep } from "./arr.js";
 // src/module/iframe-modal.ts
-var IFrameModalElement = class extends HTMLElement {
+var BS6_DIALOG_SIZES = [
+	"dialog-sm",
+	"dialog-lg",
+	"dialog-xl",
+	"dialog-2xl"
+];
+var IFrameModalElement = class IFrameModalElement extends HTMLElement {
 	static is = "uni-iframe-modal";
 	options;
 	modalElement;
-	modal;
 	iframe;
-	template() {
-		return `
-<div class="modal fade c-unicorn-iframe-modal" id="${this.getModalId()}"
-    data-iframe-modal>
-    <div class="modal-dialog ${this.options?.size || "modal-xl"}">
-        <div class="modal-content">
-            <div class="modal-body">
-                <iframe class="c-unicorn-iframe-modal__iframe" width="100%" src="" frameborder="0"></iframe>
-            </div>
-        </div>
-    </div>
-</div>`;
+	static modalHandler = useBs5ModalHandler;
+	static get observedAttributes() {
+		return ["options"];
+	}
+	attributeChangedCallback(name, oldValue, newValue) {
+		if (name === "options" && oldValue !== newValue) this.options = this.parseOptions(newValue);
+	}
+	parseOptions(value) {
+		try {
+			return JSON.parse(value || "{}");
+		} catch {
+			return {};
+		}
 	}
 	get selector() {
 		return this.getAttribute("selector") || "[data-iframe-modal]";
 	}
-	async getBootstrapModal() {
-		const { Modal } = await import("bootstrap");
-		return this.modal ??= Modal.getOrCreateInstance(this.modalElement);
+	get bootstrap() {
+		return this.getAttribute("bootstrap");
+	}
+	useModalHandler() {
+		return this.bootstrap === "6" ? useBs6ModalHandler() : IFrameModalElement.modalHandler();
 	}
 	connectedCallback() {
-		this.options = JSON.parse(this.getAttribute("options") || "{}");
-		if (!this.innerHTML.trim()) this.innerHTML = this.template();
+		this.options = this.parseOptions(this.getAttribute("options"));
+		if (!this.innerHTML.trim()) {
+			const { template } = this.useModalHandler();
+			this.innerHTML = template(this);
+		}
 		this.modalElement = this.querySelector(this.selector);
 		this.iframe = this.modalElement.querySelector("iframe");
 		this.iframe.modalLink = () => {
 			return this;
 		};
 		this.bindEvents();
-		this.getBootstrapModal();
 	}
 	bindEvents() {
-		this.modalElement.addEventListener("hidden.bs.modal", () => {
-			this.iframe.src = "";
-		});
+		const { listen } = this.useModalHandler();
+		listen(this);
 	}
 	async open(href, options = {}) {
 		options = mergeDeep({
 			height: void 0,
 			resize: false,
-			size: "modal-lg",
 			minHeight: 500
 		}, this.options, options);
 		if (options.resize) {
@@ -58,17 +66,14 @@ var IFrameModalElement = class extends HTMLElement {
 			this.iframe.style.height = "0px";
 			this.iframe.addEventListener("load", onload);
 		} else this.iframe.style.height = options.height || "500px";
-		if (options.size != null) {
-			const dialog = this.modalElement.querySelector(".modal-dialog");
-			dialog.classList.remove("modal-lg", "modal-xl", "modal-sm", "modal-xs");
-			dialog.classList.add(options.size);
-		}
 		this.iframe.src = href;
-		(await this.getBootstrapModal()).show();
+		const { open } = this.useModalHandler();
+		await open(this, options);
 	}
 	async close() {
 		this.iframe.src = "";
-		(await this.getBootstrapModal()).hide();
+		const { close } = this.useModalHandler();
+		await close(this);
 	}
 	resize(iframe, minHeight = 500) {
 		setTimeout(() => {
@@ -109,6 +114,77 @@ async function init() {
 	} });
 }
 var ready = /*@__PURE__*/ init();
-export { IFrameModalElement, ready };
+function useBs5ModalHandler() {
+	return {
+		async open(instance, options) {
+			const size = options.size || "xl";
+			const sizeClassName = size.startsWith("modal-") ? size : `modal-${size}`;
+			const dialog = instance.modalElement.querySelector(".modal-dialog");
+			dialog.classList.remove("modal-xxl", "modal-xl", "modal-lg", "modal-sm", "modal-xs");
+			dialog.classList.add(sizeClassName);
+			const { Modal } = await import("bootstrap");
+			Modal.getOrCreateInstance(instance.modalElement).show();
+		},
+		async close(instance) {
+			const { Modal } = await import("bootstrap");
+			Modal.getOrCreateInstance(instance.modalElement).hide();
+		},
+		listen(instance) {
+			instance.modalElement.addEventListener("hidden.bs.modal", () => {
+				instance.iframe.src = "";
+			});
+		},
+		template: (instance) => {
+			return `
+<div class="modal fade c-unicorn-iframe-modal" id="${instance.getModalId()}"
+    data-iframe-modal>
+    <div class="modal-dialog ${instance.options?.size || "modal-xl"}">
+        <div class="modal-content">
+            <div class="modal-body">
+                <iframe class="c-unicorn-iframe-modal__iframe" width="100%" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>`;
+		}
+	};
+}
+function toBs6DialogSize(size = "xl") {
+	const name = size.replace(/^(modal|dialog)-/, "");
+	if (name === "xxl") return "dialog-2xl";
+	if (name === "xs") return "dialog-sm";
+	return BS6_DIALOG_SIZES.includes(`dialog-${name}`) ? `dialog-${name}` : "";
+}
+function useBs6ModalHandler() {
+	return {
+		async open(instance, options) {
+			const { Dialog } = await import("./dist10.js");
+			const dialog = Dialog.getOrCreateInstance(instance.modalElement);
+			const sizeClassName = toBs6DialogSize(options.size);
+			instance.modalElement.classList.remove(...BS6_DIALOG_SIZES);
+			if (sizeClassName) instance.modalElement.classList.add(sizeClassName);
+			await dialog.show();
+		},
+		async close(instance) {
+			const { Dialog } = await import("./dist10.js");
+			await Dialog.getOrCreateInstance(instance.modalElement).hide();
+		},
+		listen(instance) {
+			instance.modalElement.addEventListener("close", () => {
+				instance.iframe.src = "";
+			});
+		},
+		template: (instance) => {
+			return `
+<dialog class="dialog ${toBs6DialogSize(instance.options?.size || "xl")} c-unicorn-iframe-modal" id="${instance.getModalId()}"
+    data-iframe-modal>
+    <div class="dialog-body">
+        <iframe class="c-unicorn-iframe-modal__iframe" width="100%" src="" frameborder="0"></iframe>
+    </div>
+</dialog>`;
+		}
+	};
+}
+export { IFrameModalElement, ready, useBs5ModalHandler, useBs6ModalHandler };
 
 //# sourceMappingURL=iframe-modal.js.map

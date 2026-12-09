@@ -1,0 +1,409 @@
+// Pulled in so that `@extend` can resolve BS6 selectors.
+// The BS6 output is stripped by the `bs6-adapter-only` PostCSS plugin in vite.assets.config.ts,
+// which keeps only the rules that gained legacy selectors from `@extend`.
+@use "bootstrap6/scss/bootstrap";
+
+/*! bs6-adapter-start */
+
+$legacy-buttons: (
+  "primary": "primary",
+  "secondary": "secondary",
+  "success": "success",
+  "danger": "danger",
+  "warning": "warning",
+  "info": "info",
+  "dark": "inverse",
+  "light": "secondary"
+);
+
+@layer components {
+  @each $legacy, $theme in $legacy-buttons {
+    .btn-#{$legacy} {
+      @extend .btn-solid;
+      @extend .theme-#{$theme};
+    }
+
+    .btn-outline-#{$legacy} {
+      @extend .btn-outline;
+      @extend .theme-#{$theme};
+    }
+  }
+}
+
+@layer components {
+  .dropdown-menu {
+    @extend .menu;
+  }
+
+  .dropdown-item {
+    @extend .menu-item;
+  }
+
+  .btn-default {
+    @extend .btn-outline;
+    @extend .theme-secondary;
+  }
+
+  .form-select {
+    @extend .form-control;
+  }
+
+  .sr-only {
+    @extend .visually-hidden;
+  }
+
+  .btn-group > .dropdown-toggle-split {
+    padding-inline: .5rem;
+
+    // BS6 only keeps the end radius when followed by `.menu`.
+    &:has(+ .dropdown-menu) {
+      border-start-end-radius: var(--btn-border-radius);
+      border-end-end-radius: var(--btn-border-radius);
+    }
+
+    &::after {
+      content: "";
+      display: inline-block;
+      inline-size: .4em;
+      block-size: .4em;
+      border-inline-end: 2px solid currentcolor;
+      border-block-end: 2px solid currentcolor;
+      transform: translateY(-.1em) rotate(45deg);
+    }
+  }
+
+}
+
+// Custom elements inside the flex `.page` would otherwise take layout space.
+uni-iframe-modal {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+// BS5 Alert has margin-bottoms
+.alert {
+  margin-bottom: 1rem;
+}
+
+// BS5 `col-{bp}-N` -> BS6 `{bp}:col-N` for vendor templates.
+$legacy-col-breakpoints: (sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+
+@layer components {
+  @each $bp, $min in $legacy-col-breakpoints {
+    @media (min-width: $min) {
+      .row > .col-#{$bp} {
+        flex: 1 0 0%;
+      }
+
+      @for $i from 1 through 12 {
+        .row > .col-#{$bp}-#{$i} {
+          flex: 0 0 auto;
+          min-inline-size: 0;
+          inline-size: calc((100% + var(--gutter-x, 0px)) * #{$i} / 12 - var(--gutter-x, 0px));
+        }
+      }
+    }
+  }
+}
+
+// BS5 `{prop}-{bp}-{value}` -> BS6 `{bp}:{prop}-{value}` for vendor templates.
+$legacy-spacers: (0: 0, 1: .25rem, 2: .5rem, 3: 1rem, 4: 1.5rem, 5: 3rem);
+$legacy-spacing-props: (
+  "t": (margin-block-start, padding-block-start),
+  "b": (margin-block-end, padding-block-end),
+  "s": (margin-inline-start, padding-inline-start),
+  "e": (margin-inline-end, padding-inline-end),
+  "x": (margin-inline, padding-inline),
+  "y": (margin-block, padding-block),
+  "": (margin, padding)
+);
+$legacy-display: (none, block, flex, inline, inline-block, inline-flex, grid, table);
+$legacy-flex-direction: (row, column, row-reverse, column-reverse);
+$legacy-justify: ("start": flex-start, "end": flex-end, "center": center, "between": space-between, "around": space-around);
+$legacy-align: ("start": flex-start, "end": flex-end, "center": center, "stretch": stretch, "baseline": baseline);
+
+@each $bp, $min in $legacy-col-breakpoints {
+  @media (min-width: $min) {
+    @each $value in $legacy-display {
+      .d-#{$bp}-#{$value} {
+        display: $value !important;
+      }
+    }
+
+    @each $value in $legacy-flex-direction {
+      .flex-#{$bp}-#{$value} {
+        flex-direction: $value !important;
+      }
+    }
+
+    .flex-#{$bp}-wrap {
+      flex-wrap: wrap !important;
+    }
+
+    .flex-#{$bp}-nowrap {
+      flex-wrap: nowrap !important;
+    }
+
+    @each $name, $value in $legacy-justify {
+      .justify-content-#{$bp}-#{$name} {
+        justify-content: $value !important;
+      }
+    }
+
+    @each $name, $value in $legacy-align {
+      .align-items-#{$bp}-#{$name} {
+        align-items: $value !important;
+      }
+    }
+
+    @each $value in (start, center, end) {
+      .text-#{$bp}-#{$value} {
+        text-align: $value !important;
+      }
+    }
+
+    @each $name, $value in (start: inline-start, end: inline-end, none: none) {
+      .float-#{$bp}-#{$name} {
+        float: $value !important;
+      }
+    }
+
+    @each $side, $props in $legacy-spacing-props {
+      @each $key, $size in $legacy-spacers {
+        .m#{$side}-#{$bp}-#{$key} {
+          #{nth($props, 1)}: $size !important;
+        }
+
+        .p#{$side}-#{$bp}-#{$key} {
+          #{nth($props, 2)}: $size !important;
+        }
+      }
+
+      .m#{$side}-#{$bp}-auto {
+        #{nth($props, 1)}: auto !important;
+      }
+    }
+  }
+}
+
+// BS5 text/background colors -> BS6 `fg-*` / `bg-*`.
+.text-muted {
+  @extend .fg-3;
+}
+
+.text-secondary {
+  @extend .fg-2;
+}
+
+.text-dark {
+  @extend .fg-inverse;
+}
+
+.text-white {
+  @extend .fg-white;
+}
+
+.text-body {
+  @extend .fg-body;
+}
+
+@each $color in (primary, success, danger, warning, info) {
+  .text-#{$color} {
+    @extend .fg-#{$color};
+  }
+}
+
+.bg-light {
+  @extend .bg-2;
+}
+
+.bg-dark {
+  @extend .bg-inverse;
+}
+
+// BS5 `.form-check` -> BS6 `.check` / `.radio` / `.switch` on the input.
+@layer components {
+  .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    min-block-size: 1.5rem;
+  }
+
+  .form-check-inline {
+    display: inline-flex;
+    margin-inline-end: 1rem;
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    @extend .check;
+  }
+
+  .form-check .form-check-input[type="radio"] {
+    @extend .radio;
+  }
+
+  .form-switch .form-check-input[type="checkbox"] {
+    @extend .switch;
+  }
+
+  .form-check-label {
+    cursor: pointer;
+  }
+}
+
+// BS5 dropdown helpers -> BS6 `.menu-*`.
+@layer components {
+  .dropdown,
+  .dropup {
+    position: relative;
+  }
+
+  .dropdown-divider {
+    @extend .menu-divider;
+  }
+
+  .dropdown-header {
+    @extend .menu-header;
+  }
+
+  .dropdown-toggle::after {
+    content: "";
+    display: inline-block;
+    inline-size: .4em;
+    block-size: .4em;
+    margin-inline-start: .4em;
+    border-inline-end: 2px solid currentcolor;
+    border-block-end: 2px solid currentcolor;
+    transform: translateY(-.1em) rotate(45deg);
+  }
+}
+
+// BS5 `.alert-{color}` -> BS6 `.alert.theme-{color}`.
+$legacy-alerts: (
+  "primary": "primary",
+  "secondary": "secondary",
+  "success": "success",
+  "danger": "danger",
+  "warning": "warning",
+  "info": "info",
+  "light": "secondary",
+  "dark": "inverse"
+);
+
+@layer components {
+  @each $legacy, $theme in $legacy-alerts {
+    .alert-#{$legacy} {
+      @extend .theme-#{$theme};
+    }
+  }
+
+  .alert-dismissible .btn-close {
+    margin-inline-start: auto;
+  }
+
+  .spinner-border-sm {
+    @extend .spinner-sm;
+  }
+}
+
+// BS6 removed .valid/.invalid-tooltip; keep it out of flow so floating labels stay sized to the input
+.valid-tooltip,
+.invalid-tooltip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  z-index: 5;
+  max-inline-size: 100%;
+  margin-block-start: .1rem;
+  padding: .25rem .5rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  border-radius: var(--border-radius, .375rem);
+  color: #fff;
+  background-color: var(--danger-bg, var(--red-500));
+}
+
+.valid-tooltip {
+  background-color: var(--success-bg, var(--green-500));
+}
+
+.is-invalid ~ .invalid-tooltip,
+.is-valid ~ .valid-tooltip,
+.was-validated :invalid ~ .invalid-tooltip,
+.was-validated :valid ~ .valid-tooltip {
+  display: block;
+}
+
+// BS5 CSS variables used by third-party CSS (tom-select bootstrap5 theme)
+:root {
+  --bs-body-bg: var(--bg-body);
+  --bs-body-color: var(--fg-body);
+  --bs-secondary-bg: var(--bg-2);
+  --bs-tertiary-bg: var(--bg-1);
+  --bs-secondary-color: var(--fg-3);
+  --bs-border-color-translucent: var(--border-color);
+  --bs-border-radius: .375rem;
+  --bs-border-radius-sm: .25rem;
+  --bs-border-radius-lg: .5rem;
+  --bs-form-valid-color: var(--success-base);
+  --bs-form-invalid-color: var(--danger-base);
+}
+
+// Navbar: BS6 removed `.navbar-dark`, `.navbar-collapse` and `.navbar-expand-{bp}` (it uses Drawer).
+// Keep BS5 markup working with the Collapse plugin. Variables are unprefixed here, the build adds `--bs-`.
+@layer components {
+  .navbar-dark {
+    --navbar-color: color-mix(in oklch, var(--white) 65%, transparent);
+    --navbar-hover-color: color-mix(in oklch, var(--white) 85%, transparent);
+    --navbar-disabled-color: color-mix(in oklch, var(--white) 30%, transparent);
+    --navbar-active-color: var(--white);
+    --navbar-brand-color: var(--white);
+    --navbar-brand-hover-color: var(--white);
+    --btn-hover-bg: color-mix(in oklch, var(--white) 15%, transparent);
+  }
+
+  .navbar-toggler {
+    padding: .25rem .5rem;
+    color: var(--navbar-color);
+    background-color: transparent;
+    border: var(--border-width, 1px) solid color-mix(in oklch, currentcolor 30%, transparent);
+    border-radius: var(--radius-5, .375rem);
+
+    &:hover {
+      background-color: var(--btn-hover-bg);
+    }
+  }
+
+  .navbar-collapse {
+    flex-basis: 100%;
+    flex-grow: 1;
+    align-items: center;
+  }
+
+  @each $bp, $width in (sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px) {
+    @media (min-width: $width) {
+      .navbar-expand-#{$bp} {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        .navbar-nav {
+          flex-direction: row;
+        }
+
+        .navbar-collapse {
+          display: flex !important;
+          flex-basis: auto;
+          height: auto !important;
+          overflow: visible !important; // BS6 `.collapse` clips, which hides dropdown menus
+        }
+
+        .navbar-toggler {
+          display: none !important;
+        }
+      }
+    }
+  }
+}

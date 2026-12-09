@@ -4,6 +4,8 @@
   ],
   "include": [
     "./src/**/*.ts",
+    "./plugins/**/*.ts",
+    "./vite*.config.ts"
   ],
   "exclude": [
     "node_modules/**/*"

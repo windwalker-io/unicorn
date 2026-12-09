@@ -1,6 +1,7 @@
 import { resolve, basename } from 'node:path';
 import { rimraf } from 'rimraf';
 import { defineConfig } from 'vite';
+import { bs6AdapterOnly } from './plugins/bs6-adapter-only.ts';
 
 export default defineConfig(({ mode }) => {
   const src = resolve('./src').replace(/\\/g, '/');
@@ -17,7 +18,8 @@ export default defineConfig(({ mode }) => {
         input: {
           switcher: 'scss/switcher.scss',
           editor: 'scss/editor.scss',
-          menu: 'scss/bootstrap/multi-level-menu.scss'
+          menu: 'scss/bootstrap/multi-level-menu.scss',
+          'bs6-adapter': 'scss/bootstrap/bs6-adapter.scss',
         },
         output: {
           format: 'es',
@@ -48,6 +50,7 @@ export default defineConfig(({ mode }) => {
       }
     },
     plugins: [
+      bs6AdapterOnly(),
       {
         name: 'clear-files',
         generateBundle() {
