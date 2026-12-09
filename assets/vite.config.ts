@@ -118,7 +118,7 @@ export default defineConfig(({ mode }) => {
       dts({
         // entryRoot: './src/unicorn/unicorn.ts',
         insertTypesEntry: true,
-        outDir: 'dist',
+        outDirs: 'dist',
         tsconfigPath: resolve('./tsconfig.json'),
         bundleTypes: true,
         // rollupTypes: true

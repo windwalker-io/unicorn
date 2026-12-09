@@ -100,6 +100,19 @@ export declare function base64UrlDecode(string: string): string;
 
 export declare function base64UrlEncode(string: string): string;
 
+declare type Bootstrap6 = typeof bootstrap_2 & {
+    Dialog: Bootstrap6Component;
+    Menu: Bootstrap6Component;
+};
+
+declare interface Bootstrap6Component {
+    getOrCreateInstance(el: Element, options?: any): {
+        show(): void;
+        hide(): void;
+        toggle(): void;
+    };
+}
+
 export declare interface BsModalAlertInstance {
     show(options: BsModalAlertOptions): Promise<any>;
     show(title: string, text?: string, icon?: string, options?: BsModalAlertOptions): Promise<any>;
@@ -1169,7 +1182,7 @@ declare class UIBootstrap5 implements UIThemeInterface {
 
 declare class UIBootstrap6 implements UIThemeInterface {
     static instance: UIBootstrap6 | null;
-    bootstrap: typeof bootstrap_2;
+    bootstrap: Bootstrap6;
     static get(): UIBootstrap6;
     renderMessage(messages: string | string[], type?: string): () => void;
     clearMessages(): void;
@@ -1830,17 +1843,17 @@ export declare function watchAttributes<T extends HTMLElement>(el: T, callback?:
 export { }
 
 
-declare global {
-    interface Node {
-        __unicorn?: any;
-    }
-}
-
-
 declare module '@windwalker-io/unicorn-next' {
     interface UnicornApp {
         /** @deprecated Only for code generator use. */
         $ui: typeof methods;
+    }
+}
+
+
+declare global {
+    interface Node {
+        __unicorn?: any;
     }
 }
 
@@ -1863,15 +1876,15 @@ declare module 'axios' {
     }
 }
 
+declare global {
+    var S: any;
+}
+
 
 declare global {
     export interface Window {
         bootstrap: typeof bootstrap;
     }
-}
-
-declare global {
-    var S: any;
 }
 
 

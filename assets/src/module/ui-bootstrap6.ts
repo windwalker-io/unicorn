@@ -2,10 +2,20 @@ import * as bootstrap from 'bootstrap';
 import { delegate, html, selectAll, selectOne, uid } from '../service';
 import type { UIModalInterface, UIThemeInterface } from '../types';
 
+// @types/bootstrap is v5 and lacks the BS6 renamed components (Modal -> Dialog, Dropdown -> Menu)
+interface Bootstrap6Component {
+  getOrCreateInstance(el: Element, options?: any): { show(): void; hide(): void; toggle(): void };
+}
+
+type Bootstrap6 = typeof bootstrap & {
+  Dialog: Bootstrap6Component;
+  Menu: Bootstrap6Component;
+};
+
 export class UIBootstrap6 implements UIThemeInterface {
   static instance: UIBootstrap6 | null = null;
 
-  bootstrap = bootstrap;
+  bootstrap = bootstrap as Bootstrap6;
 
   static get() {
     return this.instance ??= new this();
