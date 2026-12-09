@@ -1,5 +1,5 @@
 import * as bootstrap from 'bootstrap';
-import { html, selectOne, uid } from '../service';
+import { delegate, html, selectAll, selectOne, uid } from '../service';
 import type { UIModalInterface, UIThemeInterface } from '../types';
 
 export class UIBootstrap6 implements UIThemeInterface {
@@ -84,6 +84,21 @@ export class UIBootstrap6 implements UIThemeInterface {
 
   pushBootstrapToGlobal() {
     window.bootstrap = bootstrap;
+  }
+
+  adaptBs5() {
+    selectAll('[data-bs-toggle="modal"]', (el) => {
+      this.bootstrap.Dialog.getOrCreateInstance(el);
+    });
+    delegate(
+      document,
+      '[data-bs-toggle="dropdown"]:not(.disabled):not(:disabled)',
+      'click',
+      (e) => {
+        e.preventDefault();
+        this.bootstrap.Menu.getOrCreateInstance(e.currentTarget as HTMLElement).toggle();
+      }
+    );
   }
 }
 

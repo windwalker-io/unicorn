@@ -1,5 +1,5 @@
 import * as bootstrap from "bootstrap";
-import { html, selectOne, uid } from "../unicorn.js";
+import { delegate, html, selectAll, selectOne, uid } from "../unicorn.js";
 // src/module/ui-bootstrap6.ts
 var UIBootstrap6 = class {
 	static instance = null;
@@ -47,6 +47,15 @@ var UIBootstrap6 = class {
 	}
 	pushBootstrapToGlobal() {
 		window.bootstrap = bootstrap;
+	}
+	adaptBs5() {
+		selectAll("[data-bs-toggle=\"modal\"]", (el) => {
+			this.bootstrap.Dialog.getOrCreateInstance(el);
+		});
+		delegate(document, "[data-bs-toggle=\"dropdown\"]:not(.disabled):not(:disabled)", "click", (e) => {
+			e.preventDefault();
+			this.bootstrap.Menu.getOrCreateInstance(e.currentTarget).toggle();
+		});
 	}
 };
 export { UIBootstrap6 };

@@ -14,7 +14,7 @@ import {
 import { useFieldMultiUploader } from '../composable/useFieldMultiUploader';
 import { useTinymce } from '../composable/useTinymce';
 import { useNuxtEditor } from '../composable/useNuxtEditor';
-import { useUnicorn } from '../unicorn';
+import { useUITheme, useUnicorn } from '../unicorn';
 
 declare module '../app' {
   export interface UnicornApp {
@@ -63,6 +63,9 @@ const methods = {
     tooltip: useBs5Tooltip,
     buttonRadio: useBs5ButtonRadio,
     keepTab: useBs5KeepTab,
+  },
+  get modal() {
+    return useUITheme().modal;
   }
 };
 

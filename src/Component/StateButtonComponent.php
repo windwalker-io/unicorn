@@ -72,7 +72,7 @@ class StateButtonComponent extends AbstractComponent
             $state->merge($this->options);
         }
 
-        $color = Str::ensureLeft($state->getColor(), 'text-');
+        $color = Str::ensureLeft($state->getColor(), 'text-') . ' ' . Str::ensureLeft($state->getColor(), 'fg-');
         $confirmPrefix = ConfirmResolver::toJsPrefix(
             ConfirmResolver::resolve($this->confirm, $state, $this->value, $this->confirmMessage)
         );

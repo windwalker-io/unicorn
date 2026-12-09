@@ -129,7 +129,7 @@ class StateDropdownComponent extends AbstractComponent
             $buttonColor = $this->buttonColor ?? 'btn-light';
 
             if ($color) {
-                $textColor = 'text-' . $color;
+                $textColor = "text-$color fg-$color";
             }
         }
 

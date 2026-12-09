@@ -1317,6 +1317,9 @@ var methods = {
 		tooltip: useBs5Tooltip,
 		buttonRadio: useBs5ButtonRadio,
 		keepTab: useBs5KeepTab
+	},
+	get modal() {
+		return useUITheme().modal;
 	}
 };
 var UnicornPhpAdapter = class {

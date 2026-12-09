@@ -114,7 +114,7 @@ extract($data);
                                 @endif
                             >
                                 @if ($state->getIcon())
-                                    <i class="{{ $state->getIcon() }} fa-fw text-{{ $state->getColor() }}"></i>
+                                    <i class="{{ $state->getIcon() }} fa-fw text-{{ $state->getColor() }} fg-{{ $state->getColor() }}"></i>
                                 @endif
                                 {{ $state->getTitle() ?? $state->getValue() }}
                             </a>

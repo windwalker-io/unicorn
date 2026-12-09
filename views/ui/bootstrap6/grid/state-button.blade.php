@@ -52,7 +52,7 @@ $size ??= 'sm';
 
 $attributes = $attributes->exceptProps(['states']);
 
-$color = \Windwalker\Utilities\Str::ensureStart($state->getColor(), 'text-');
+$color = \Windwalker\Utilities\Str::ensureStart($state->getColor(), 'text-') . ' ' . \Windwalker\Utilities\Str::ensureStart($state->getColor(), 'fg-');
 ?>
 
 @if ($readonly || $state->isOnlyIcon())

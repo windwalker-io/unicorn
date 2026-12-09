@@ -16,7 +16,7 @@ namespace App\View;
  * @var $lang      LangService     The language translation service.
  */
 
-use Unicorn\Form\BootstrapFormRenderer;
+use Unicorn\Form\Bootstrap6FormRenderer;
 use Windwalker\Core\Application\AppContext;
 use Windwalker\Core\Asset\AssetService;
 use Windwalker\Core\Attributes\ViewModel;
@@ -51,7 +51,7 @@ if ($inputElement instanceof \Windwalker\DOM\HTMLElement) {
         $inputElement->setAttributes($attributes->getAttributes());
     }
 
-    BootstrapFormRenderer::handleInputClasses($field, $inputElement);
+    Bootstrap6FormRenderer::handleInputClasses($field, $inputElement);
 }
 
 if ($floating) {

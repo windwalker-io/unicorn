@@ -62,10 +62,8 @@ use Windwalker\Form\Form;
 
     @if ($form?->countFields(null, 'batch'))
         {{-- Batch --}}
-        <button type="button" class="btn btn-dark btn-solid theme-dark btn-sm uni-btn-batch"
-            @click="grid.validateChecked(null, function () {
-                document.querySelector('#batch-modal').showModal();
-            })"
+        <button type="button" class="btn btn-dark btn-solid theme-inverse btn-sm uni-btn-batch"
+            @click="grid.validateChecked(null, () => u.$ui.modal.show('#batch-modal'))"
         >
             <i class="fa fa-sliders"></i>
             @lang('unicorn.toolbar.batch')

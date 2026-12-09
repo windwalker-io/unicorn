@@ -1176,6 +1176,7 @@ declare class UIBootstrap6 implements UIThemeInterface {
     modal: UIModalInterface;
     getMajorVersion(module: any): number;
     pushBootstrapToGlobal(): void;
+    adaptBs5(): void;
 }
 
 export { uid }
@@ -1783,6 +1784,7 @@ export declare function useUnicornPhpAdapter(app?: UnicornApp): {
             (selector?: string | HTMLElement, options?: KeepTabOptions): Promise< KeepTab>;
         };
     };
+    readonly modal: UIModalInterface;
 };
 
 export declare function useUniDirective<T extends Element = HTMLElement, M extends Record<string, boolean> = Record<string, boolean>>(name: string, handler: WebDirectiveHandler<T, M>, wdInstance?: default_3 | string): Promise<void>;

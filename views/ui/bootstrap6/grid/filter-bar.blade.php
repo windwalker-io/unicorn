@@ -77,7 +77,7 @@ $attributes = $attributes->class('c-filter-bar mb-4');
                         <x-input :field="$form[$searchInput]"></x-input>
 
                         <x-slot name="end">
-                            <button type="submit" class="btn btn-outline theme-secondary"
+                            <button type="submit" class="btn-outline theme-secondary"
                                 data-search-button
                                 data-bs-toggle="tooltip"
                                 title="@lang('unicorn.grid.search.button.desc')"
@@ -95,7 +95,7 @@ $attributes = $attributes->class('c-filter-bar mb-4');
             @if ($filterBlock !== false || $searchBlock !== false)
             <div class="btn-group btn-group-{{ $size }} me-3">
                 @if ($filterBlock !== false)
-                    <button type="button" class="btn text-nowrap btn-outline theme-secondary"
+                    <button type="button" class="btn-outline theme-secondary text-nowrap"
                         :class="{ active: open }"
                         @click="open = !open"
                         data-bs-toggle="tooltip"
@@ -108,7 +108,7 @@ $attributes = $attributes->class('c-filter-bar mb-4');
                     </button>
                 @endif
 
-                <button type="button" class="btn btn-outline theme-secondary"
+                <button type="button" class="btn-outline theme-secondary"
                     @click="$store.grid.clearFilters($refs.filterbar)"
                     data-bs-toggle="tooltip"
                     title="@lang('unicorn.grid.clear.button.desc')"
@@ -142,7 +142,7 @@ $attributes = $attributes->class('c-filter-bar mb-4');
                     @if (count($fields))
                         <div class="row c-filter-bar__filter-group">
                             @foreach ($fields as $field)
-                                <div class="col-lg-3 col-sm-6 mb-3">
+                                <div class="sm:col-6 lg:col-3 mb-3">
                                     <x-field :field="$field"></x-field>
                                 </div>
                             @endforeach
@@ -158,7 +158,7 @@ $attributes = $attributes->class('c-filter-bar mb-4');
 
                                 <div class="row c-filter-bar__filter-group">
                                     @foreach ($fields as $field)
-                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                        <div class="sm:col-6 lg:col-3 mb-3">
                                             <x-field :field="$field" floating></x-field>
                                         </div>
                                     @endforeach
