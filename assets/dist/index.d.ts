@@ -6,7 +6,7 @@ import { AxiosProgressEvent } from 'axios';
 import { AxiosRequestConfig } from 'axios';
 import { AxiosResponse } from 'axios';
 import { AxiosStatic } from 'axios';
-import * as bootstrap from 'bootstrap';
+import * as bootstrap_2 from 'bootstrap';
 import { Class } from 'ts-mixer/dist/types/types';
 import { clearNotifies } from '@lyrasoft/ts-toolkit/generic';
 import { ComponentPublicInstance } from 'vue';
@@ -1152,7 +1152,7 @@ export declare function trans(id: string, ...args: any[]): string;
 
 declare class UIBootstrap5 implements UIThemeInterface {
     static instance: UIBootstrap5 | null;
-    bootstrap: typeof bootstrap;
+    bootstrap: typeof bootstrap_2;
     static get(): UIBootstrap5;
     renderMessage(messages: string | string[], type?: string): () => void;
     clearMessages(): void;
@@ -1169,7 +1169,7 @@ declare class UIBootstrap5 implements UIThemeInterface {
 
 declare class UIBootstrap6 implements UIThemeInterface {
     static instance: UIBootstrap6 | null;
-    bootstrap: typeof bootstrap;
+    bootstrap: typeof bootstrap_2;
     static get(): UIBootstrap6;
     renderMessage(messages: string | string[], type?: string): () => void;
     clearMessages(): void;
@@ -1853,25 +1853,6 @@ declare global {
 }
 
 
-declare global {
-    export interface Window {
-        bootstrap: typeof bootstrap;
-    }
-}
-
-
-declare global {
-    var tinymce: TinyMCE;
-}
-
-
-declare global {
-    export interface Window {
-        bootstrap: typeof bootstrap;
-    }
-}
-
-
 declare module 'axios' {
     interface AxiosRequestConfig {
         vars?: Record<string, any>;
@@ -1882,6 +1863,25 @@ declare module 'axios' {
     }
 }
 
+
+declare global {
+    export interface Window {
+        bootstrap: typeof bootstrap;
+    }
+}
+
 declare global {
     var S: any;
+}
+
+
+declare global {
+    export interface Window {
+        bootstrap: typeof bootstrap;
+    }
+}
+
+
+declare global {
+    var tinymce: TinyMCE;
 }

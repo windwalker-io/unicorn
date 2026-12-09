@@ -36,7 +36,7 @@ use Windwalker\Edge\Component\ComponentAttributes;
 </div>
 
 @push('macro')
-    <script data-macro="unicorn.bs5.tabs" lang="ts" type="module">
+    <script data-macro="unicorn.bs6.tabs" lang="ts" type="module">
         import { module, useUniDirective, useBs5KeepTab, html } from '@windwalker-io/unicorn-next';
 
         useUniDirective('tabs-autonav', {

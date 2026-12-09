@@ -88,8 +88,7 @@
     "@types/sortablejs": "^1",
     "@types/sprintf-js": "^1",
     "@vitejs/plugin-vue": "^6.0.1",
-    "bootstrap": "npm:bootstrap@^6.0.0-alpha.0",
-    "bootstrap5": "npm:bootstrap@^5.3.8",
+    "bootstrap": "^5.3.8",
     "jest": "^30.5.2",
     "lodash-es": "^4.17.21",
     "playwright-core": "^1.65.0",
@@ -103,7 +102,6 @@
     "tsdoc-markdown": "^1.4.1",
     "unplugin-dts": "^1.0.0-beta.6",
     "url-template": "^3.1.1",
-    "vanilla-calendar-pro": "^3.4.2",
     "vite": "^8.0",
     "vite-plugin-dts": "^4.5.4",
     "vue3-slide-up-down": "^2.1.0",
@@ -115,6 +113,12 @@
   },
   "peerDependenciesMeta": {
     "bootstrap": {
+      "optional": true
+    },
+    "vanilla-calendar-pro": {
+      "optional": true
+    },
+    "@floating-ui/dom": {
       "optional": true
     }
   },

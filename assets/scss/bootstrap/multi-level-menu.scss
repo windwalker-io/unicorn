@@ -94,6 +94,50 @@
   }
 }
 
+// BS6 Menu
+.menu-hover {
+  .nav-item,
+  .submenu {
+    position: relative;
+
+    > .menu {
+      display: flex;
+      visibility: hidden;
+      opacity: 0;
+      transform: none;
+      min-width: 250px;
+    }
+
+    &:hover > .menu {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .nav-item > .menu {
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+  }
+
+  .submenu > .menu {
+    inset-inline-start: 100%;
+  }
+}
+
+.menu-fade {
+  .nav-item,
+  .submenu {
+    > .menu {
+      transition: visibility 0s, opacity .25s;
+      transition-delay: .25s, 0s;
+    }
+
+    &:hover > .menu {
+      transition-delay: 0s, 0s;
+    }
+  }
+}
+
 .subnav {
   display: flex;
   flex-wrap: wrap;
