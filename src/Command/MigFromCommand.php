@@ -13,6 +13,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Unicorn\Migration\ColumnDefinition;
 use Unicorn\Migration\ExcelMigrationSource;
+use Unicorn\Migration\MigrationSourceAnalysis;
 use Unicorn\Migration\MigrationSourceInterface;
 use Unicorn\Migration\TableDefinition;
 use Unicorn\Migration\YamlMigrationSource;
@@ -25,6 +26,7 @@ use Windwalker\Core\Generator\Builder\CallbackAstBuilder;
 use Windwalker\Core\Migration\Exception\MigrationExistsException;
 use Windwalker\Core\Migration\MigrationService;
 use Windwalker\Data\Collection;
+use Windwalker\Filesystem\Filesystem;
 use Windwalker\Utilities\StrInflector;
 use Windwalker\Utilities\StrNormalize;
 
@@ -54,7 +56,7 @@ class MigFromCommand implements CommandInterface
         $command->addArgument(
             'file',
             InputArgument::REQUIRED,
-            'Excel (xls, xlsx, csv) or YAML (yml, yaml) file to import.'
+            'Excel (xls, xlsx, csv) or YAML (yml, yaml) file, or a directory of migration files.'
         );
         $command->addOption(
             'mig',
@@ -90,7 +92,7 @@ class MigFromCommand implements CommandInterface
 
         $io->writeln('Extracting file....');
 
-        $analysis = $this->createMigrationSource($file)->analyze($file);
+        $analysis = $this->analyzeSources($file);
         $migGroups = $analysis->migrationGroups;
         $emptyTypes = $analysis->emptyTypes;
 
@@ -430,6 +432,49 @@ PHP;
             'yml', 'yaml' => new YamlMigrationSource(),
             default => new ExcelMigrationSource(),
         };
+    }
+
+    protected function analyzeSources(string $path): MigrationSourceAnalysis
+    {
+        if (!is_dir($path)) {
+            return $this->createMigrationSource($path)->analyze($path);
+        }
+
+        $files = [];
+
+        foreach (Filesystem::get($path)->files() as $file) {
+            if (in_array(strtolower($file->getExtension()), ['xls', 'xlsx', 'csv', 'yml', 'yaml'], true)) {
+                $files[] = $file->getPathname();
+            }
+        }
+
+        sort($files, SORT_STRING);
+
+        if ($files === []) {
+            throw new \InvalidArgumentException(
+                sprintf('Directory "%s" contains no supported migration files.', $path)
+            );
+        }
+
+        $migrationGroups = [];
+        $emptyTypes = [];
+
+        foreach ($files as $file) {
+            $analysis = $this->createMigrationSource($file)->analyze($file);
+
+            foreach ($analysis->migrationGroups as $groupName => $tables) {
+                foreach ($tables as $tableName => $table) {
+                    $migrationGroups[$groupName][$tableName] = $table;
+                    unset($emptyTypes[$tableName]);
+                }
+            }
+
+            foreach ($analysis->emptyTypes as $tableName => $columns) {
+                $emptyTypes[$tableName] = $columns;
+            }
+        }
+
+        return new MigrationSourceAnalysis($migrationGroups, $emptyTypes);
     }
 
     protected function buildColumn(ColumnDefinition $column, ?string $tableName = null): string

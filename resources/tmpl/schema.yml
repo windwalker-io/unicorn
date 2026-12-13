@@ -34,7 +34,8 @@
 #   index        A column name, or a list. Each list item is one key: a column name, or a list of
 #   unique       names for a composite key. `name(150)` sets a prefix length (index / unique only).
 
-article:
+# Table: Article
+articles:
   description: Articles
   columns:
     id:
@@ -81,7 +82,8 @@ article:
     unique:
       - alias(150)
 
-article_tag_map:
+# Table: Tag Mapping of Articles
+article_tag_maps:
   columns:
     id:
       type: int
