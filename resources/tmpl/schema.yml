@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=./schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/windwalker-io/unicorn/refs/heads/main/resources/tmpl/schema.json
 # Schema template for `mig:from`
 #
 #   php windwalker mig:from path/to/schema.yml
@@ -36,66 +36,66 @@
 
 # Table: Article
 articles:
-  description: Articles
-  columns:
-    id:
-      type: int
-      signed: false
-      primary: true
-      serial: true
-    category_id:
-      type: int
-      signed: false
-      description: Category ID
-    title:
-      type: varchar(255)
-      description: Article title
-    alias:
-      type: varchar
-      length: 255
-    content: text
-    price:
-      type: decimal(10,2)
-      default: 0
-      note: Tax included
-    image:
-      type: varchar
-      length: 1024
-      nullable: true
-    params: json
-    state:
-      type: tinyint
-      length: 1
-      default: 1
-      enum: BasicState
-    created:
-      type: datetime
-      nullable: true
-    created_by:
-      type: int
-      signed: false
-      default: 0
-  keys:
-    index:
-      - category_id
-      - [created_by, created]
-    unique:
-      - alias(150)
+    description: Articles
+    columns:
+        id:
+            type: int
+            signed: false
+            primary: true
+            serial: true
+        category_id:
+            type: int
+            signed: false
+            description: Category ID
+        title:
+            type: varchar(255)
+            description: Article title
+        alias:
+            type: varchar
+            length: 255
+        content: text
+        price:
+            type: decimal(10,2)
+            default: 0
+            note: Tax included
+        image:
+            type: varchar
+            length: 1024
+            nullable: true
+        params: json
+        state:
+            type: tinyint
+            length: 1
+            default: 1
+            enum: BasicState
+        created:
+            type: datetime
+            nullable: true
+        created_by:
+            type: int
+            signed: false
+            default: 0
+    keys:
+        index:
+            - category_id
+            - [ created_by, created ]
+        unique:
+            - alias(150)
 
 # Table: Tag Mapping of Articles
 article_tag_maps:
-  columns:
-    id:
-      type: int
-      signed: false
-      primary: true
-      serial: true
-    article_id:
-      type: int
-      signed: false
-    tag_id:
-      type: int
-      signed: false
-  keys:
-    unique:
-      - [article_id, tag_id]
+    columns:
+        id:
+            type: int
+            signed: false
+            primary: true
+            serial: true
+        article_id:
+            type: int
+            signed: false
+        tag_id:
+            type: int
+            signed: false
+    keys:
+        unique:
+            - [ article_id, tag_id ]
