@@ -13,7 +13,6 @@ use Unicorn\Workflow\WorkflowController;
 use Unicorn\Workflow\WorkflowInterface;
 use Unicorn\Workflow\WorkflowTrait;
 use Windwalker\Core\Testing\Traits\InMemoryDatabaseTestTrait;
-use Windwalker\Database\DatabaseAdapter;
 use Windwalker\Core\Language\LangService;
 use Windwalker\ORM\Attributes\Cast;
 use Windwalker\ORM\Attributes\Column;
@@ -30,16 +29,19 @@ class WorkflowIntegrationTest extends TestCase
 {
     use InMemoryDatabaseTestTrait;
 
-    protected function prepareInMemoryDatabaseSchema(DatabaseAdapter $db): void
+    protected static function prepareTablesBeforeClass(): void
     {
-        $db->execute(
+        static::$db->execute(
             'CREATE TABLE wf_products (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title VARCHAR(255) NOT NULL,
                 review_state VARCHAR(10) NOT NULL DEFAULT \'draft\'
             )',
         );
+    }
 
+    protected function prepareFixtures(): void
+    {
         WfProduct::$workflow = $this->createWorkflow();
         WfProduct::$log = [];
     }
@@ -60,7 +62,7 @@ class WorkflowIntegrationTest extends TestCase
 
     private function storedState(WfProduct $product): string
     {
-        return (string) $this->db->execute(
+        return (string) static::$db->execute(
             'SELECT review_state FROM wf_products WHERE id = ?',
             [$product->id]
         )->get()->review_state;
@@ -68,7 +70,7 @@ class WorkflowIntegrationTest extends TestCase
 
     private function save(WfProduct $product): WfProduct
     {
-        $orm = $this->db->orm();
+        $orm = static::$db->orm();
 
         return $orm->mapper(WfProduct::class)->saveOne($product);
     }

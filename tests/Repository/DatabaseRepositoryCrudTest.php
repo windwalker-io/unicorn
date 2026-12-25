@@ -28,9 +28,9 @@ class DatabaseRepositoryCrudTest extends TestCase
 {
     use InMemoryDatabaseTestTrait;
 
-    protected function prepareInMemoryDatabaseSchema(\Windwalker\Database\DatabaseAdapter $db): void
+    protected static function prepareTablesBeforeClass(): void
     {
-        $db->execute(
+        static::$db->execute(
             'CREATE TABLE crud_test_items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title VARCHAR(255) NOT NULL
@@ -104,7 +104,7 @@ class DatabaseRepositoryCrudTest extends TestCase
 
         $repo->delete(['id' => $saved->id]);
 
-        $row = $this->db->select('*')
+        $row = static::$db->select('*')
             ->from('soft_delete_test_items')
             ->where('id', $saved->id)
             ->get();
@@ -115,7 +115,7 @@ class DatabaseRepositoryCrudTest extends TestCase
 
     private function createSoftDeleteRepository(): SoftDeleteTestRepository
     {
-        $this->db->execute(
+        static::$db->execute(
             'CREATE TABLE IF NOT EXISTS soft_delete_test_items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title VARCHAR(255) NOT NULL,
@@ -125,7 +125,7 @@ class DatabaseRepositoryCrudTest extends TestCase
         );
 
         $repo = new SoftDeleteTestRepository();
-        $repo->setDb($this->db);
+        $repo->setDb(static::$db);
         $repo->setActionsFactory(new ActionsFactory(new Container()));
 
         return $repo;
@@ -134,7 +134,7 @@ class DatabaseRepositoryCrudTest extends TestCase
     private function createRepository(): CrudTestRepository
     {
         $repo = new CrudTestRepository();
-        $repo->setDb($this->db);
+        $repo->setDb(static::$db);
         $repo->setActionsFactory(new ActionsFactory(new Container()));
 
         return $repo;

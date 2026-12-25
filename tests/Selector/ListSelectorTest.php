@@ -8,7 +8,6 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Unicorn\Selector\ListSelector;
 use Windwalker\Core\Testing\Traits\InMemoryDatabaseTestTrait;
-use Windwalker\Database\DatabaseAdapter;
 use Windwalker\ORM\SelectorQuery;
 
 /**
@@ -18,9 +17,9 @@ class ListSelectorTest extends TestCase
 {
     use InMemoryDatabaseTestTrait;
 
-    protected function prepareInMemoryDatabaseSchema(DatabaseAdapter $db): void
+    protected static function prepareTablesBeforeClass(): void
     {
-        $db->execute(
+        static::$db->execute(
             'CREATE TABLE selector_items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title VARCHAR(255) NOT NULL,
@@ -38,7 +37,7 @@ class ListSelectorTest extends TestCase
         ];
 
         foreach ($rows as [$title, $state, $ordering]) {
-            $db->execute(
+            static::$db->execute(
                 'INSERT INTO selector_items (title, state, ordering) VALUES (?, ?, ?)',
                 [$title, $state, $ordering]
             );
@@ -47,7 +46,7 @@ class ListSelectorTest extends TestCase
 
     private function selector(): ListSelector
     {
-        $selector = new ListSelector($this->db);
+        $selector = new ListSelector(static::$db);
         $selector->modifyQuery(fn(SelectorQuery $q) => $q->from('selector_items'));
         $selector->setAllowFields(['id', 'title', 'state', 'ordering']);
         $selector->disableAutoSelect();

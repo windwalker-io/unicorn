@@ -25,10 +25,10 @@ class ManageRepositoryTraitTest extends TestCase
 {
     use InMemoryDatabaseTestTrait;
 
-    protected function prepareInMemoryDatabaseSchema(\Windwalker\Database\DatabaseAdapter $db): void
+    protected static function prepareTablesBeforeClass(): void
     {
         foreach (['manage_last_items', 'manage_first_items', 'manage_plain_items'] as $table) {
-            $db->execute(
+            static::$db->execute(
                 "CREATE TABLE {$table} (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     title VARCHAR(255) NOT NULL,
@@ -103,7 +103,7 @@ class ManageRepositoryTraitTest extends TestCase
     private function createRepository(string $class): object
     {
         $repo = new $class();
-        $repo->setDb($this->db);
+        $repo->setDb(static::$db);
         $repo->setActionsFactory(new ActionsFactory(new Container()));
 
         return $repo;

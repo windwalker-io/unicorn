@@ -27,9 +27,9 @@ class SaveActionListenerTest extends TestCase
 {
     use InMemoryDatabaseTestTrait;
 
-    protected function prepareInMemoryDatabaseSchema(\Windwalker\Database\DatabaseAdapter $db): void
+    protected static function prepareTablesBeforeClass(): void
     {
-        $db->execute(
+        static::$db->execute(
             'CREATE TABLE save_listener_items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title VARCHAR(255) NOT NULL
@@ -131,7 +131,7 @@ class SaveActionListenerTest extends TestCase
     private function createSaveAction(): array
     {
         $repo = new SaveListenerRepository();
-        $repo->setDb($this->db);
+        $repo->setDb(static::$db);
         $repo->setActionsFactory(new ActionsFactory(new Container()));
 
         return [$repo, $repo->createSaveAction()];
