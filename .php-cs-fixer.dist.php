@@ -39,6 +39,7 @@ $finder = Finder::create()
 
 return new Config()
     ->setRiskyAllowed(true)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules(include $rules)
     ->setIndent('    ')
     ->setLineEnding("\n")
