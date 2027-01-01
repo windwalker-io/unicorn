@@ -8,8 +8,12 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Unicorn\Command\MigFromCommand;
 use Unicorn\Migration\MigrationSourceAnalysis;
+use Windwalker\Console\IO;
 use Windwalker\Filesystem\Filesystem;
 
 class MigFromCommandTest extends TestCase
@@ -72,6 +76,23 @@ class MigFromCommandTest extends TestCase
             self::fail('Expected an exception for a directory without supported files.');
         } catch (\InvalidArgumentException $exception) {
             self::assertStringContainsString('contains no supported migration files', $exception->getMessage());
+        }
+    }
+
+    #[Test]
+    public function passcodeGateBlocksBeforeReadingSources(): void
+    {
+        $_SERVER['DB_MIGRATION_GATE'] = 'passcode';
+
+        try {
+            $output = new BufferedOutput();
+            $io = new IO(new ArrayInput([]), $output, new Command('mig:from'));
+            $command = new ReflectionClass(MigFromCommand::class)->newInstanceWithoutConstructor();
+
+            self::assertSame(255, $command->execute($io));
+            self::assertStringContainsString('not allowed', $output->fetch());
+        } finally {
+            unset($_SERVER['DB_MIGRATION_GATE']);
         }
     }
 

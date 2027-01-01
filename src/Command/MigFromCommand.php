@@ -88,6 +88,13 @@ class MigFromCommand implements CommandInterface
      */
     public function execute(IOInterface $io): int
     {
+        // This command runs `mig:reset` in a sub process, which is unable to prompt for the passcode.
+        if (strtolower(trim((string) env('DB_MIGRATION_GATE'))) === 'passcode') {
+            $io->errorStyle()->error('mig:from is not allowed when DB_MIGRATION_GATE is "passcode".');
+
+            return 255;
+        }
+
         $file = $io->getArgument('file');
 
         $io->writeln('Extracting file....');
